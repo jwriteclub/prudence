@@ -64,10 +64,6 @@ type ResolvedNode struct {
 	ToModule         uint64            `json:"toModule,omitempty"`
 	Substitutions    []Substitution    `json:"substitutions,omitempty"`
 	Labels           []uint64          `json:"labels,omitempty"`
-	// Weights holds a definition's per-parameter level weights from the level
-	// checker: 1 when the parameter's level can raise an application's level.
-	// It is not part of the graph.
-	Weights []int `json:"-"`
 }
 type ResolvedGraph struct {
 	Root    uint64         `json:"root"`
@@ -87,32 +83,39 @@ type Literal struct {
 // ExportResolved materializes IDs from the same request-owned semantic objects
 // and level checker as CheckFlatExternal. A stopped check yields no graph.
 func ExportResolved(ctx stdcontext.Context, a *modulegraph.Acquisition, maxDepth int) (*ResolvedGraph, error) {
+	graph, _, err := ExportResolvedRelevel(ctx, a, maxDepth)
+	return graph, err
+}
+
+// ExportResolvedRelevel is ExportResolved that also returns a Releveler over
+// the same semantic tree.
+func ExportResolvedRelevel(ctx stdcontext.Context, a *modulegraph.Acquisition, maxDepth int) (*ResolvedGraph, *Releveler, error) {
 	var g checkedGraph
 	out := checkFlatExternal(ctx, a, maxDepth, true, &g)
 	if out.Err != nil {
-		return nil, fmt.Errorf("%s: %w", out.Site, out.Err)
+		return nil, nil, fmt.Errorf("%s: %w", out.Site, out.Err)
 	}
 	for _, d := range out.Details {
 		if d.Code.Severity == Error {
 			msg, e := d.Render()
 			if e != nil {
-				return nil, e
+				return nil, nil, e
 			}
-			return nil, fmt.Errorf("%s:%d:%d: %s", d.Location.Name, d.Location.BeginLine, d.Location.BeginColumn, msg)
+			return nil, nil, fmt.Errorf("%s:%d:%d: %s", d.Location.Name, d.Location.BeginLine, d.Location.BeginColumn, msg)
 		}
 	}
 	if !out.Levels || out.Aborted || g.root == nil {
-		return nil, fmt.Errorf("incomplete semantic or level check")
+		return nil, nil, fmt.Errorf("incomplete semantic or level check")
 	}
 	p := resolvedProjector{seen: make(map[levelNode]bool), checker: g.checker, theorems: theoremSpans(append([]*moduleNode{g.root}, g.modules...))}
 	graph := &ResolvedGraph{Root: p.ref(g.root), Modules: resolvedRefs(&p, g.modules)}
 	for i := 0; i < len(p.queue); i++ {
 		if err := ctx.Err(); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		n, err := p.project(p.queue[i])
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		graph.Nodes = append(graph.Nodes, n)
 	}
@@ -123,7 +126,7 @@ func ExportResolved(ctx stdcontext.Context, a *modulegraph.Acquisition, maxDepth
 		}
 		graph.Literals = append(graph.Literals, Literal{ID: s.identity, Value: s.value.text})
 	}
-	return graph, nil
+	return graph, &Releveler{ctx: ctx, maxDepth: maxDepth, graph: g, queue: p.queue}, nil
 }
 
 // Semantic headers allocate monotonically in one name pool spanning the
@@ -229,20 +232,11 @@ func (p *resolvedProjector) subs(xs []*subst) ([]Substitution, error) {
 func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 	h := node.levelHeader()
 	n := ResolvedNode{ID: h.identity, Span: resolvedSpan(h.tree)}
-	if s := p.checker.states[node]; s != nil && s.checked > 0 {
-		v := s.level
-		switch node.(type) {
-		case *labelNode, *assumeNode:
-			// tla2sany's LabelNode and AssumeNode take their level from
-			// their body; the checker keeps it there, not on the node.
-			d, err := p.checker.data(node)
-			if err != nil {
-				return n, err
-			}
-			v = d.level
-		}
-		n.Level = &v
+	level, levelErr := nodeLevel(p.checker, node)
+	if levelErr != nil {
+		return n, levelErr
 	}
+	n.Level = level
 	if s, ok := node.(leafNode); ok {
 		name := s.header().name
 		if !name.displayExact {
@@ -278,10 +272,6 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 	case *builtinOpDefNode:
 		n.Kind = "builtin"
 		n.Params = resolvedRefs(p, v.params)
-		if n.Level == nil && v.levels.checked > 0 {
-			level := v.levels.level
-			n.Level = &level
-		}
 	case *opDeclNode:
 		switch v.kind {
 		case 2:
@@ -292,8 +282,6 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 			return n, fmt.Errorf("unsupported declaration kind %d at %v", v.kind, n.Span)
 		}
 		n.Module = p.ref(v.module)
-		level := v.levels.level
-		n.Level = &level
 	case *formalParamNode:
 		n.Kind = "formal"
 		n.Module = p.ref(v.module)
@@ -309,9 +297,6 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.Local = v.local
 		n.Recursive = v.inRecursive
 		n.Labels = resolvedRefs(p, v.labels.ordered())
-		if s := p.checker.states[node]; s != nil && s.checked > 0 {
-			n.Weights = append([]int{}, s.weights...)
-		}
 		if n.Kind == "definition" && n.Body == 0 {
 			return n, fmt.Errorf("missing operator body for %q at %v", n.Name, n.Span)
 		}

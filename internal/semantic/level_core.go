@@ -61,6 +61,11 @@ type levelChecker struct {
 	depth, depthLimit int
 	work, workLimit   uint64
 	incomplete        incompleteOrigin // private origin telemetry; write-only
+	// active, when not nil, holds the nodes being checked, and reentered
+	// records a check of one of them other than a RECURSIVE definition's
+	// (Releveler only; SANY's own runs leave both unset).
+	active    map[any]bool
+	reentered bool
 }
 
 func newLevelChecker(ctx stdcontext.Context, id levelIdentity, depthLimit int, workLimit uint64) (*levelChecker, error) {
@@ -239,6 +244,13 @@ func (c *levelChecker) merge(dst, src *levelState) error {
 func (c *levelChecker) check(n any, iter int) (bool, error) {
 	if c.stopped != nil {
 		return false, c.stopped
+	}
+	if c.active != nil {
+		if d, ok := n.(*userOpDefNode); ok && c.active[n] && !d.inRecursive {
+			c.reentered = true
+		}
+		c.active[n] = true
+		defer delete(c.active, n)
 	}
 	ok, err := c.checkNode(n, iter)
 	if err != nil {

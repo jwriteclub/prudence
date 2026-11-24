@@ -5,7 +5,9 @@ package gpuexport
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io/fs"
+	"slices"
 	"strings"
 	"testing"
 
@@ -249,6 +251,83 @@ func exportModules(t *testing.T, root string, deps map[string]string, cfg string
 	return Export(context.Background(), modulegraph.Input{Path: "Root.tla", FileName: "Root", Text: []byte(root)}, resolve, "Root.cfg", []byte(cfg))
 }
 
+// constEval evaluates the constant expressions of these tests over an
+// exported graph the way TLC does: an INSTANCE substitution's value in the
+// context of the substitution, a definition's body with the substitutions in
+// force, a cfg assignment's integer, Naturals' + and tuples.
+type constEval struct {
+	t        *testing.T
+	nodes    map[uint64]semantic.ResolvedNode
+	assigned map[uint64]string
+}
+
+type constBinding struct {
+	value uint64
+	env   map[uint64]constBinding
+}
+
+func newConstEval(t *testing.T, d *Document) constEval {
+	e := constEval{t: t, nodes: map[uint64]semantic.ResolvedNode{}, assigned: map[uint64]string{}}
+	for _, n := range d.Nodes {
+		e.nodes[n.ID] = n
+	}
+	for _, c := range d.Config {
+		if c.Kind == "CONSTANT" && c.Value != nil {
+			e.assigned[e.nodes[d.Root].Symbols[c.Name]] = c.Value.Text
+		}
+	}
+	return e
+}
+
+func (e constEval) root(d *Document, name string) string {
+	return e.eval(e.nodes[d.Root].Symbols[name], map[uint64]constBinding{})
+}
+
+func (e constEval) eval(id uint64, env map[uint64]constBinding) string {
+	n := e.nodes[id]
+	switch n.Kind {
+	case "integer":
+		return *n.Value
+	case "definition":
+		return e.eval(n.Body, env)
+	case "substIn":
+		inner := map[uint64]constBinding{}
+		for k, v := range env {
+			inner[k] = v
+		}
+		for _, sub := range n.Substitutions {
+			inner[sub.Target] = constBinding{sub.Value, env}
+		}
+		return e.eval(n.Body, inner)
+	case "apply":
+		if b, ok := env[n.Operator]; ok {
+			return e.eval(b.value, b.env)
+		}
+		if v, ok := e.assigned[n.Operator]; ok {
+			return v
+		}
+		op := e.nodes[n.Operator]
+		args := make([]string, len(n.Args))
+		for i, a := range n.Args {
+			args[i] = e.eval(a, env)
+		}
+		switch {
+		case op.Name == "+" && len(args) == 2:
+			var a, b int
+			_, err := fmt.Sscan(args[0]+" "+args[1], &a, &b)
+			require.NoError(e.t, err)
+			return fmt.Sprint(a + b)
+		case op.Name == "$Tuple":
+			return "<<" + strings.Join(args, ", ") + ">>"
+		case op.Kind == "definition" && len(args) == 0:
+			return e.eval(n.Operator, env)
+		}
+		e.t.Fatalf("cannot evaluate an application of %s %q", op.Kind, op.Name)
+	}
+	e.t.Fatalf("cannot evaluate a %s node", n.Kind)
+	return ""
+}
+
 // A cfg override replaces the root module's declaration; an INSTANCE
 // substitution binds the instantiated copy's declaration and wins inside the
 // instance. TLC 2026.11.15 prints x = <<1, 42>> for `N <- MCN` with
@@ -258,16 +337,12 @@ func exportModules(t *testing.T, root string, deps map[string]string, cfg string
 // the overridden N (TLC prints <<1, 1>>) and is left as it is.
 func TestOverrideOfInstanceSubstitutedConstant(t *testing.T) {
 	shared := map[string]string{"Shared": "---- MODULE Shared ----\nEXTENDS Naturals\nCONSTANT N\nVal == N\nAlt == 7\nBoth == Alt + N\n====\n"}
-	const tail = "MCN == 1\nVARIABLE x\nInit == x = <<Val, I!Val>>\nNext == x' = x\n====\n"
+	const tail = "MCN == 1\nVARIABLE x\nPair == <<Val, I!Val>>\nInit == x = Pair\nNext == x' = x\n====\n"
 	const cfg = "CONSTANT N <- MCN\nINIT Init\nNEXT Next\n"
 	d, err := exportModules(t, "---- MODULE Root ----\nEXTENDS Shared\nI == INSTANCE Shared WITH N <- 42\n"+tail, shared, cfg)
 	require.NoError(t, err)
 	require.Len(t, d.ConfigOverrides, 1)
 	o := d.ConfigOverrides[0]
-	byID := map[uint64]semantic.ResolvedNode{}
-	for _, n := range d.Nodes {
-		byID[n.ID] = n
-	}
 	bound := 0
 	for _, n := range d.Nodes {
 		assert.NotEqual(t, o.Target, n.Operator, "a reference still reads the overridden N")
@@ -275,12 +350,11 @@ func TestOverrideOfInstanceSubstitutedConstant(t *testing.T) {
 			assert.NotEqual(t, o.Target, sub.Target)
 			if sub.Target == o.Definition {
 				bound++
-				require.NotNil(t, byID[sub.Value].Value)
-				assert.Equal(t, "42", *byID[sub.Value].Value)
 			}
 		}
 	}
 	assert.NotZero(t, bound, "the instance no longer binds the overridden N")
+	assert.Equal(t, "<<1, 42>>", newConstEval(t, d).root(d, "Pair"))
 
 	d, err = exportModules(t, "---- MODULE Root ----\nEXTENDS Shared\nI == INSTANCE Shared\n"+tail, shared, cfg)
 	require.NoError(t, err)
@@ -290,29 +364,74 @@ func TestOverrideOfInstanceSubstitutedConstant(t *testing.T) {
 			assert.NotEqual(t, d.ConfigOverrides[0].Definition, sub.Target, "an implicit N <- N was rewritten")
 		}
 	}
+	assert.Equal(t, "<<1, 1>>", newConstEval(t, d).root(d, "Pair"))
+}
 
-	// A replacement the instantiated module can see itself would be bound by
-	// the substitution too: inside I, Both must read Alt = 7 and N = 42 (TLC
-	// prints 49), but a substitution of Alt would read 42 for both.
-	d, err = exportModules(t, "---- MODULE Root ----\nEXTENDS Shared\nI == INSTANCE Shared WITH N <- 42\nVARIABLE x\nInit == x = I!Both\nNext == x' = x\n====\n", shared, "CONSTANT N <- Alt\nINIT Init\nNEXT Next\n")
-	assert.Nil(t, d)
-	assert.ErrorContains(t, err, "Alt is visible inside the instance")
-
-	// Two targets with one replacement: inside I, Pair must read <<10, 1>>
-	// (N1 substituted, N2 overridden), but one substitution of MCN would read
-	// <<10, 10>>.
+// Where moving the substitution onto the replacement would bind more than
+// the overridden declaration, the declaration gets a definition of its own
+// that calls the replacement, and its uses and substitutions move there.
+// Each case evaluates to TLC 2026.11.15's value in the
+// applied graph and is unchanged in the unapplied one.
+func TestOverrideInstanceProxy(t *testing.T) {
+	shared := map[string]string{"Shared": "---- MODULE Shared ----\nEXTENDS Naturals\nCONSTANT N\nAlt == 7\nBoth == Alt + N\n====\n"}
 	two := map[string]string{"Two": "---- MODULE Two ----\nCONSTANT N1, N2\nPair == <<N1, N2>>\n====\n"}
-	d, err = exportModules(t, "---- MODULE Root ----\nEXTENDS Two\nMCN == 1\nI == INSTANCE Two WITH N1 <- 10\nVARIABLE x\nInit == x = I!Pair\nNext == x' = x\n====\n", two, "CONSTANT N1 <- MCN N2 <- MCN\nINIT Init\nNEXT Next\n")
-	assert.Nil(t, d)
-	assert.ErrorContains(t, err, "also replaces")
-
-	// An implicit N <- N forwards the outer N, so TLC evaluates MCN outside
-	// the instance: MCN == M + 1 reads M = 1 and I!Val is 2 + 10. With the
-	// reference moved to MCN inside the instance, M would read 10.
 	nm := map[string]string{"NM": "---- MODULE NM ----\nEXTENDS Naturals\nCONSTANT N, M\nVal == N + M\n====\n"}
-	d, err = exportModules(t, "---- MODULE Root ----\nEXTENDS NM\nMCN == M + 1\nI == INSTANCE NM WITH M <- 10\nVARIABLE x\nInit == x = I!Val\nNext == x' = x\n====\n", nm, "CONSTANT M = 1 N <- MCN\nINIT Init\nNEXT Next\n")
-	assert.Nil(t, d)
-	assert.ErrorContains(t, err, "reads M, which the instance")
+	for name, c := range map[string]struct {
+		root    string
+		deps    map[string]string
+		cfg     string
+		proxied []string
+		want    string
+	}{
+		// The instantiated module names the replacement itself: inside I,
+		// Both reads Alt = 7 and N = 42; a substitution of Alt would read 42
+		// for both.
+		"visible": {"EXTENDS Shared\nI == INSTANCE Shared WITH N <- 42\nV == <<Both, I!Both>>\n", shared, "CONSTANT N <- Alt\n", []string{"N"}, "<<14, 49>>"},
+		// Two targets with one replacement: N1 substituted, N2 overridden; one
+		// substitution of MCN would read <<10, 10>>.
+		"shared": {"EXTENDS Two\nMCN == 1\nI == INSTANCE Two WITH N1 <- 10\nV == I!Pair\n", two, "CONSTANT N1 <- MCN N2 <- MCN\n", []string{"N1"}, "<<10, 1>>"},
+		// An implicit N <- N forwards the outer N, so MCN == M + 1 reads the
+		// outer M = 1 and I!Val is 2 + 10; read inside the instance, M would
+		// be 10.
+		"forwarded": {"EXTENDS NM\nMCN == M + 1\nI == INSTANCE NM WITH M <- 10\nV == I!Val\n", nm, "CONSTANT M = 1 N <- MCN\n", []string{"N"}, "12"},
+	} {
+		src := "---- MODULE Root ----\n" + c.root + "VARIABLE x\nInit == x = V\nNext == x' = x\n====\n"
+		cfg := c.cfg + "INIT Init\nNEXT Next\n"
+		d, err := exportModules(t, src, c.deps, cfg)
+		require.NoError(t, err, name)
+		assert.Equal(t, c.want, newConstEval(t, d).root(d, "V"), name)
+		byID := map[uint64]semantic.ResolvedNode{}
+		for _, n := range d.Nodes {
+			byID[n.ID] = n
+		}
+		var proxied []string
+		for _, o := range d.ConfigOverrides {
+			for _, n := range d.Nodes {
+				assert.NotEqual(t, o.Target, n.Operator, name)
+				for _, sub := range n.Substitutions {
+					p := byID[sub.Target]
+					if p.Kind != "definition" || p.Name != o.Name+"$override" || p.Span != nil {
+						continue
+					}
+					assert.Equal(t, o.Definition, byID[p.Body].Operator, name)
+					assert.Contains(t, byID[d.Root].Definitions, p.ID, name)
+					if !slices.Contains(proxied, o.Name) {
+						proxied = append(proxied, o.Name)
+					}
+				}
+			}
+		}
+		assert.ElementsMatch(t, c.proxied, proxied, name)
+
+		u, err := ExportWith(context.Background(), modulegraph.Input{Path: "Root.tla", FileName: "Root", Text: []byte(src)}, func(_ context.Context, n string) (modulegraph.Input, error) {
+			if text, ok := c.deps[n]; ok {
+				return modulegraph.Input{Path: n + ".tla", Text: []byte(text)}, nil
+			}
+			return modulegraph.Input{}, fs.ErrNotExist
+		}, "Root.cfg", []byte(cfg), Options{KeepOverridesUnapplied: true})
+		require.NoError(t, err, name)
+		assert.Len(t, u.Nodes, len(d.Nodes)-2, name)
+	}
 }
 
 // TLC attaches the replacement to the target's node, so a replacement that
@@ -384,58 +503,141 @@ func TestOverrideUnknownLevelReported(t *testing.T) {
 		{ID: 3, Kind: "definition", Name: "D", Body: 4},
 		{ID: 4, Kind: "integer"},
 	}}
-	_, _, _, err := resolveOverrides(graph, []Directive{{Kind: "CONSTANT", Name: "C", Override: "D"}}, true)
+	_, _, _, err := resolveOverrides(graph, []Directive{{Kind: "CONSTANT", Name: "C", Override: "D"}}, true, nil)
 	assert.ErrorContains(t, err, "no level for D")
 }
 
-// TLC evaluates the replacement at every call site of the target, so a
-// replacement that passes a parameter's level through where the target
-// ignores it raises those call sites' levels above the exported ones. TLC
-// 2026.11.15 fails F(x') in Init after F <- G (cases Lv2, W4) and follows the
-// higher level in an invariant (Lv); equal or lower weights, and a constant
-// operator target, check as before (W1, W2, W5).
-func TestOverrideParameterWeights(t *testing.T) {
-	const src = `---- MODULE Root ----
-EXTENDS Naturals
-CONSTANT K(_)
-VARIABLE x
-F(a) == 0
-G(a) == a
-H(a) == a + 0
-GK(a) == a
-F2(a, b) == a
-G2(a, b) == b
-Init == x = 0 /\ F(x') = 0 /\ G(x) = 0 /\ F2(0, x') = 0 /\ K(x) = 0
-Next == x < 2 /\ x' = x + 1
-====
-`
-	for cfg, why := range map[string]string{
-		"CONSTANT K <- GK F <- G":   "parameter 1 through",
-		"CONSTANT K <- GK F <- H":   "parameter 1 through",
-		"CONSTANT K <- GK F2 <- G2": "parameter 2 through",
-		"CONSTANT K <- GK G <- H":   "",
-		"CONSTANT K <- GK G <- F":   "",
+// TLC evaluates the replacement at every use of its target without checking
+// levels again, so a replacement that passes a parameter's level through
+// where the target ignores it raises the level of a call. TLC 2026.11.15
+// accepts that wherever the raised level stays within what the context
+// evaluates (cases W3, W6, W8, W9, W12, Lv, Lp: the export follows) and
+// fails where it does not (Lv2, W4, W7, W10, W11, Lp2: refused), and a
+// replacement that allows a lower argument level fails SANY's level check
+// (M1). The applied graph carries the levels with the override applied.
+func TestOverrideParameterLevels(t *testing.T) {
+	const head = "---- MODULE Root ----\nEXTENDS Naturals\nCONSTANT K(_)\nVARIABLE x\nF(a) == 0\nG(a) == a\nF2(a, b) == a\nG2(a, b) == b\nT(a) == TRUE\nU(a) == a = 0\nH(b) == F(b)\nGK(a) == a\n" +
+		"E(a) == (ENABLED (x' = x)) /\\ a\nEG(a) == ENABLED (x' = x /\\ a)\n"
+	const next = "Next == x < 2 /\\ x' = x + 1\n"
+	for name, c := range map[string]struct {
+		defs, cfg, why string
+	}{
+		"W3 constant argument":     {"Init == x = F(1)\n" + next, "F <- G\nINIT Init\nNEXT Next", ""},
+		"W6 call in NEXT":          {"Init == x = 0\nNext == F(x) < 2 /\\ x' = x + 1\n", "F <- G\nINIT Init\nNEXT Next", ""},
+		"W8 primed call in NEXT":   {"Init == x = 0\nNext == x < 2 /\\ x' = x + 1 /\\ F(x') < 2\n", "F <- G\nINIT Init\nNEXT Next", ""},
+		"Lv state invariant":       {"C == F(x)\nInit == x = 0\n" + next + "Inv == C = 0\n", "F <- G\nINIT Init\nNEXT Next\nINVARIANT Inv", ""},
+		"W9 through a definition":  {"Init == x = 0\n" + next + "Inv == H(x) = 0\n", "F <- G\nINIT Init\nNEXT Next\nINVARIANT Inv", ""},
+		"W12 SPECIFICATION":        {"Init == x = 0\nNext == F(x) < 2 /\\ x' = x + 1\nSpec == Init /\\ [][Next]_x\n", "F <- G\nSPECIFICATION Spec", ""},
+		"Lp state property":        {"Init == x = 1\n" + next + "P == T(x)\n", "T <- U\nINIT Init\nNEXT Next\nPROPERTY P", ""},
+		"constant operator":        {"Init == x = 0 /\\ K(x) = 0\n" + next, "K <- GK\nINIT Init\nNEXT Next", ""},
+		"lowered weight":           {"Init == x = 0 /\\ G(x) = 0\n" + next, "G <- F\nINIT Init\nNEXT Next", ""},
+		"Lv2 primed call in INIT":  {"Init == x = 0 /\\ F(x') = 0\n" + next, "F <- G\nINIT Init\nNEXT Next", "raises the level of INIT Init from state to action"},
+		"W4 second parameter":      {"Init == x = 0 /\\ F2(0, x') = 0\n" + next, "F2 <- G2\nINIT Init\nNEXT Next", "raises the level of INIT Init"},
+		"W10 through a definition": {"Init == x = 0 /\\ H(x') = 0\n" + next, "F <- G\nINIT Init\nNEXT Next", "raises the level of INIT Init"},
+		"W7 primed invariant":      {"Init == x = 0\n" + next + "Inv == T(x')\n", "T <- U\nINIT Init\nNEXT Next\nINVARIANT Inv", "raises the level of INVARIANT Inv from constant to action"},
+		"W11 SPECIFICATION":        {"Init == x = 0 /\\ F(x') = 0\n" + next + "Spec == Init /\\ [][Next]_x\n", "F <- G\nSPECIFICATION Spec", "fails SANY's level check"},
+		"Lp2 action property":      {"Init == x = 0\n" + next + "P == T(x')\n", "T <- U\nINIT Init\nNEXT Next\nPROPERTY P", "moves a conjunct of PROPERTY P"},
+		"M1 maximum level":         {"Init == x = 0\n" + next + "P == E([](x >= 0))\n", "E <- EG\nINIT Init\nNEXT Next\nPROPERTY P", "level of argument 1 exceeds the maximum level"},
 	} {
-		_, err := exportModules(t, src, nil, cfg+"\nINIT Init\nNEXT Next\n")
-		if why == "" {
-			assert.NoError(t, err, cfg)
-			continue
+		for _, unapplied := range []bool{false, true} {
+			d, err := ExportWith(context.Background(), modulegraph.Input{Path: "Root.tla", FileName: "Root", Text: []byte(head + c.defs + "====\n")}, nil, "Root.cfg", []byte("CONSTANT "+c.cfg+"\n"), Options{KeepOverridesUnapplied: unapplied})
+			if c.why != "" {
+				assert.ErrorContains(t, err, c.why, name)
+				continue
+			}
+			require.NoError(t, err, name)
+			assert.Equal(t, unapplied, d.ConfigOverridesUnapplied)
 		}
-		assert.ErrorContains(t, err, why, cfg)
-		assert.ErrorContains(t, err, "can raise the level of a call", cfg)
 	}
 }
 
-func TestOverrideUnknownWeightsReported(t *testing.T) {
-	zero, one := 0, 1
-	graph := &semantic.ResolvedGraph{Root: 1, Nodes: []semantic.ResolvedNode{
-		{ID: 1, Kind: "module", Symbols: map[string]uint64{"F": 2, "G": 3}},
-		{ID: 2, Kind: "definition", Name: "F", Level: &zero, Arity: &one, Params: []uint64{5}, Body: 4, Weights: []int{0}},
-		{ID: 3, Kind: "definition", Name: "G", Level: &zero, Arity: &one, Params: []uint64{6}, Body: 4},
-		{ID: 4, Kind: "integer"},
-		{ID: 5, Kind: "formal", Name: "a"},
-		{ID: 6, Kind: "formal", Name: "a"},
-	}}
-	_, _, _, err := resolveOverrides(graph, []Directive{{Kind: "CONSTANT", Name: "F", Override: "G"}}, true)
-	assert.ErrorContains(t, err, "no level weights for G")
+// The applied graph carries the levels the specification has with the
+// override applied; the unapplied one keeps SANY's levels as written.
+func TestOverrideLevelsFollowReplacement(t *testing.T) {
+	const src = "---- MODULE Root ----\nEXTENDS Naturals\nVARIABLE x\nF(a) == 0\nG(a) == a\nC == F(x)\nInit == x = 0\nNext == F(x) < 2 /\\ x' = x + 1\nInv == C = 0\n====\n"
+	const cfg = "CONSTANT F <- G\nINIT Init\nNEXT Next\nINVARIANT Inv\n"
+	levels := func(unapplied bool) map[string]int {
+		d, err := ExportWith(context.Background(), modulegraph.Input{Path: "Root.tla", FileName: "Root", Text: []byte(src)}, nil, "Root.cfg", []byte(cfg), Options{KeepOverridesUnapplied: unapplied})
+		require.NoError(t, err)
+		byID := map[uint64]semantic.ResolvedNode{}
+		for _, n := range d.Nodes {
+			byID[n.ID] = n
+		}
+		out := map[string]int{}
+		root := byID[d.Root]
+		for _, name := range []string{"C", "Inv", "Next"} {
+			out[name] = *byID[root.Symbols[name]].Level
+		}
+		for _, n := range d.Nodes {
+			if op := byID[n.Operator]; n.Kind == "apply" && (op.Name == "F" || op.Name == "G") && n.Span != nil && n.Span.Start[0] == 8 {
+				out["call"] = *n.Level
+			}
+		}
+		return out
+	}
+	assert.Equal(t, map[string]int{"C": 1, "Inv": 1, "Next": 2, "call": 1}, levels(false))
+	assert.Equal(t, map[string]int{"C": 0, "Inv": 0, "Next": 2, "call": 0}, levels(true))
+}
+
+// SANY's level checker cannot level a replacement that reaches its target's
+// uses again. An override that changes no level, weight or maximum argument
+// level keeps the levels as written (tlx OvrEntryLet, a LET INSTANCE of the
+// target's module); so does a cycle through the override, whose replacement
+// is RECURSIVE (CyclicRedefineSubAction). A LET INSTANCE replacement that
+// raises a weight is levelled: the call in Next becomes state level.
+func TestOverrideRelevelReentry(t *testing.T) {
+	base := map[string]string{"Base": "---- MODULE Base ----\nEXTENDS Naturals\nVARIABLE x\nOk(v) == v < 4\nStill(v) == TRUE\nInit == x = 0\nNext == Ok(x) /\\ Still(x) /\\ x' = x + 1\n====\n"}
+	for name, c := range map[string]struct {
+		root, cfg, level string // level: the call's level in Next
+	}{
+		"same levels":    {"EXTENDS Base\nWeakOk(v) == LET CC == INSTANCE Base IN CC!Ok(v) \\/ v = 4\n", "Ok <- WeakOk", "1"},
+		"cycle":          {"EXTENDS Base\nLoud(v) == IF v = 0 THEN TRUE ELSE Still(v - 1)\n", "Still <- Loud", "0"},
+		"raised via LET": {"EXTENDS Base\nLoud(v) == LET CC == INSTANCE Base IN CC!Still(v) /\\ v = v\n", "Still <- Loud", "1"},
+	} {
+		d, err := exportModules(t, "---- MODULE Root ----\n"+c.root+"====\n", base, "CONSTANT "+c.cfg+"\nINIT Init\nNEXT Next\n")
+		require.NoError(t, err, name)
+		require.Len(t, d.ConfigOverrides, 1, name)
+		o := d.ConfigOverrides[0]
+		for _, n := range d.Nodes {
+			if n.Kind == "apply" && n.Operator == o.Definition && n.Span != nil && n.Span.Source == "Base" {
+				assert.Equal(t, c.level, fmt.Sprint(*n.Level), name)
+			}
+		}
+	}
+}
+
+// Review cases on #15: a cyclic replacement still meets the context bounds,
+// a constant's replacement raised by another override is refused, a
+// conjunct inside an INSTANCE copy of a property is walked, a replacement
+// that only differs in its operator-argument conditions is level-checked,
+// and a proxy of arity 2 keeps the graph in ID order.
+func TestOverrideRelevelReviewCases(t *testing.T) {
+	head := "---- MODULE Root ----\nEXTENDS Naturals\nCONSTANT N\nVARIABLE x\nF(a) == 0\nG(a) == a\nRec(a) == IF a = 0 THEN 0 ELSE F(a - 1)\nD == F(x')\nPrime(z) == z' = 0\nF2(Op(_), a) == Op(0) /\\ a = a\nG2(Op(_), a) == Op(a) /\\ a = a\n"
+	for name, c := range map[string]struct{ defs, cfg, why string }{
+		"cyclic replacement in INIT":   {"Init == x = 0 /\\ F(x') = 0\nNext == x' = x\n", "F <- Rec\nINIT Init\nNEXT Next", "raises the level of INIT Init"},
+		"cyclic replacement elsewhere": {"Init == x = 0\nNext == x' = x /\\ F(x) = 0\n", "F <- Rec\nINIT Init\nNEXT Next", ""},
+		"constant replacement raised":  {"Init == x = 0 /\\ N = 0\nNext == x' = x\n", "N <- D F <- G\nINIT Init\nNEXT Next", "raises the level of D, which replaces N"},
+		"operator argument condition":  {"Init == x = 0\nNext == x' = x /\\ F2(Prime, x')\n", "F2 <- G2\nINIT Init\nNEXT Next", "fails SANY's level check"},
+	} {
+		_, err := exportModules(t, head+c.defs+"====\n", nil, "CONSTANT "+c.cfg+"\n")
+		if c.why == "" {
+			assert.NoError(t, err, name)
+		} else {
+			assert.ErrorContains(t, err, c.why, name)
+		}
+	}
+
+	inner := map[string]string{"Inner": "---- MODULE Inner ----\nEXTENDS Naturals\nVARIABLE x\nT(a) == TRUE\nP == [](x >= 0) /\\ T([](x = 0))\n====\n"}
+	_, err := exportModules(t, "---- MODULE Root ----\nEXTENDS Inner\nU(a) == a\nI == INSTANCE Inner\nProp == I!P\nInit == x = 0\nNext == x' = x\n====\n", inner, "CONSTANT T <- U\nINIT Init\nNEXT Next\nPROPERTY Prop\n")
+	assert.ErrorContains(t, err, "moves a conjunct of PROPERTY Prop")
+
+	two := map[string]string{"Two": "---- MODULE Two ----\nEXTENDS Naturals\nCONSTANT K(_, _)\nAlt(a, b) == a + b\nUse == K(1, 2) + Alt(3, 4)\n====\n"}
+	d, err := exportModules(t, "---- MODULE Root ----\nEXTENDS Two\nI == INSTANCE Two WITH K <- LAMBDA a, b: a * b\nVARIABLE x\nInit == x = <<Use, I!Use>>\nNext == x' = x\n====\n", two, "CONSTANT K <- Alt\nINIT Init\nNEXT Next\n")
+	require.NoError(t, err)
+	assert.True(t, slices.IsSortedFunc(d.Nodes, func(a, b semantic.ResolvedNode) int { return int(a.ID) - int(b.ID) }), "nodes out of ID order")
+	proxied := false
+	for _, n := range d.Nodes {
+		proxied = proxied || n.Name == "K$override"
+	}
+	assert.True(t, proxied, "K is not proxied")
 }

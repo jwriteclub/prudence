@@ -45,15 +45,18 @@ func nodeArity(n *semantic.ResolvedNode) int {
 // graph gets the same effect by retargeting each operator reference from C
 // to D and the root symbol C to D; a consumer then sees an ordinary
 // definition. Shapes whose TLC meaning depends on evaluation details are
-// refused: chained or repeated overrides, an arity change, and a replacement
-// that can raise the level of a use of its target (node levels would become
-// stale).
+// refused: chained or repeated overrides, an arity change and a replacement
+// of higher level than its target. An override of a definition is
+// level-checked again with every use redirected (relevelOverrides): the
+// graph takes the new levels, and a level that reaches a cfg context TLC
+// cannot evaluate is refused.
 //
 // With apply false the overrides are validated and recorded the same way but
 // the graph and the root symbols are left as parsed, apart from the recursive
 // mark of a cycle through an override. A consumer that applies the overrides
-// itself reads an INSTANCE substitution before the override, as TLC does.
-func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, apply bool) (kept []Directive, overrides []Override, ignored []Directive, err error) {
+// itself reads an INSTANCE substitution before the override, as TLC does, and
+// recomputes the levels itself.
+func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, apply bool, relevel relevelFunc) (kept []Directive, overrides []Override, ignored []Directive, err error) {
 	kept = []Directive{}
 	nodes := make(map[uint64]*semantic.ResolvedNode, len(graph.Nodes))
 	for i := range graph.Nodes {
@@ -162,23 +165,39 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 		return kept, overrides, ignored, nil
 	}
 	markRecursive(nodes, retarget, overrides)
+	if err := relevelOverrides(graph, nodes, root, kept, overrides, retarget, apply, relevel); err != nil {
+		return nil, nil, nil, err
+	}
 	if !apply {
 		return kept, overrides, ignored, nil
 	}
-	if err := checkInstanceScope(graph, nodes, retarget, overrides); err != nil {
-		return nil, nil, nil, err
+	proxied := instanceProxies(graph, nodes, retarget, overrides)
+	refs := make(map[uint64]uint64, len(retarget)) // what each reference to a target now names
+	for target, to := range retarget {
+		refs[target] = to
+	}
+	var proxies []semantic.ResolvedNode
+	next := graph.Nodes[len(graph.Nodes)-1].ID + 1 // the nodes are in ID order
+	for _, o := range overrides {
+		if proxied[o.Target] {
+			var made []semantic.ResolvedNode
+			made, next = proxyNodes(nodes, root, o, next)
+			refs[o.Target] = made[0].ID
+			proxies = append(proxies, made...)
+		}
 	}
 	for i := range graph.Nodes {
 		n := &graph.Nodes[i]
 		for j := range n.Substitutions {
-			if to, ok := retarget[n.Substitutions[j].Target]; ok && !forwards(nodes, n.Substitutions[j]) {
+			sub := n.Substitutions[j]
+			if to, ok := refs[sub.Target]; ok && (proxied[sub.Target] || !forwards(nodes, sub)) {
 				n.Substitutions[j].Target = to
 			}
 		}
 	}
 	for i := range graph.Nodes {
 		n := &graph.Nodes[i]
-		if to, ok := retarget[n.Operator]; ok {
+		if to, ok := refs[n.Operator]; ok {
 			n.Operator = to
 		}
 	}
@@ -192,7 +211,43 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 			root.Symbols[name] = retarget[id]
 		}
 	}
+	for _, p := range proxies {
+		if p.Kind == "definition" {
+			root.Definitions = append(root.Definitions, p.ID)
+		}
+	}
+	graph.Nodes = append(graph.Nodes, proxies...) // root is not used after this: the append can move the nodes
 	return kept, overrides, ignored, nil
+}
+
+// proxyNodes builds the definition that stands for the overridden constant
+// of o where the graph cannot retarget its uses to the replacement directly
+// (instanceProxies): N$override(p1, ..., pk) == Replacement(p1, ..., pk) in
+// the root module (a name no TLA+ identifier has, so it never clashes with N), with node IDs from next on. It returns the nodes, the definition
+// first, and the next free ID. TLC attaches the replacement to the
+// constant's own node in the same way, so an INSTANCE substitution of the
+// constant binds this definition alone: inside the instance it stands for
+// the substituted value, elsewhere for the replacement.
+func proxyNodes(nodes map[uint64]*semantic.ResolvedNode, root *semantic.ResolvedNode, o Override, next uint64) ([]semantic.ResolvedNode, uint64) {
+	target, definition := nodes[o.Target], nodes[o.Definition]
+	arity := nodeArity(target)
+	def := semantic.ResolvedNode{ID: next, Kind: "definition", Name: target.Name + "$override", Level: definition.Level, Module: root.ID, Arity: &arity}
+	next++
+	body := semantic.ResolvedNode{ID: next, Kind: "apply", Operator: definition.ID, Level: definition.Level}
+	next++
+	def.Body = body.ID
+	var rest []semantic.ResolvedNode // each formal then its reference, in ID order
+	zero, constant := 0, 0
+	for i := range arity {
+		formal := semantic.ResolvedNode{ID: next, Kind: "formal", Name: fmt.Sprintf("p%d", i+1), Module: root.ID, Arity: &zero}
+		next++
+		ref := semantic.ResolvedNode{ID: next, Kind: "apply", Operator: formal.ID, Level: &constant}
+		next++
+		def.Params = append(def.Params, formal.ID)
+		body.Args = append(body.Args, ref.ID)
+		rest = append(rest, formal, ref)
+	}
+	return append([]semantic.ResolvedNode{def, body}, rest...), next
 }
 
 // scopedOverride resolves `CONSTANT Name <-[M] Override` as TLC does
@@ -273,15 +328,11 @@ func scopedTargets(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.Res
 	return out
 }
 
-// levelCheck refuses a replacement that can raise the level of an expression
-// that uses its target, and one whose levels the level checker did not record.
-// The level of an application is the larger of the operator's own level and
-// the levels of the arguments whose parameters have weight 1. TLC evaluates
-// the replacement at every call site without checking levels again, so a
-// higher level, or a weight of 1 where the target's is 0, would leave the
-// exported levels of those call sites too low. An application of a declared
-// constant operator already takes every argument's level, so only a
-// definition target has weights to compare.
+// levelCheck refuses a replacement of higher level than its target, and one
+// whose level the level checker did not record. TLC evaluates the
+// replacement at every use of the target without checking levels again.
+// Parameter weights and maximum argument levels are compared in context by
+// relevelOverrides instead.
 func levelCheck(d Directive, target, definition *semantic.ResolvedNode) error {
 	for _, n := range []*semantic.ResolvedNode{target, definition} {
 		if n.Level == nil {
@@ -290,20 +341,6 @@ func levelCheck(d Directive, target, definition *semantic.ResolvedNode) error {
 	}
 	if *definition.Level > *target.Level {
 		return overrideError(d, "replacement has a higher level than its target")
-	}
-	if target.Kind != "definition" {
-		return nil
-	}
-	arity := nodeArity(target)
-	for _, n := range []*semantic.ResolvedNode{target, definition} {
-		if len(n.Weights) != arity {
-			return overrideError(d, fmt.Sprintf("no level weights for %s, so the replacement's parameter levels cannot be compared", n.Name))
-		}
-	}
-	for i := range arity {
-		if definition.Weights[i] > target.Weights[i] {
-			return overrideError(d, fmt.Sprintf("replacement passes the level of parameter %d through where its target does not, so it can raise the level of a call", i+1))
-		}
 	}
 	return nil
 }
@@ -315,8 +352,8 @@ func forwards(nodes map[uint64]*semantic.ResolvedNode, sub semantic.Substitution
 	return v != nil && v.Operator == sub.Target && len(v.Args) == 0 && (v.Kind == "apply" || v.Kind == "opArg")
 }
 
-// checkInstanceScope refuses an override whose target an INSTANCE substitution
-// binds when the graph cannot keep the two apart.
+// instanceProxies returns the override targets that an INSTANCE substitution
+// binds where retargeting their uses to the replacement would merge the two.
 //
 // A cfg override replaces the root module's declaration; an INSTANCE
 // substitution binds the instantiated copy's declaration and wins inside the
@@ -327,14 +364,20 @@ func forwards(nodes map[uint64]*semantic.ResolvedNode, sub semantic.Substitution
 // instance the replacement then stands for the substituted value. That is
 // exact unless the replacement stands for more than this one declaration
 // there: when the instantiated module can name the replacement itself, or
-// when another override target has the same replacement. Both are refused.
+// when another override target has the same replacement.
 //
 // A substitution of the target for itself (an implicit N <- N) only forwards
 // the overridden value and is left as it is, so the replacement is evaluated
 // inside the instance. TLC evaluates it outside, which differs when the
-// replacement reads a declaration that the same instance substitutes; that
-// is refused too.
-func checkInstanceScope(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.ResolvedNode, retarget map[uint64]uint64, overrides []Override) error {
+// replacement reads a declaration that the same instance substitutes.
+//
+// Each of these three targets gets a definition of its own that calls the
+// replacement (proxyNodes), and its uses and substitutions, forwarding ones
+// included, move to that definition: the substitution then binds the target
+// alone, and a forwarded value is the definition read outside the instance.
+// Other targets keep the plain rewrite, so their exports are unchanged.
+func instanceProxies(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.ResolvedNode, retarget map[uint64]uint64, overrides []Override) map[uint64]bool {
+	proxied := map[uint64]bool{}
 	byTarget := make(map[uint64]Override, len(overrides))
 	shared := map[uint64]int{} // overrides per replacement
 	for _, o := range overrides {
@@ -353,15 +396,8 @@ func checkInstanceScope(graph *semantic.ResolvedGraph, nodes map[uint64]*semanti
 		n := &graph.Nodes[i]
 		for _, sub := range n.Substitutions {
 			o, ok := byTarget[sub.Target]
-			if !ok {
+			if !ok || proxied[o.Target] {
 				continue
-			}
-			at := ""
-			if sub.Span != nil {
-				at = fmt.Sprintf(" at %s:%d:%d", sub.Span.Source, sub.Span.Start[0], sub.Span.Start[1])
-			}
-			refuse := func(why string) error {
-				return fmt.Errorf("%s:%d:%d: cfg override %s <- %s: %s", o.Span.Source, o.Span.Start[0], o.Span.Start[1], o.Name, o.Override, why)
 			}
 			if forwards(nodes, sub) {
 				r, done := reads[o.Definition]
@@ -372,27 +408,24 @@ func checkInstanceScope(graph *semantic.ResolvedGraph, nodes map[uint64]*semanti
 				}
 				for _, other := range n.Substitutions {
 					if other.Target != sub.Target && r[other.Target] && !forwards(nodes, other) {
-						name := ""
-						if t := nodes[other.Target]; t != nil {
-							name = t.Name
-						}
-						return refuse(fmt.Sprintf("%s reads %s, which the instance%s substitutes, but TLC evaluates the forwarded %s outside the instance", o.Override, name, at, o.Name))
+						proxied[o.Target] = true
 					}
 				}
 				continue
 			}
 			if shared[o.Definition] > 1 {
-				return refuse(fmt.Sprintf("%s also replaces another target, so the substitution of %s%s cannot bind it alone", o.Override, o.Name, at))
+				proxied[o.Target] = true
+				continue
 			}
 			if _, done := visible[n.ToModule]; !done {
 				visible[n.ToModule] = visibleModules(nodes, instantiates, n.ToModule)
 			}
 			if def := nodes[o.Definition]; def != nil && visible[n.ToModule][def.Module] {
-				return refuse(fmt.Sprintf("%s is visible inside the instance that substitutes %s%s, so the graph cannot keep the substitution apart from the override", o.Override, o.Name, at))
+				proxied[o.Target] = true
 			}
 		}
 	}
-	return nil
+	return proxied
 }
 
 // visibleModules returns the modules whose definitions an instance of module

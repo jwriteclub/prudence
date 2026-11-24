@@ -159,11 +159,11 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 	if len(a.Validation) > 0 {
 		return nil, fmt.Errorf("%s: PlusCal translation validation failed", a.Validation[0].Input.Path)
 	}
-	graph, err := semantic.ExportResolved(ctx, a, limits.MaxDepth)
+	graph, releveler, err := semantic.ExportResolvedRelevel(ctx, a, limits.MaxDepth)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", root.Path, err)
 	}
-	directives, overrides, ignored, err := resolveOverrides(graph, directives, !opts.KeepOverridesUnapplied)
+	directives, overrides, ignored, err := resolveOverrides(graph, directives, !opts.KeepOverridesUnapplied, releveler.Relevel)
 	if err != nil {
 		return nil, err
 	}

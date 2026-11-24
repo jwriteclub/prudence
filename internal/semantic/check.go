@@ -55,9 +55,10 @@ func CheckFlatExternal(ctx stdcontext.Context, acquisition *modulegraph.Acquisit
 
 // The internal exporter takes a snapshot of the same completed run as Check.
 type checkedGraph struct {
-	root    *moduleNode
-	modules []*moduleNode
-	checker *levelChecker
+	root     *moduleNode
+	modules  []*moduleNode
+	checker  *levelChecker
+	identity levelIdentity
 }
 
 func checkFlatExternal(ctx stdcontext.Context, acquisition *modulegraph.Acquisition, maxDepth int, levels bool, graph *checkedGraph) (out CheckOutcome) {
@@ -70,6 +71,7 @@ func checkFlatExternal(ctx stdcontext.Context, acquisition *modulegraph.Acquisit
 	var trace flatProfileTrace
 	var checker *levelChecker
 	var hook func(*moduleNode, *Errors) error
+	var identity levelIdentity
 	observed := 0
 	record := func(all []Detail, stage CheckStage) {
 		for _, d := range all[observed:] {
@@ -80,7 +82,7 @@ func checkFlatExternal(ctx stdcontext.Context, acquisition *modulegraph.Acquisit
 	}
 	if levels {
 		ids := make(map[leafNode]levelSymbol)
-		identity := func(n leafNode) (uint64, uint32, error) {
+		identity = func(n leafNode) (uint64, uint32, error) {
 			if s, ok := ids[n]; ok {
 				return s.id, s.hash, nil
 			}
@@ -122,7 +124,7 @@ func checkFlatExternal(ctx stdcontext.Context, acquisition *modulegraph.Acquisit
 		record(details, StageGeneration)
 	}
 	if graph != nil && err == nil {
-		*graph = checkedGraph{root, modules, checker}
+		*graph = checkedGraph{root, modules, checker, identity}
 	}
 	out.Examined = examined
 	switch {

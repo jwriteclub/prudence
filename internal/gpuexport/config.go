@@ -17,10 +17,16 @@ import (
 )
 
 type Directive struct {
-	Kind  string              `json:"kind"`
-	Name  string              `json:"name,omitempty"`
-	Value *ConfigValue        `json:"value,omitempty"`
-	Span  semantic.SourceSpan `json:"span"`
+	Kind  string       `json:"kind"`
+	Name  string       `json:"name,omitempty"`
+	Value *ConfigValue `json:"value,omitempty"`
+	// Override names the root definition of a `CONSTANT Name <- Override`
+	// substitution. Export resolves it in the graph and reports it under
+	// cfg_overrides; it never reaches the cfg list.
+	Override string `json:"override,omitempty"`
+	// Module names M of a module-scoped `CONSTANT Name <-[M] Override`.
+	Module string              `json:"module,omitempty"`
+	Span   semantic.SourceSpan `json:"span"`
 }
 type ConfigValue struct {
 	Kind  string        `json:"kind"`
@@ -48,11 +54,15 @@ func configSection(s string) (kind string, list bool) {
 		return "INVARIANT", true
 	case "PROPERTY", "PROPERTIES":
 		return "PROPERTY", true
-	case "INIT", "NEXT", "VIEW", "SYMMETRY", "SPECIFICATION", "CHECK_DEADLOCK":
+	case "POSTCONDITION", "POSTCONDITIONS":
+		// TLC evaluates each named postcondition once after the run; the
+		// consumer checks it, so it is exported like an invariant name.
+		return "POSTCONDITION", true
+	case "INIT", "NEXT", "VIEW", "SYMMETRY", "SPECIFICATION", "CHECK_DEADLOCK", "ALIAS":
 		return s, false
 	// TLC keywords must terminate a list even when unsupported. Otherwise a
 	// following ALIAS, for example, would be misread as an invariant name.
-	case "ALIAS", "POSTCONDITION", "POSTCONDITIONS", "_PERIODIC", "_RL_REWARD", "_POSSIBLE":
+	case "_PERIODIC", "_RL_REWARD", "_POSSIBLE":
 		return "unsupported", false
 	default:
 		return "", false
@@ -80,8 +90,20 @@ func parseConfig(ctx context.Context, path string, data []byte) ([]Directive, er
 		if kind == "" || kind == "unsupported" {
 			return nil, p.invalid("unsupported configuration directive")
 		}
+		// ModelConfig stores CHECK_DEADLOCK and ALIAS with a table put, so a
+		// repeat replaces the earlier setting.
+		repeatable := kind == "CHECK_DEADLOCK" || kind == "ALIAS"
 		if !list && single[kind] {
-			return nil, p.invalid("duplicate " + kind)
+			if !repeatable {
+				return nil, p.invalid("duplicate " + kind)
+			}
+			kept := directives[:0]
+			for _, d := range directives {
+				if d.Kind != kind {
+					kept = append(kept, d)
+				}
+			}
+			directives = kept
 		}
 		single[kind] = true
 		if err := p.next(); err != nil {
@@ -100,11 +122,36 @@ func parseConfig(ctx context.Context, path string, data []byte) ([]Directive, er
 			} else {
 				d.Name, err = p.identifier()
 				if err == nil && kind == "CONSTANT" {
-					if p.token.Image != "=" {
-						return nil, p.invalid("expected = (operator and module overrides unsupported)")
-					}
-					if err = p.next(); err == nil {
+					switch p.token.Image {
+					case "<-":
+						if err = p.next(); err != nil {
+							return nil, err
+						}
+						if p.token.Image == "[" {
+							if err = p.next(); err != nil {
+								return nil, err
+							}
+							if d.Module, err = p.identifier(); err != nil {
+								return nil, err
+							}
+							if p.token.Image != "]" {
+								return nil, p.invalid("expected ] after the module of <-[M]")
+							}
+							if err = p.next(); err != nil {
+								return nil, err
+							}
+						}
+						d.Override, err = p.identifier()
+					case "=":
+						if err = p.next(); err != nil {
+							return nil, err
+						}
+						if p.token.Image == "[" {
+							return nil, p.invalid("module-scoped assignment =[M] unsupported")
+						}
 						d.Value, err = p.value(1)
+					default:
+						return nil, p.invalid("expected = or <-")
 					}
 				}
 			}

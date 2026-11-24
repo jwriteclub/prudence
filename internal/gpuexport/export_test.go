@@ -125,9 +125,33 @@ func TestConfig(t *testing.T) {
 	if ds[0].Span.Start[0] != 1 || ds[6].Span.End[0] != 6 {
 		t.Fatal("cfg coordinates", ds)
 	}
-	for _, cfg := range []string{"CONSTANT K <- N", "CONSTANT K = {a,}", "CONSTANT K = {a b}", "CONSTANT K = \"a\\nb\"", "CONSTANT K = 999999999999", "NEXT", "NEXT A NEXT B", "INVARIANT I ALIAS X", "INIT /\\", "CHECK_DEADLOCK yes", "INVARIANTS I \x00 NEXT N"} {
+	for _, cfg := range []string{"CONSTANT K <- [M N", "CONSTANT K <- [M] 1", "CONSTANT K <- [1] N", "CONSTANT K = [M] 1", "CONSTANT K <- 1", "CONSTANT K N", "INVARIANT I _PERIODIC P", "CONSTANT K = {a,}", "CONSTANT K = {a b}", "CONSTANT K = \"a\\nb\"", "CONSTANT K = 999999999999", "NEXT", "NEXT A NEXT B", "ALIAS", "INIT /\\", "CHECK_DEADLOCK yes", "INVARIANTS I \x00 NEXT N"} {
 		if _, err := parseConfig(context.Background(), "control.cfg", []byte(cfg)); err == nil || !strings.Contains(err.Error(), "control.cfg") {
 			t.Errorf("invalid %q: %v", cfg, err)
+		}
+	}
+}
+
+// TLC reads POSTCONDITION and POSTCONDITIONS as name lists, repeatable and
+// interleaved with the other checking directives; each name is one directive.
+func TestConfigPostcondition(t *testing.T) {
+	cfg := "INVARIANT I POSTCONDITION P Q\nPOSTCONDITIONS R\nINVARIANT J"
+	ds, err := parseConfig(context.Background(), "post.cfg", []byte(cfg))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := [][2]string{{"INVARIANT", "I"}, {"POSTCONDITION", "P"}, {"POSTCONDITION", "Q"}, {"POSTCONDITION", "R"}, {"INVARIANT", "J"}}
+	if len(ds) != len(want) {
+		t.Fatal(ds)
+	}
+	for i, w := range want {
+		if ds[i].Kind != w[0] || ds[i].Name != w[1] {
+			t.Errorf("directive %d: %s %s, want %s %s", i, ds[i].Kind, ds[i].Name, w[0], w[1])
+		}
+	}
+	for _, bad := range []string{"POSTCONDITION", "POSTCONDITION 1", "POSTCONDITION P _PERIODIC Q"} {
+		if _, err := parseConfig(context.Background(), "post.cfg", []byte(bad)); err == nil {
+			t.Errorf("invalid %q accepted", bad)
 		}
 	}
 }

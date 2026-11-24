@@ -193,6 +193,7 @@ func (g *generator) expression(tree *generated.SyntaxTreeNode, depth int) (exprN
 		n, err := newString(g.pool, tree, true)
 		if n != nil {
 			g.pool.history.attach(n, ticket)
+			g.pool.literals = append(g.pool.literals, n)
 		}
 		return n, err
 	case generated.N_GeneralId:

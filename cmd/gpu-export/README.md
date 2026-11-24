@@ -6,10 +6,10 @@
 Run the following command from the repository root.
 
 ```sh
-go run ./cmd/gpu-export MODULE.tla MODEL.cfg > export.json
+go run ./cmd/gpu-export [-unapplied-overrides] [-lib DIR]... MODULE.tla MODEL.cfg > export.json
 ```
 
-The command reads dependencies beside the root module, then consults the bundled standard modules. A successful call writes one JSON document to stdout. A rejected or unsupported input produces a nonzero exit code and a reason on stderr.
+The command reads dependencies beside the root module, then consults the bundled standard modules, then each `-lib DIR` in the order given (repeatable; the order of TLC's class path with `tla2tools.jar` first, so a standard module wins over a library copy such as tlapm's `FiniteSets.tla`), then the bundled CommunityModules release (`internal/community`, revision 1805e9d), and last a later module of the root module's own file, as SANY falls back to `MonolithSpecExtractor` when no file resolves (for example `---- MODULE H ----` after the root module's `====`; its source path is the root's file). A module found through `-lib` is a `workspace` source, so a workspace copy of a CommunityModules module wins over the bundled one; a bundled module is a `community` source. Operators of either are exported from their TLA+ definitions, never from a Java override. A module found in none of these places is refused with its name (`module "M" is not in the workspace, the standard modules, the bundled CommunityModules release or the root module's file`). To match a TLC run given `-DTLA-Library=DIR` (for example the tlapm library, for `TLAPS` and `FiniteSetTheorems`), pass the same directories as `-lib`; the one difference is that a standard module still wins over a library copy (tlapm's `FiniteSets`, `Bags` and `RealTime` differ from the standard ones only in comments and layout), so standard-module operators keep their `standard` origin. With `-unapplied-overrides` the graph keeps every `<-` override unapplied (see `cfg_overrides_unapplied`). A successful call writes one JSON document to stdout. A rejected or unsupported input produces a nonzero exit code and a reason on stderr.
 
 ## Document identity
 
@@ -18,9 +18,13 @@ The command reads dependencies beside the root module, then consults the bundled
 | `schema`, `version` | `"prudence.resolved"` and `1` |
 | `root`, `modules` | Root module ID and external module IDs in dependency order |
 | `nodes` | Flat array of semantic objects with positive IDs local to the document |
-| `sources` | One record per acquired module with `module`, `path`, `origin` (`workspace` or `standard`) and `sha256` |
+| `sources` | One record per acquired module with `module`, `path`, `origin` (`workspace`, `standard` or `community`) and `sha256` |
 | `root_source_sha256`, `cfg_sha256` | Lowercase SHA-256 of the exact root and cfg bytes |
 | `cfg` | Parsed directives in input order |
+| `value_order` | `{"version":1,"source":"native","values":[...]}`: every cfg model or string value and every string literal value, in predicted TLC intern order (see below) |
+| `cfg_overrides` | Optional. One record per resolved `CONSTANT Name <- Definition` substitution: `name`, `override`, `target` (the replaced constant or definition node ID), `definition` (the root definition every former use of `target` now references) and `span`. The graph is already rewritten; the records are for reporting only. A module-scoped `CONSTANT Name <-[M] Definition` adds `module` (M) and `scope` (M's node ID) and yields one record per replaced definition: TLC attaches the replacement to the body of M's `Name`, and its lookup descends INSTANCE `substIn` wrappers to that body, so M's definition and every INSTANCE copy of it (`I!Name`, in any module or LET) are replaced, each recorded under its own `name`. A replacement that reaches its own target is recursive under the override, so every definition on that cycle is marked `recursive`; TLC overflows its stack when it precomputes such a constant, but the consumer evaluates it lazily and bounds a recursion that does not stop |
+| `cfg_overrides_unapplied` | Optional, `true` under `-unapplied-overrides`: the graph and `root.symbols` are left as parsed, every use of an override's `target` still references it, and `cfg_overrides` is the only record of the substitution (for a consumer that applies overrides itself, such as the claros front end) |
+| `cfg_ignored` | Optional. Directives dropped because they cannot change a verdict or a state count (currently `ALIAS`), in the same shape as `cfg` records |
 
 The CLI supplies basenames as path labels. Each source span has a `source` string and one-based inclusive `start` and `end` line/column pairs in SANY coordinates. Synthetic nodes can lack a span. A numeric `level` records the checked TLA+ level where available.
 
@@ -38,12 +42,13 @@ A reference is a numeric ID. An omitted list is empty. Array order follows the c
 | `integer`, `decimal`, `string` | String `value`. Integers use decimal notation, decimals preserve their parts, and strings carry the value from SANY |
 | `let` | Local `definitions`, `instances` and `body` |
 | `instance` | `toModule`, `params`, `substitutions`, optional `name` and `local` |
-| `substIn` | `fromModule` (instantiating), `toModule` (instantiated), `substitutions` and `body` |
+| `substIn` | `fromModule` (instantiating), `toModule` (instantiated), `substitutions` and `body`. Also the body of a named assumption that INSTANCE copies (SANY's `APSubstInNode`, which TLC evaluates exactly as a `SubstInNode`) |
 | `at` | Links back to the enclosing `except` application and update `component` |
 | `label` | `name`, `params`, `body` and nested `labels` |
 | `assume`, `assumeDefinition` | `body` and `module`. An assumption can reference its named declaration via `sourceDefinition` |
+| `theorem`, `theoremDefinition` | `module` and optional `sourceDefinition` (a `theoremDefinition` also has `name` and `local`). Markers only: TLC checks neither, so the statement and proof are not exported and no exported expression references them |
 
-Use `root.symbols` to look up cfg names in the root's resolved context. A module's `definitions` includes generated body definitions for local LETs. The declaration lists follow SANY's module accessors. A formal's ID distinguishes it from every other declaration with the same spelling.
+Use `root.symbols` to look up cfg names in the root's resolved context. After a `cfg_overrides` substitution only `root.symbols` names the replacement, as TLC rebinds only the root name: another module's `symbols` and `constants` still list the override's `target`, which no exported expression references any more. A module's `definitions` includes generated body definitions for local LETs. The declaration lists follow SANY's module accessors. A formal's ID distinguishes it from every other declaration with the same spelling.
 
 The following application binds two formals as a tuple over domain 80.
 
@@ -51,7 +56,7 @@ The following application binds two formals as a tuple over domain 80.
 {"id":90,"kind":"apply","operator":22,"args":[87],"binders":[{"params":[81,82],"domain":80,"tuple":true}],"level":1}
 ```
 
-An unbounded binder omits `domain`. The missing test of a CASE OTHER arm has ID zero in its pair's operand list. An `at` reference can create a cycle. INSTANCE substitutions carry a declaration `target` ID, an expression or operator argument `value` ID, an `implicit` flag and an optional `span`.
+An unbounded binder omits `domain`. The missing test of a CASE OTHER arm has ID zero in its pair's operand list. An `at` reference can create a cycle. INSTANCE substitutions carry a declaration `target` ID, an expression or operator argument `value` ID, an `implicit` flag and an optional `span`. After a `cfg_overrides` substitution whose target an INSTANCE substitution also binds, that substitution's `target` is the override's `definition`: a cfg override replaces the root module's declaration, while the substitution still binds the instantiated copy, so inside the instance the replacement stands for the substituted value. An implicit substitution of the target for itself keeps its `target`. Under `-unapplied-overrides` every substitution keeps its `target`, and the consumer reads it before the override.
 
 ## Configuration
 
@@ -67,4 +72,15 @@ Plural list directives normalize to their singular spelling. Each constant assig
 
 Supported value tags are `integer`, `string`, `boolean`, `model` and `set`. Set items retain lexical order and multiplicity. The parser accepts named selectors for INIT, NEXT, SPECIFICATION, INVARIANT, CONSTRAINT, ACTION_CONSTRAINT, PROPERTY, VIEW and SYMMETRY. The Rust consumer elaborates constants, validates selector arity and checks which operators and directives it supports.
 
-The v1 frontend accepts separate cfg and TLA+ files. It rejects unsupported cfg syntax (including module or operator overrides), theorem/proof nodes, semantic errors, resource stops and incomplete checks for the whole request.
+## Value order
+
+TLC 1.8.0 compares strings and model values by the order in which it interns their spellings as `UniqueString`s. `value_order` predicts that order without a JVM; only the relative order of its `values` is meaningful. TLC interns in four phases, and a spelling keeps the position of the first phase that reaches it.
+
+1. The cfg: model and string values in lexical order.
+2. SANY class initialization: the built-in operator names and the parser's operator table, in a fixed order.
+3. The parse: every token image (identifiers, keywords, numbers, operators), module by module in SANY's parse order, each module in source order. A string that is also spelled as a token anywhere in the closure, such as a declared name, a record field or a standard-module identifier, takes this position.
+4. Semantic analysis: the remaining string literals in node ID order, which follows SANY's node creation order. Literals under skipped THEOREM and proof units count here too, although only values of the graph and the cfg are listed.
+
+The prediction ignores names that no value can share: SyntaxTreeNode kind images (`N_...`), parser-synthesized names and the Java override method names TLC interns afterwards. Strings computed while TLC evaluates constants are not predicted; a consumer that meets a value outside `values` must refuse rather than guess. The field is additive within version 1.
+
+The v1 frontend accepts separate cfg and TLA+ files. It resolves root-level operator overrides (`C <- D`) into the graph and skips THEOREM and proof units. It resolves module-scoped overrides (`<-[M]`) the same way and rejects module-scoped assignments (`=[M]`), chained, repeated or arity-changing overrides, an override that can raise the level of a use of its target (a replacement of higher level, or one that passes a parameter's level through where the target does not), an override of a constant that an INSTANCE substitution also binds when the graph would merge the two (applied overrides only: the instantiated module can name the replacement, another override target shares the replacement, or an implicit forwarding substitution's replacement reads a declaration the same instance substitutes), references to a theorem, other unsupported cfg syntax, semantic errors, resource stops and incomplete checks for the whole request.

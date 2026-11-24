@@ -87,6 +87,8 @@ lists them, and [licenses/](licenses) holds the texts:
 - SANY's grammar, parser actions and semantic code come from the TLA+ project
   (MIT).
 - The parser's error formatting and generated behaviour follow JavaCC 4.0.
+- The bundled CommunityModules release (`internal/community`) is the TLA+
+  CommunityModules project's modules (MIT).
 - Java's uppercase and digit tables come from Unicode 13.0 data.
 
 [PROVENANCE](PROVENANCE) records the jigo commit the generated parser came

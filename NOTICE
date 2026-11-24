@@ -25,6 +25,12 @@ TLA+ (SANY)
   JAR and source revision pins and byte hashes are in
   internal/standard/README.md.
 
+TLA+ CommunityModules
+  Copyright (c) 2019 TLA+. MIT license, licenses/CommunityModules.txt.
+  internal/community embeds the unmodified modules/*.tla of revision
+  1805e9d5e1cef05d74806309fb87788e69b48f26; their byte hashes are in
+  internal/community/README.md.
+
 JavaCC 4.0
   Copyright 2003 Sun Microsystems, Inc., under licenses/JavaCC.txt; its
   source notice is in licenses/JavaCC-notice.txt. The parser's diagnostic

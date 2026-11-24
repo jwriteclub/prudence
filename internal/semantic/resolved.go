@@ -64,11 +64,24 @@ type ResolvedNode struct {
 	ToModule         uint64            `json:"toModule,omitempty"`
 	Substitutions    []Substitution    `json:"substitutions,omitempty"`
 	Labels           []uint64          `json:"labels,omitempty"`
+	// Weights holds a definition's per-parameter level weights from the level
+	// checker: 1 when the parameter's level can raise an application's level.
+	// It is not part of the graph.
+	Weights []int `json:"-"`
 }
 type ResolvedGraph struct {
 	Root    uint64         `json:"root"`
 	Modules []uint64       `json:"modules"`
 	Nodes   []ResolvedNode `json:"nodes"`
+	// Literals holds every string literal SANY created, in UID order, with
+	// those under omitted theorems and proofs. It is not part of the graph.
+	Literals []Literal `json:"-"`
+}
+
+// Literal is one string-literal node: its node ID and stripped value.
+type Literal struct {
+	ID    uint64
+	Value string
 }
 
 // ExportResolved materializes IDs from the same request-owned semantic objects
@@ -91,7 +104,7 @@ func ExportResolved(ctx stdcontext.Context, a *modulegraph.Acquisition, maxDepth
 	if !out.Levels || out.Aborted || g.root == nil {
 		return nil, fmt.Errorf("incomplete semantic or level check")
 	}
-	p := resolvedProjector{seen: make(map[levelNode]bool), checker: g.checker}
+	p := resolvedProjector{seen: make(map[levelNode]bool), checker: g.checker, theorems: theoremSpans(append([]*moduleNode{g.root}, g.modules...))}
 	graph := &ResolvedGraph{Root: p.ref(g.root), Modules: resolvedRefs(&p, g.modules)}
 	for i := 0; i < len(p.queue); i++ {
 		if err := ctx.Err(); err != nil {
@@ -104,15 +117,76 @@ func ExportResolved(ctx stdcontext.Context, a *modulegraph.Acquisition, maxDepth
 		graph.Nodes = append(graph.Nodes, n)
 	}
 	sort.Slice(graph.Nodes, func(i, j int) bool { return graph.Nodes[i].ID < graph.Nodes[j].ID })
+	for _, s := range g.root.owner.literals {
+		if !s.value.displayExact {
+			continue // never exported (project refuses it), so it orders nothing
+		}
+		graph.Literals = append(graph.Literals, Literal{ID: s.identity, Value: s.value.text})
+	}
 	return graph, nil
 }
 
 // Semantic headers allocate monotonically in one name pool spanning the
 // closure. Queueing a pointer once preserves sharing and terminates @ cycles.
 type resolvedProjector struct {
-	checker *levelChecker
-	seen    map[levelNode]bool
-	queue   []levelNode
+	checker  *levelChecker
+	seen     map[levelNode]bool
+	queue    []levelNode
+	theorems map[string][]*SourceSpan // theorem spans by source
+}
+
+// theoremSpans returns the span of every theorem in modules and their nested modules, by source.
+func theoremSpans(modules []*moduleNode) map[string][]*SourceSpan {
+	out := map[string][]*SourceSpan{}
+	seen := map[*moduleNode]bool{}
+	for len(modules) > 0 {
+		m := modules[len(modules)-1]
+		modules = modules[:len(modules)-1]
+		if m == nil || seen[m] {
+			continue
+		}
+		seen[m] = true
+		for _, u := range m.topLevel {
+			if t, ok := u.(*theoremNode); ok {
+				if sp := resolvedSpan(t.tree); sp != nil {
+					out[sp.Source] = append(out[sp.Source], sp)
+				}
+			}
+		}
+		for _, c := range m.context.orderedValues() {
+			if child, ok := c.(*moduleNode); ok {
+				modules = append(modules, child)
+			}
+		}
+	}
+	return out
+}
+
+// moduleDefinitions is a module's body definitions less those written inside a theorem: SANY lists the
+// definitions of a LET in a theorem's statement or proof (and their INSTANCE copies), but the statement and proof
+// are not exported and those bodies may name the theorem's NEW symbols. Such a definition's text lies inside the
+// theorem's; a module-level definition's never does.
+func (p *resolvedProjector) moduleDefinitions(defs []leafNode) []leafNode {
+	out := make([]leafNode, 0, len(defs))
+	for _, d := range defs {
+		if !p.insideTheorem(resolvedSpan(d.levelHeader().tree)) {
+			out = append(out, d)
+		}
+	}
+	return out
+}
+
+func (p *resolvedProjector) insideTheorem(sp *SourceSpan) bool {
+	if sp == nil {
+		return false
+	}
+	before := func(a, b [2]int) bool { return a[0] < b[0] || a[0] == b[0] && a[1] <= b[1] }
+	for _, t := range p.theorems[sp.Source] {
+		if before(t.Start, sp.Start) && before(sp.End, t.End) {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *resolvedProjector) ref(n levelNode) uint64 {
@@ -157,6 +231,16 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 	n := ResolvedNode{ID: h.identity, Span: resolvedSpan(h.tree)}
 	if s := p.checker.states[node]; s != nil && s.checked > 0 {
 		v := s.level
+		switch node.(type) {
+		case *labelNode, *assumeNode:
+			// tla2sany's LabelNode and AssumeNode take their level from
+			// their body; the checker keeps it there, not on the node.
+			d, err := p.checker.data(node)
+			if err != nil {
+				return n, err
+			}
+			v = d.level
+		}
 		n.Level = &v
 	}
 	if s, ok := node.(leafNode); ok {
@@ -179,7 +263,7 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		v.hasDeclarations(3)
 		n.Constants = resolvedRefs(p, v.constantCache)
 		n.Variables = resolvedRefs(p, v.variableCache)
-		n.Definitions = resolvedRefs(p, v.bodyDefinitions)
+		n.Definitions = resolvedRefs(p, p.moduleDefinitions(v.bodyDefinitions))
 		n.Instances = resolvedRefs(p, v.instances)
 		n.Statements = resolvedRefs(p, v.topLevel)
 		n.Assumptions = resolvedRefs(p, v.assumptions)
@@ -225,11 +309,17 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.Local = v.local
 		n.Recursive = v.inRecursive
 		n.Labels = resolvedRefs(p, v.labels.ordered())
+		if s := p.checker.states[node]; s != nil && s.checked > 0 {
+			n.Weights = append([]int{}, s.weights...)
+		}
 		if n.Kind == "definition" && n.Body == 0 {
 			return n, fmt.Errorf("missing operator body for %q at %v", n.Name, n.Span)
 		}
 	case *opApplNode:
 		n.Kind = "apply"
+		if err := theoremReference(v.operator, n.Span); err != nil {
+			return n, err
+		}
 		n.Operator = p.ref(v.operator)
 		n.Args = resolvedRefs(p, v.operands)
 		for _, param := range v.unbounded {
@@ -248,6 +338,9 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.Body = p.ref(v.body)
 	case *opArgNode:
 		n.Kind = "opArg"
+		if err := theoremReference(v.operator, n.Span); err != nil {
+			return n, err
+		}
 		n.Operator = p.ref(v.operator)
 		n.Module = p.ref(v.module)
 	case *numeralNode:
@@ -287,6 +380,16 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.FromModule = p.ref(v.instantiatingModule)
 		n.ToModule = p.ref(v.instantiatedModule)
 		n.Substitutions, err = p.subs(v.substs)
+	case *apSubstInNode:
+		// The body of an instantiated ASSUME or THEOREM (a ThmOrAssumpDefNode copied by INSTANCE). Only a named
+		// assumption's body is reached, since theorem bodies are not exported, and that body is an expression.
+		// TLC evaluates APSubstInKind exactly as SubstInKind (Tool.evalImplApSubstInKind binds each substitution
+		// in the enclosing context, then evaluates the body), so the node is exported as a substIn.
+		n.Kind = "substIn"
+		n.Body = p.ref(v.body)
+		n.FromModule = p.ref(v.instantiatingModule)
+		n.ToModule = p.ref(v.instantiatedModule)
+		n.Substitutions, err = p.subs(v.substs)
 	case *instanceNode:
 		n.Kind = "instance"
 		if v.name != nil {
@@ -304,9 +407,21 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.Body = p.ref(v.expression)
 		n.Module = p.ref(v.module)
 		n.SourceDefinition = p.ref(v.definition)
+	case *theoremNode:
+		// TLC neither checks theorems nor reads their proofs, so the statement
+		// and its proof stay out of the graph. Only the marker is exported.
+		n.Kind = "theorem"
+		n.Module = p.ref(v.module)
+		n.SourceDefinition = p.ref(v.definition)
 	case *thmOrAssumpDefNode:
 		if v.theorem {
-			return n, fmt.Errorf("unsupported theorem %q at %v", n.Name, n.Span)
+			// A named theorem keeps its symbol but not its body; project
+			// refuses every expression that references it.
+			n.Kind = "theoremDefinition"
+			n.Module = p.ref(v.module)
+			n.Local = v.local
+			n.SourceDefinition = p.ref(v.source)
+			break
 		}
 		n.Kind = "assumeDefinition"
 		n.Body = p.ref(v.body)
@@ -318,4 +433,13 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		return n, fmt.Errorf("unsupported semantic node %T at %v", node, n.Span)
 	}
 	return n, err
+}
+
+// theoremReference refuses an expression that names a theorem. TLC evaluates
+// such a reference as the theorem's statement, which the graph omits.
+func theoremReference(operator any, span *SourceSpan) error {
+	if d, ok := operator.(*thmOrAssumpDefNode); ok && d != nil && d.theorem {
+		return fmt.Errorf("unsupported reference to theorem %q at %v", d.header().name.text, span)
+	}
+	return nil
 }

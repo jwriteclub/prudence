@@ -1,0 +1,146 @@
+// Copyright 2026 Christopher O'Connell
+// SPDX-License-Identifier: Apache-2.0
+
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/jwriteclub/prudence/internal/community"
+)
+
+type exportedSource struct {
+	Module string `json:"module"`
+	Path   string `json:"path"`
+	Origin string `json:"origin"`
+	SHA256 string `json:"sha256"`
+}
+
+func exportSources(t *testing.T, args ...string) ([]exportedSource, error) {
+	t.Helper()
+	var out bytes.Buffer
+	if err := run(context.Background(), args, &out); err != nil {
+		return nil, err
+	}
+	var doc struct {
+		Sources []exportedSource `json:"sources"`
+	}
+	require.NoError(t, json.Unmarshal(out.Bytes(), &doc))
+	return doc.Sources, nil
+}
+
+func fileDigest(t *testing.T, path string) string {
+	t.Helper()
+	b, err := os.ReadFile(path)
+	require.NoError(t, err)
+	return fmt.Sprintf("%x", sha256.Sum256(b))
+}
+
+// testdata/lib/spec/Spec.tla extends Ext (in libA and libB), Shared (libB only), Local (beside Spec and in libA) and
+// FiniteSets (standard, and a different copy in libB).
+func TestLibraryPath(t *testing.T) {
+	dir := filepath.Join("testdata", "lib")
+	spec, cfg := filepath.Join(dir, "spec", "Spec.tla"), filepath.Join(dir, "spec", "Spec.cfg")
+	libA, libB := filepath.Join(dir, "libA"), filepath.Join(dir, "libB")
+
+	_, err := exportSources(t, spec, cfg)
+	assert.ErrorContains(t, err, `"Ext"`, "a library module resolves only through -lib")
+
+	sources, err := exportSources(t, "-lib", libA, "-lib", libB, spec, cfg)
+	require.NoError(t, err)
+	got := map[string]exportedSource{}
+	for _, s := range sources {
+		got[s.Module] = s
+	}
+	// The root's directory first, then each -lib directory in order; a library module is workspace source.
+	assert.Equal(t, exportedSource{"Local", "Local.tla", "workspace", fileDigest(t, filepath.Join(dir, "spec", "Local.tla"))}, got["Local"])
+	assert.Equal(t, exportedSource{"Ext", "Ext.tla", "workspace", fileDigest(t, filepath.Join(libA, "Ext.tla"))}, got["Ext"])
+	assert.Equal(t, exportedSource{"Shared", "Shared.tla", "workspace", fileDigest(t, filepath.Join(libB, "Shared.tla"))}, got["Shared"])
+	// A standard module wins over a library copy, as on TLC's class path with tla2tools.jar first.
+	assert.Equal(t, "standard", got["FiniteSets"].Origin)
+	assert.Equal(t, "standard", got["Naturals"].Origin)
+	assert.Len(t, sources, 7) // and Spec, and Sequences through FiniteSets
+}
+
+func TestLibraryPathMissingDirectory(t *testing.T) {
+	dir := filepath.Join("testdata", "lib")
+	_, err := exportSources(t, "-lib", filepath.Join(dir, "nope"), filepath.Join(dir, "spec", "Spec.tla"), filepath.Join(dir, "spec", "Spec.cfg"))
+	assert.ErrorContains(t, err, "nope")
+}
+
+// testdata/community/spec/Spec.tla extends Statistics (CommunityModules only), Relation (a vendored copy beside the
+// spec, and in CommunityModules) and Json (standard, and in CommunityModules).
+func TestCommunityModulesResolvedByDefault(t *testing.T) {
+	dir := filepath.Join("testdata", "community")
+	spec, cfg := filepath.Join(dir, "spec", "Spec.tla"), filepath.Join(dir, "spec", "Spec.cfg")
+	sources, err := exportSources(t, spec, cfg)
+	require.NoError(t, err)
+	got := map[string]exportedSource{}
+	for _, s := range sources {
+		got[s.Module] = s
+	}
+	statistics := fmt.Sprintf("%x", sha256.Sum256(community.Lookup("Statistics")))
+	assert.Equal(t, exportedSource{"Statistics", "Statistics.tla", "community", statistics}, got["Statistics"])
+	// A workspace copy of a CommunityModules module is a workspace module; a standard module shadows the release.
+	assert.Equal(t, exportedSource{"Relation", "Relation.tla", "workspace", fileDigest(t, filepath.Join(dir, "spec", "Relation.tla"))}, got["Relation"])
+	assert.Equal(t, "standard", got["Json"].Origin)
+}
+
+func TestCommunityModulesAfterLibraryDirectories(t *testing.T) {
+	dir := filepath.Join("testdata", "community")
+	lib := filepath.Join(dir, "lib")
+	sources, err := exportSources(t, "-lib", lib, filepath.Join(dir, "spec", "Spec.tla"), filepath.Join(dir, "spec", "Spec.cfg"))
+	require.NoError(t, err)
+	for _, s := range sources {
+		if s.Module == "Statistics" {
+			assert.Equal(t, exportedSource{"Statistics", "Statistics.tla", "workspace", fileDigest(t, filepath.Join(lib, "Statistics.tla"))}, s)
+			return
+		}
+	}
+	t.Fatal("Statistics not exported")
+}
+
+func TestMissingModuleRefusedByName(t *testing.T) {
+	dir := filepath.Join("testdata", "community", "missing")
+	_, err := exportSources(t, filepath.Join(dir, "Spec.tla"), filepath.Join(dir, "Spec.cfg"))
+	require.Error(t, err)
+	assert.ErrorContains(t, err, `module "NoSuchModule"`)
+	assert.ErrorContains(t, err, "bundled CommunityModules release")
+	assert.ErrorIs(t, err, fs.ErrNotExist)
+}
+
+// testdata/monolith/spec/Spec.tla extends Inner, which extends Base; both follow Spec in its own file, and
+// testdata/monolith/lib holds another Base. SANY reads a module from the root's file only once no file resolves it.
+func TestLaterModulesOfTheRootFile(t *testing.T) {
+	dir := filepath.Join("testdata", "monolith")
+	spec, cfg := filepath.Join(dir, "spec", "Spec.tla"), filepath.Join(dir, "spec", "Spec.cfg")
+	sources, err := exportSources(t, spec, cfg)
+	require.NoError(t, err)
+	got := map[string]exportedSource{}
+	for _, s := range sources {
+		got[s.Module] = s
+	}
+	assert.Equal(t, "Spec.tla", got["Inner"].Path)
+	assert.Equal(t, "workspace", got["Inner"].Origin)
+	assert.Equal(t, "Spec.tla", got["Base"].Path)
+
+	sources, err = exportSources(t, "-lib", filepath.Join(dir, "lib"), spec, cfg)
+	require.NoError(t, err)
+	got = map[string]exportedSource{}
+	for _, s := range sources {
+		got[s.Module] = s
+	}
+	assert.Equal(t, exportedSource{"Base", "Base.tla", "workspace", fileDigest(t, filepath.Join(dir, "lib", "Base.tla"))}, got["Base"])
+	assert.Equal(t, "Spec.tla", got["Inner"].Path)
+}

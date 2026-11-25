@@ -46,11 +46,14 @@ func nodeArity(n *semantic.ResolvedNode) int {
 // graph gets the same effect by retargeting each operator reference from C
 // to D and the root symbol C to D; a consumer then sees an ordinary
 // definition. Shapes whose TLC meaning depends on evaluation details are
-// refused: chained or repeated overrides, an arity change and a replacement
-// of higher level than its target. An override of a definition is
-// level-checked again with every use redirected (relevelOverrides): the
-// graph takes the new levels, and a level that reaches a cfg context TLC
-// cannot evaluate is refused.
+// refused: chained or repeated overrides and an arity change. A replacement
+// may have a higher level than its target, as in TLC (tlaplus/Examples
+// MCNano: CONSTANT CalculateHash(_,_,_) replaced by an action). The target
+// then has the replacement's level everywhere, never the declared one: an
+// override of a definition, and one that raises a declaration's level, is
+// level-checked again with every use redirected (relevelOverrides). The
+// graph takes the new levels, and an override that makes the specification
+// ill-formed, or puts a level where TLC cannot evaluate it, is refused.
 //
 // With apply false the overrides are validated and recorded the same way but
 // the graph and the root symbols are left as parsed, apart from the recursive
@@ -354,19 +357,15 @@ func scopedTargets(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.Res
 	return out
 }
 
-// levelCheck refuses a replacement of higher level than its target, and one
-// whose level the level checker did not record. TLC evaluates the
-// replacement at every use of the target without checking levels again.
-// Parameter weights and maximum argument levels are compared in context by
-// relevelOverrides instead.
+// levelCheck refuses a replacement or target whose level the level checker
+// did not record. TLC evaluates the replacement at every use of the target
+// without checking levels again; a higher level, parameter weights and
+// maximum argument levels are checked in context by relevelOverrides.
 func levelCheck(d Directive, target, definition *semantic.ResolvedNode) error {
 	for _, n := range []*semantic.ResolvedNode{target, definition} {
 		if n.Level == nil {
 			return overrideError(d, fmt.Sprintf("no level for %s, so the replacement's level cannot be compared", n.Name))
 		}
-	}
-	if *definition.Level > *target.Level {
-		return overrideError(d, "replacement has a higher level than its target")
 	}
 	return nil
 }

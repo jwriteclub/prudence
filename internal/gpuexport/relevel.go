@@ -31,7 +31,10 @@ var levelBounds = map[string]int{
 // relevelOverrides level-checks the specification again with the overrides
 // of definitions applied, since a replacement can pass a parameter's level
 // through where its target ignores it (raising the level of a call) or allow
-// a lower level for an argument.
+// a lower level for an argument, and with every override that raises a
+// declaration's level applied, since the declaration then has the
+// replacement's level at every use (an INSTANCE substitution of it
+// included), never its declared one.
 //
 // TLC itself never level-checks the replacement: it evaluates it at every
 // use of the target. Its static decisions still read SANY's levels of the
@@ -45,8 +48,17 @@ var levelBounds = map[string]int{
 // W11), since TLC splits those by the levels as written. A raised level
 // anywhere else changes nothing TLC decides (W3, W6, W8, W9, W12, Lv).
 //
+// Raising a declaration's level is itself accepted, as TLC accepts it: the
+// redirected check skips SANY's rule that a substitution for a declaration
+// stays within the declaration's level (semantic.Releveler.Relevel), so an
+// instance whose parameter forwards the overridden declaration follows the
+// replacement. Every check above still applies to the result: a use that the
+// raised level makes ill-formed (a prime of an action, an action in an
+// ASSUME of the root module's context, an action in INIT) is refused.
+//
 // Nothing changes when each replacement has its target's level, parameter
-// weights and maximum argument levels. SANY's checker cannot level a
+// weights and maximum argument levels; a replacement of a declaration that
+// does not raise its level keeps the declaration's level at its uses. SANY's checker cannot level a
 // replacement that reaches its target's uses again: on a cycle through the
 // override (markRecursive marked the replacement RECURSIVE) the levels stay
 // as written, as a consumer reads a RECURSIVE definition's level, and
@@ -58,7 +70,12 @@ func relevelOverrides(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.
 	redirect := map[uint64]uint64{}
 	var names []string
 	for _, o := range overrides {
-		if t := nodes[o.Target]; t != nil && t.Kind == "definition" {
+		t, def := nodes[o.Target], nodes[o.Definition]
+		if t == nil {
+			continue
+		}
+		raises := t.Kind != "definition" && t.Level != nil && def != nil && def.Level != nil && *def.Level > *t.Level
+		if t.Kind == "definition" || raises {
 			redirect[o.Target] = o.Definition
 			names = append(names, o.Name+" <- "+o.Override)
 		}
@@ -75,6 +92,28 @@ func relevelOverrides(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.
 	r, err := relevel(redirect)
 	if err != nil {
 		return refuse(fmt.Sprintf("level check with the override applied: %v", err))
+	}
+	// A declaration's replacement can itself rise through another redirect;
+	// the declaration then rises with it, so redirect it too and check again.
+	for !r.Unchanged && len(r.Errors) == 0 {
+		grew := false
+		for _, o := range overrides {
+			t := nodes[o.Target]
+			if _, done := redirect[o.Target]; done || t == nil || t.Kind == "definition" || t.Level == nil {
+				continue
+			}
+			if now, ok := r.Levels[o.Definition]; ok && now > *t.Level {
+				redirect[o.Target] = o.Definition
+				names = append(names, o.Name+" <- "+o.Override)
+				grew = true
+			}
+		}
+		if !grew {
+			break
+		}
+		if r, err = relevel(redirect); err != nil {
+			return refuse(fmt.Sprintf("level check with the override applied: %v", err))
+		}
 	}
 	if r.Unchanged {
 		return nil
@@ -112,16 +151,6 @@ func relevelOverrides(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.
 		for _, a := range graph.Nodes[i].Assumptions {
 			if old, now, ok := levels(a); ok && now > old && now > 0 {
 				return refuse(fmt.Sprintf("it makes an ASSUME%s %s level", spanText(nodes[a].Span), levelName(now)))
-			}
-		}
-	}
-	for _, o := range overrides {
-		// A use of an overridden declaration keeps the declaration's level, so
-		// its replacement must stay within it (levelCheck, with the levels as
-		// written) here too.
-		if t := nodes[o.Target]; t != nil && t.Kind != "definition" && t.Level != nil {
-			if now, ok := r.Levels[o.Definition]; ok && now > *t.Level {
-				return refuse(fmt.Sprintf("it raises the level of %s, which replaces %s, to %s", o.Override, o.Name, levelName(now)))
 			}
 		}
 	}

@@ -173,8 +173,6 @@ func TestOverrideRefusals(t *testing.T) {
 		"CONSTANTS x <- MCC K = 1 F <- MCF":                      "left side is not a constant or definition",
 		"CONSTANTS C <- MCF K = 1 F <- MCF":                      "arity 0 replaced by arity 1",
 		"CONSTANTS C <- MCC K = 1 F <- MCC":                      "arity 1 replaced by arity 0",
-		"CONSTANTS C <- MCInv K = 1 F <- MCF":                    "higher level",
-		"CONSTANTS C <- MCC K = 1 F <- MCF Bound <- Step":        "higher level",
 		"CONSTANTS C <- MCC K = 1 F <- MCF\nALIAS Missing":       "ALIAS Missing is not a root definition",
 		"CONSTANTS C <- [Root] MCC K = 1 F <- MCF":               "left side is not a definition of module Root",
 		"CONSTANTS C <- MCC K = 1 F <- MCF Bound <- [M] MCBound": "module M is not in the specification",
@@ -615,7 +613,7 @@ func TestOverrideRelevelReviewCases(t *testing.T) {
 	for name, c := range map[string]struct{ defs, cfg, why string }{
 		"cyclic replacement in INIT":   {"Init == x = 0 /\\ F(x') = 0\nNext == x' = x\n", "F <- Rec\nINIT Init\nNEXT Next", "raises the level of INIT Init"},
 		"cyclic replacement elsewhere": {"Init == x = 0\nNext == x' = x /\\ F(x) = 0\n", "F <- Rec\nINIT Init\nNEXT Next", ""},
-		"constant replacement raised":  {"Init == x = 0 /\\ N = 0\nNext == x' = x\n", "N <- D F <- G\nINIT Init\nNEXT Next", "raises the level of D, which replaces N"},
+		"constant replacement raised":  {"Init == x = 0 /\\ N = 0\nNext == x' = x\n", "N <- D F <- G\nINIT Init\nNEXT Next", "raises the level of INIT Init from state to action"},
 		"operator argument condition":  {"Init == x = 0\nNext == x' = x /\\ F2(Prime, x')\n", "F2 <- G2\nINIT Init\nNEXT Next", "fails SANY's level check"},
 	} {
 		_, err := exportModules(t, head+c.defs+"====\n", nil, "CONSTANT "+c.cfg+"\n")
@@ -639,4 +637,98 @@ func TestOverrideRelevelReviewCases(t *testing.T) {
 		proxied = proxied || n.Name == "K$override"
 	}
 	assert.True(t, proxied, "K is not proxied")
+}
+
+// nanoInner is tlaplus/Examples Nano in miniature: a constant operator
+// declared with an ASSUME about it and used in actions with a primed
+// argument. The root re-declares it and the cfg replaces it with an action,
+// as MCNano does (CalculateHash <- CalculateHashImpl).
+const nanoInner = "---- MODULE Inner ----\nEXTENDS Naturals\nCONSTANT H(_, _)\nVARIABLE y\n" +
+	"ASSUME \\A a, b : H(a, b) \\in BOOLEAN\n" +
+	"Init == y = 0\nNext == y < 3 /\\ H(y, y') \n"
+
+func nanoRoot(extra string) string {
+	return "---- MODULE Root ----\nEXTENDS Naturals\nCONSTANT H(_, _)\nVARIABLE hf, y\nI == INSTANCE Inner\n" +
+		"Impl(a, b) == b = a + 1 /\\ hf' = hf + 1\nConst == H(1, 2)\n" +
+		"Init == hf = 0 /\\ I!Init\nNext == I!Next\n" + extra + "====\n"
+}
+
+// A replacement may raise its target's level, as TLC accepts it (MCNano
+// passes there: 3003 states for MCNanoSmall). The declaration then has the
+// replacement's level at every use, an INSTANCE substitution included: the
+// applied graph levels Const, a constant as written, as an action, and the
+// unapplied graph keeps SANY's levels as written for the consumer to
+// recompute. The instantiated module's ASSUME is not one of the root's, which
+// TLC checks, so the raise does not reach it.
+func TestOverrideRaisesDeclarationLevel(t *testing.T) {
+	deps := map[string]string{"Inner": nanoInner + "====\n"}
+	for _, unapplied := range []bool{false, true} {
+		resolve := func(_ context.Context, name string) (modulegraph.Input, error) {
+			text, ok := deps[name]
+			if !ok {
+				return modulegraph.Input{}, fs.ErrNotExist
+			}
+			return modulegraph.Input{Path: name + ".tla", Text: []byte(text)}, nil
+		}
+		d, err := ExportWith(context.Background(), modulegraph.Input{Path: "Root.tla", FileName: "Root", Text: []byte(nanoRoot(""))}, resolve, "Root.cfg",
+			[]byte("CONSTANT H <- Impl\nINIT Init\nNEXT Next\n"), Options{KeepOverridesUnapplied: unapplied})
+		require.NoError(t, err, "unapplied %v", unapplied)
+		require.Len(t, d.ConfigOverrides, 1)
+		byID := map[uint64]semantic.ResolvedNode{}
+		for _, n := range d.Nodes {
+			byID[n.ID] = n
+		}
+		root := byID[d.Root]
+		want := 2
+		if unapplied {
+			want = 0
+		}
+		for _, name := range []string{"Const", "Next"} {
+			require.NotNil(t, byID[root.Symbols[name]].Level, name)
+		}
+		assert.Equal(t, want, *byID[root.Symbols["Const"]].Level, "unapplied %v", unapplied)
+		assert.Equal(t, 2, *byID[root.Symbols["Next"]].Level, "unapplied %v", unapplied)
+	}
+}
+
+// An override that raises a declaration's level is still refused where the
+// raised level makes the specification ill-formed or reaches a context TLC
+// cannot evaluate: an ASSUME of the root module, an INIT, and a prime of the
+// raised use inside the instantiated module.
+func TestOverrideRaisedDeclarationRefusals(t *testing.T) {
+	for name, c := range map[string]struct{ inner, extra, init, why string }{
+		"root ASSUME":        {"", "ASSUME \\A a \\in {1} : H(a, a) \\in BOOLEAN\n", "Init", "assumptions must be level 0"},
+		"INIT":               {"", "Init2 == Init /\\ H(1, 2)\n", "Init2", "raises the level of INIT Init2 from state to action"},
+		"primed in instance": {"Primed == H(1, 2)'\n", "", "Init", "Level error in instantiating module 'Inner'"},
+	} {
+		deps := map[string]string{"Inner": nanoInner + c.inner + "====\n"}
+		_, err := exportModules(t, nanoRoot(c.extra), deps, "CONSTANT H <- Impl\nINIT "+c.init+"\nNEXT Next\n")
+		assert.ErrorContains(t, err, c.why, name)
+	}
+}
+
+// The shapes once refused as "higher level" now export with their override
+// recorded: a constant raised to state level through a cycle (C <- MCInv,
+// marked RECURSIVE for the consumer), an unused definition raised to an
+// action, and a module-scoped raise of an unused definition to temporal.
+func TestOverrideFormerLevelRefusalsExport(t *testing.T) {
+	for cfg, name := range map[string]string{
+		"CONSTANTS C <- MCInv K = 1 F <- MCF":             "C",
+		"CONSTANTS C <- MCC K = 1 F <- MCF Bound <- Step": "Bound",
+	} {
+		d, err := exportOverride(t, cfg)
+		require.NoError(t, err, cfg)
+		found := false
+		for _, o := range d.ConfigOverrides {
+			found = found || o.Name == name
+		}
+		assert.True(t, found, cfg)
+	}
+	d, err := exportScoped(scopedRoot, "CONSTANT N = 5 Twice <- [Base] Spec SPECIFICATION Spec", Options{})
+	require.NoError(t, err)
+	found := false
+	for _, o := range d.ConfigOverrides {
+		found = found || (o.Name == "Twice" && o.Module == "Base")
+	}
+	assert.True(t, found)
 }

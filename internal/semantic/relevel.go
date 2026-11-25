@@ -67,34 +67,58 @@ type Relevelled struct {
 
 // Relevel runs SANY's level checker over every module again, in dependency
 // order, with each application of and operator argument naming a definition
-// whose node ID is a key of redirect naming the definition redirect maps it
-// to instead. Both must be user definitions of equal arity. As SANY does, it
+// or declaration whose node ID is a key of redirect naming the definition
+// redirect maps it to instead. The key must be a user definition or a
+// declaration, the value a user definition of equal arity. As SANY does, it
 // stops after the first module that reports an error. The tree is restored
 // before Relevel returns, so it may be called more than once.
+//
+// A redirected declaration takes the level of its replacement wherever it is
+// used, an INSTANCE substitution of it included: SANY's check that an
+// expression substituted for a declaration of a non-constant module is of at
+// most the declaration's level is skipped for an expression whose level as
+// written met it, so only a level the redirect raised passes. Every other
+// check stays, among them the levels a substituted parameter's uses allow
+// (a prime, ENABLED, an operator argument), so the levels of the
+// instantiated definitions follow the replacement and a use the raised level
+// makes ill-formed is still reported.
 func (r *Releveler) Relevel(redirect map[uint64]uint64) (*Relevelled, error) {
 	if r == nil || r.graph.identity == nil {
 		return nil, fmt.Errorf("no semantic tree to level-check")
 	}
 	defs := map[uint64]*userOpDefNode{}
+	decls := map[uint64]*opDeclNode{}
 	for _, n := range r.queue {
-		if d, ok := n.(*userOpDefNode); ok {
+		switch d := n.(type) {
+		case *userOpDefNode:
 			defs[d.levelHeader().identity] = d
+		case *opDeclNode:
+			decls[d.levelHeader().identity] = d
 		}
 	}
 	to := make(map[uint64]*userOpDefNode, len(redirect))
+	same := true
 	for from, id := range redirect {
-		src, dst := defs[from], defs[id]
+		dst := defs[id]
+		var src leafNode
+		if d := defs[from]; d != nil {
+			src = d
+		} else if d := decls[from]; d != nil {
+			src = d
+			same = false // a declaration has no checked state to compare; level the redirect fully
+		}
 		if src == nil || dst == nil {
-			return nil, fmt.Errorf("redirect %d -> %d does not join two definitions", from, id)
+			return nil, fmt.Errorf("redirect %d -> %d does not join a definition or declaration to a definition", from, id)
 		}
 		if nodeArity(src) != nodeArity(dst) {
 			return nil, fmt.Errorf("redirect %d -> %d changes the arity", from, id)
 		}
 		to[from] = dst
 	}
-	same := true
 	for from, dst := range to {
-		same = same && sameLevels(r.graph.checker.states[defs[from]], r.graph.checker.states[dst])
+		if d := defs[from]; d != nil {
+			same = same && sameLevels(r.graph.checker.states[d], r.graph.checker.states[dst])
+		}
 	}
 	if same {
 		return &Relevelled{Unchanged: true}, nil
@@ -110,11 +134,18 @@ func (r *Releveler) Relevel(redirect map[uint64]uint64) (*Relevelled, error) {
 		}
 	}()
 	retarget := func(at *leafNode) {
-		if d, ok := (*at).(*userOpDefNode); ok {
-			if dst := to[d.levelHeader().identity]; dst != nil {
-				undo = append(undo, swap{at, *at})
-				*at = dst
-			}
+		var id uint64
+		switch d := (*at).(type) {
+		case *userOpDefNode:
+			id = d.levelHeader().identity
+		case *opDeclNode:
+			id = d.levelHeader().identity
+		default:
+			return
+		}
+		if dst := to[id]; dst != nil {
+			undo = append(undo, swap{at, *at})
+			*at = dst
 		}
 	}
 	for _, n := range r.queue {
@@ -130,6 +161,7 @@ func (r *Releveler) Relevel(redirect map[uint64]uint64) (*Relevelled, error) {
 		return nil, err
 	}
 	checker.active = map[any]bool{}
+	checker.asWritten = r.graph.checker
 	out := &Relevelled{Levels: map[uint64]int{}}
 	for _, m := range r.graph.modules {
 		if _, err := checker.check(m, 1); err != nil {

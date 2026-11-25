@@ -61,6 +61,11 @@ Changes to the copied parser:
 - parser_expression_actions.go and parser_engine_actions.go attach existing structured positions to translated errors.
 - operator_stack.go positions its rejections at the first block their message cites.
 - lexer/lexer.go exposes its source byte ranges, and generated/sany/sany.go exposes per-editor coordinate snapshots.
+- operators.go takes canonicalOperatorData from TLC 2026.11.15.002146 (tlaplus bc1b506), read from that tla2tools.jar's
+  tla2sany.parser.Operators by reflection. It differs from dc6a944 only in tlaplus 417491ec7: SUBSET and UNION 80-80, DOMAIN 90-90
+  (were 100-130), the ranges in the TLA+ Summary. operatorSynonyms is unchanged.
+  sany-conformance still records dc6a944, so the 45 cases in testdata/sany-conformance-tlc-2026-11-15.txt differ from
+  their recorded output; prudence matches TLC 2026.11.15's SANY on every one of them.
 The other copied files change only in their imports; that includes proof.go and the parserrt files.
 Added in Prudence, not copied from jigo, so it has no source hash: internal/generated/sanyparser/proof_runtime.go. Its IsProofRuntimeFailure recognizes exactly a parserrt.OperationalError whose direct cause is proof.go's errProofRuntime sentinel.
 The four private read-only lookup datasets syntaxNodeImageStrings, javaDigitStarts, canonicalOperatorData and operatorSynonyms keep their array/slice representation. Callers never mutate them or store per-call state in them.
@@ -105,7 +110,7 @@ e967d9ad5b2581782b00b74b81d6c3841817a4d13beffa378d4dcc67aca6f0ab  internal/gener
 ab3c16b96cc6d0f472282e055e149be92d06b99fc63828408c1c31c9cf8876a8  internal/generated/sanyparser/junction.go
 b1161ea818ad3f716235bad6efe3575b6b62c2a8c7d0d25c6c77af85dc66d0ed  internal/generated/sanyparser/location.go
 fd644ddb38b9d49d6cd554c8a1962ab185f364cf01233ffe41dbb6bb9f4e0bf1  internal/generated/sanyparser/operator_stack.go
-596d066621197cae965099cf75ba0930dbe3851b439fd8acc51dfad915c38a74  internal/generated/sanyparser/operators.go
+4e20dbd84dbfc2c1901ac9eb689157c21546d2c9289fde8a6d49159c5131367e  internal/generated/sanyparser/operators.go
 206ed554111afc9205853bed222a74229df37a7b3d9c0508ab1700044764567d  internal/generated/sanyparser/parse_errors.go
 db4d2d812b74cd1e8e6c7231dc336fc462f3a02956497551a9777a116bad537f  internal/generated/sanyparser/parser.go
 f1b2a8efb1814fdf1bfcc36555e353754111d8c3096ee75d42c7a6f20cdf5a4b  internal/generated/sanyparser/parser_class.go

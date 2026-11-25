@@ -109,7 +109,20 @@ func ExportResolvedRelevel(ctx stdcontext.Context, a *modulegraph.Acquisition, m
 	}
 	p := resolvedProjector{seen: make(map[levelNode]bool), checker: g.checker, theorems: theoremSpans(append([]*moduleNode{g.root}, g.modules...))}
 	graph := &ResolvedGraph{Root: p.ref(g.root), Modules: resolvedRefs(&p, g.modules)}
-	for i := 0; i < len(p.queue); i++ {
+	at := map[uint64]int{} // node index by ID, for the theorem statements added after projection
+	for i, done := 0, 0; i < len(p.queue) || done < len(p.statements); {
+		if i == len(p.queue) {
+			// A theorem an expression names gets its statement, which the queue then projects in turn.
+			t := p.statements[done]
+			done++
+			n := &graph.Nodes[at[t.identity]]
+			if n.Body = p.ref(t.body); n.Body == 0 {
+				return nil, nil, fmt.Errorf("theorem %q has no statement at %v", t.name.text, n.Span)
+			}
+			// A copy made by a parameterized INSTANCE takes the instance's parameters, which its statement names.
+			n.Params = resolvedRefs(&p, t.params)
+			continue
+		}
 		if err := ctx.Err(); err != nil {
 			return nil, nil, err
 		}
@@ -117,7 +130,9 @@ func ExportResolvedRelevel(ctx stdcontext.Context, a *modulegraph.Acquisition, m
 		if err != nil {
 			return nil, nil, err
 		}
+		at[n.ID] = len(graph.Nodes)
 		graph.Nodes = append(graph.Nodes, n)
+		i++
 	}
 	sort.Slice(graph.Nodes, func(i, j int) bool { return graph.Nodes[i].ID < graph.Nodes[j].ID })
 	for _, s := range g.root.owner.literals {
@@ -136,6 +151,10 @@ type resolvedProjector struct {
 	seen     map[levelNode]bool
 	queue    []levelNode
 	theorems map[string][]*SourceSpan // theorem spans by source
+	// statements lists, in first-reference order, the named theorems an
+	// expression references; named holds the same set.
+	statements []*thmOrAssumpDefNode
+	named      map[*thmOrAssumpDefNode]bool
 }
 
 // theoremSpans returns the span of every theorem in modules and their nested modules, by source.
@@ -302,7 +321,7 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		}
 	case *opApplNode:
 		n.Kind = "apply"
-		if err := theoremReference(v.operator, n.Span); err != nil {
+		if err := p.theoremReference(v.operator, n.Span); err != nil {
 			return n, err
 		}
 		n.Operator = p.ref(v.operator)
@@ -323,7 +342,7 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.Body = p.ref(v.body)
 	case *opArgNode:
 		n.Kind = "opArg"
-		if err := theoremReference(v.operator, n.Span); err != nil {
+		if err := p.theoremReference(v.operator, n.Span); err != nil {
 			return n, err
 		}
 		n.Operator = p.ref(v.operator)
@@ -400,8 +419,8 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 		n.SourceDefinition = p.ref(v.definition)
 	case *thmOrAssumpDefNode:
 		if v.theorem {
-			// A named theorem keeps its symbol but not its body; project
-			// refuses every expression that references it.
+			// A named theorem keeps its symbol; its statement is added
+			// only when an expression references it (theoremReference).
 			n.Kind = "theoremDefinition"
 			n.Module = p.ref(v.module)
 			n.Local = v.local
@@ -420,11 +439,24 @@ func (p *resolvedProjector) project(node levelNode) (ResolvedNode, error) {
 	return n, err
 }
 
-// theoremReference refuses an expression that names a theorem. TLC evaluates
-// such a reference as the theorem's statement, which the graph omits.
-func theoremReference(operator any, span *SourceSpan) error {
-	if d, ok := operator.(*thmOrAssumpDefNode); ok && d != nil && d.theorem {
-		return fmt.Errorf("unsupported reference to theorem %q at %v", d.header().name.text, span)
+// theoremReference notes a named theorem that an expression references. TLC
+// evaluates such a reference as the theorem's statement (Tool.evalAppl reads
+// a ThmOrAssumpDefNode's body), so the export adds the statement to the
+// theorem's node once projection ends; the theorems no expression names keep
+// theirs out. A statement of the form ASSUME ... PROVE is no expression TLC
+// can evaluate and stays refused.
+func (p *resolvedProjector) theoremReference(operator any, span *SourceSpan) error {
+	d, ok := operator.(*thmOrAssumpDefNode)
+	if !ok || d == nil || !d.theorem || p.named[d] {
+		return nil
 	}
+	if _, prove := d.body.(*assumeProveNode); prove || d.body == nil {
+		return fmt.Errorf("unsupported reference to theorem %q at %v: its statement is not an expression", d.header().name.text, span)
+	}
+	if p.named == nil {
+		p.named = map[*thmOrAssumpDefNode]bool{}
+	}
+	p.named[d] = true
+	p.statements = append(p.statements, d)
 	return nil
 }

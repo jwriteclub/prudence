@@ -92,6 +92,10 @@ func nativeValueOrder(a *modulegraph.Acquisition, graph *semantic.ResolvedGraph,
 		}
 	}
 	for i := range cfg {
+		// ModelConfig parses an operator table line's arguments before its value.
+		for j := range cfg[i].Args {
+			walk(&cfg[i].Args[j])
+		}
 		walk(cfg[i].Value)
 	}
 	static := map[string]int{}

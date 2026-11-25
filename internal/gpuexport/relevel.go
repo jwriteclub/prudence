@@ -23,6 +23,9 @@ var levelBounds = map[string]int{
 	"INIT": 1, "INVARIANT": 1, "CONSTRAINT": 1, "VIEW": 1,
 	"NEXT": 2, "ACTION_CONSTRAINT": 2,
 	"SYMMETRY": 0, "POSTCONDITION": 0, // TLC 2026.11.15 evaluates a postcondition with no state
+	// TLC tracks a _POSSIBLE predicate as a state constraint or, from action level up as written, an action
+	// constraint (SpecProcessor.processConfigPossible), so an override must not move it out of the state class.
+	"_POSSIBLE": 1,
 }
 
 // relevelOverrides level-checks the specification again with the overrides

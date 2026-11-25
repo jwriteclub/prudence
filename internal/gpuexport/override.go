@@ -4,6 +4,7 @@
 package gpuexport
 
 import (
+	"encoding/json"
 	"fmt"
 
 	"github.com/jwriteclub/prudence/internal/semantic"
@@ -63,6 +64,10 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 		nodes[graph.Nodes[i].ID] = &graph.Nodes[i]
 	}
 	root := nodes[graph.Root]
+	directives, err = lastSetting(directives)
+	if err != nil {
+		return nil, nil, nil, err
+	}
 	assigned := map[string]bool{}
 	replaced := map[string]bool{}
 	for _, d := range directives {
@@ -71,8 +76,6 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 		}
 		if d.Override == "" {
 			assigned[d.Name] = true
-		} else if replaced[d.Name] {
-			return nil, nil, nil, overrideError(d, "repeated override")
 		} else {
 			replaced[d.Name] = true
 		}
@@ -94,10 +97,28 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 	retarget := map[uint64]uint64{}
 	scoped := map[uint64]bool{}
 	var pending []Directive // module-scoped overrides, resolved after the root ones
+	var values []int        // indexes in kept of module-scoped assignments, resolved after every override
 	for _, d := range directives {
 		switch {
 		case d.Kind == "CONSTANT" && d.Override != "" && d.Module != "":
 			pending = append(pending, d)
+		case d.Kind == "CONSTANT" && d.Module != "":
+			values = append(values, len(kept))
+			kept = append(kept, d)
+		case d.Kind == "CONSTANT" && len(d.Args) > 0:
+			// A line of a TLC operator table (OpRcdValue): every line of F
+			// has F's arity (TLC_CONFIG_OP_ARITY_INCONSISTENT otherwise).
+			var target *semantic.ResolvedNode
+			if root != nil {
+				target = nodes[root.Symbols[d.Name]]
+			}
+			if target == nil || (target.Kind != "constant" && target.Kind != "definition") {
+				return nil, nil, nil, fmt.Errorf("%s:%d:%d: cfg operator table %s is not a constant or definition of the root module", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name)
+			}
+			if nodeArity(target) != len(d.Args) {
+				return nil, nil, nil, fmt.Errorf("%s:%d:%d: cfg operator table line of %s has %d arguments for arity %d", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name, len(d.Args), nodeArity(target))
+			}
+			kept = append(kept, d)
 		case d.Kind == "ALIAS":
 			// ALIAS only reshapes the states of a printed error trace.
 			if root == nil || nodes[root.Symbols[d.Name]] == nil || nodes[root.Symbols[d.Name]].Kind != "definition" {
@@ -159,6 +180,11 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 	for _, o := range overrides {
 		if _, chained := retarget[o.Definition]; chained {
 			return nil, nil, nil, fmt.Errorf("%s:%d:%d: cfg override %s <- %s: chained overrides are unsupported", o.Span.Source, o.Span.Start[0], o.Span.Start[1], o.Name, o.Override)
+		}
+	}
+	if len(values) > 0 {
+		if kept, err = scopedAssignments(graph, nodes, root, kept, values, retarget); err != nil {
+			return nil, nil, nil, err
 		}
 	}
 	if len(retarget) == 0 {
@@ -529,4 +555,130 @@ func reaches(nodes map[uint64]*semantic.ResolvedNode, retarget map[uint64]uint64
 		}
 	}
 	return false
+}
+
+// lastSetting keeps TLC's last setting of each CONSTANT name. ModelConfig
+// stores `Name <- Def` in a table per module (the root's or M's for
+// `<-[M]`), so a repeat replaces the earlier one, and SpecProcessor builds
+// the values of `Name = v` and of `Name = [M] v` in a table per module with
+// the same effect (makeConstantTable). The lines `F(a) = v` of an operator
+// table accumulate instead; a table line and a plain value for one name
+// are refused, as TLC fails on them.
+func lastSetting(directives []Directive) ([]Directive, error) {
+	type key struct {
+		module, name string
+		override     bool
+	}
+	last := map[key]int{}
+	table := map[key]bool{}
+	for i, d := range directives {
+		if d.Kind != "CONSTANT" {
+			continue
+		}
+		k := key{d.Module, d.Name, d.Override != ""}
+		if !k.override {
+			if seen, ok := table[k]; ok && seen != (len(d.Args) > 0) {
+				return nil, fmt.Errorf("%s:%d:%d: cfg %s has both a value and operator table lines", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name)
+			}
+			table[k] = len(d.Args) > 0
+			if len(d.Args) > 0 {
+				continue
+			}
+		}
+		last[k] = i
+	}
+	out := make([]Directive, 0, len(directives))
+	for i, d := range directives {
+		if d.Kind == "CONSTANT" && len(d.Args) == 0 && last[key{d.Module, d.Name, d.Override != ""}] != i {
+			continue
+		}
+		out = append(out, d)
+	}
+	return out, nil
+}
+
+// scopedAssignments resolves each `CONSTANT Name = [M] value` at the given
+// indexes of kept as TLC does (SpecProcessor.processConstantDefns): the
+// value goes to the body of the definition Name of module M's context, so,
+// as for `<-[M]` (scopedOverride), every definition whose body reaches that
+// body through substIn nodes evaluates to the value. Each such definition
+// gets one CONSTANT directive with its own name, the definition as Target
+// and M as Scope. TLC checks neither that M exists nor that Name is one of
+// its definitions, and assigns nothing then, so neither does the export. A
+// definition that a root assignment or any override replaces keeps that
+// replacement: TLC reads a definition node's own value before its body's,
+// and applies the module overrides after the module values.
+func scopedAssignments(graph *semantic.ResolvedGraph, nodes map[uint64]*semantic.ResolvedNode, root *semantic.ResolvedNode, kept []Directive, values []int, retarget map[uint64]uint64) ([]Directive, error) {
+	if root == nil {
+		return nil, fmt.Errorf("cfg module-scoped assignment: graph has no root module")
+	}
+	shadowed := map[uint64]bool{}
+	for id := range retarget {
+		shadowed[id] = true
+	}
+	for _, d := range kept {
+		if d.Kind == "CONSTANT" && d.Module == "" {
+			shadowed[root.Symbols[d.Name]] = true
+		}
+	}
+	expand := map[int][]Directive{}
+	claimed := map[uint64]string{} // the value each assigned definition takes, as JSON
+	for _, at := range values {
+		d := kept[at]
+		expand[at] = []Directive{}
+		var module *semantic.ResolvedNode
+		for _, id := range append([]uint64{graph.Root}, graph.Modules...) {
+			if m := nodes[id]; m != nil && m.Kind == "module" && m.Name == d.Module {
+				module = m
+				break
+			}
+		}
+		if module == nil {
+			continue
+		}
+		target := nodes[module.Symbols[d.Name]]
+		if target == nil || target.Kind != "definition" || target.Body == 0 {
+			continue
+		}
+		for _, id := range scopedTargets(graph, nodes, target.Body) {
+			if shadowed[id] {
+				continue
+			}
+			n := nodes[id]
+			value, err := json.Marshal(d.Value)
+			if err != nil {
+				return nil, err
+			}
+			if prev, ok := claimed[id]; ok && prev == string(value) {
+				// The same value again through another module whose context holds the definition (EXTENDS):
+				// TLC sets the same body to the same value twice.
+				continue
+			}
+			why := ""
+			switch {
+			case claimed[id] != "":
+				why = "is assigned two different values by module-scoped assignments"
+			case nodeArity(n) != 0:
+				why = fmt.Sprintf("has arity %d", nodeArity(n))
+			case n.Level == nil || *n.Level != 0:
+				why = "is not constant-level"
+			}
+			if why != "" {
+				return nil, fmt.Errorf("%s:%d:%d: cfg %s = [%s]: definition %s %s", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name, d.Module, n.Name, why)
+			}
+			claimed[id] = string(value)
+			x := d
+			x.Name, x.Target, x.Scope = n.Name, n.ID, module.ID
+			expand[at] = append(expand[at], x)
+		}
+	}
+	out := make([]Directive, 0, len(kept))
+	for i, d := range kept {
+		if x, ok := expand[i]; ok {
+			out = append(out, x...)
+			continue
+		}
+		out = append(out, d)
+	}
+	return out, nil
 }

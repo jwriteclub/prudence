@@ -164,7 +164,6 @@ const overrideGolden = `{
 
 func TestOverrideRefusals(t *testing.T) {
 	for cfg, why := range map[string]string{
-		"CONSTANTS C <- MCC K = 1 F <- MCF C <- MCC":             "repeated override",
 		"CONSTANTS C <- MCC C = 1 K = 1 F <- MCF":                "also has a value assignment",
 		"CONSTANTS C <- MCC K = 1 F <- MCF MCC <- MCBound":       "chained overrides",
 		"CONSTANTS C <- C K = 1 F <- MCF":                        "chained overrides",

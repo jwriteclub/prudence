@@ -163,6 +163,9 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", root.Path, err)
 	}
+	// TLC interns the cfg's values as it parses them, so the value order reads every parsed line, those a later
+	// setting replaces or a module-scoped assignment to nothing included.
+	parsed := directives
 	directives, overrides, ignored, err := resolveOverrides(graph, directives, !opts.KeepOverridesUnapplied, releveler.Relevel)
 	if err != nil {
 		return nil, err
@@ -181,6 +184,6 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		doc.Sources = append(doc.Sources, InputIdentity{Module: d.Name, Path: d.Input.Path, Origin: origin, SHA256: digest(d.Input.Text)})
 	}
 	sort.Slice(doc.Sources, func(i, j int) bool { return doc.Sources[i].Module < doc.Sources[j].Module })
-	doc.ValueOrder = nativeValueOrder(a, graph, directives)
+	doc.ValueOrder = nativeValueOrder(a, graph, parsed)
 	return doc, nil
 }

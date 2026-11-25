@@ -73,16 +73,81 @@ func TestTheoremAndProofSkipped(t *testing.T) {
 ]`, string(got))
 }
 
-func TestTheoremReferencesRefused(t *testing.T) {
-	uses := theoremSource[:len(theoremSource)-len("====\n")] + "Bad == Safe\n====\n"
+// TLC evaluates an expression that names a theorem as the theorem's
+// statement (Tool.evalAppl), so the statement of a referenced theorem is
+// exported; the statements of the others stay out. A cfg that names a
+// theorem is still refused.
+func TestTheoremReferenceExportsStatement(t *testing.T) {
+	uses := theoremSource[:len(theoremSource)-len("====\n")] + "THEOREM Small == x \\in 0..1\nUnused == TRUE\nTHEOREM Other == x = 0\nUse == Small /\\ Safe\n====\n"
 	d, err := exportTheorem(uses, "INIT Init NEXT Next")
+	require.NoError(t, err)
+	byID := map[uint64]semantic.ResolvedNode{}
+	for _, n := range d.Nodes {
+		byID[n.ID] = n
+	}
+	root := byID[d.Root]
+	small, safe, other := byID[root.Symbols["Small"]], byID[root.Symbols["Safe"]], byID[root.Symbols["Other"]]
+	assert.Equal(t, "theoremDefinition", small.Kind)
+	require.NotZero(t, small.Body)
+	assert.Equal(t, "apply", byID[small.Body].Kind)
+	assert.NotZero(t, safe.Body, "Safe is referenced by Use")
+	assert.Zero(t, other.Body, "Other is never referenced")
+	use := byID[byID[root.Symbols["Use"]].Body]
+	assert.ElementsMatch(t, []uint64{small.ID, safe.ID}, []uint64{byID[use.Args[0]].Operator, byID[use.Args[1]].Operator})
+	for i := 1; i < len(d.Nodes); i++ {
+		assert.Less(t, d.Nodes[i-1].ID, d.Nodes[i].ID, "nodes stay in ID order")
+	}
+
+	// A statement that is itself a theorem reference brings in that theorem's statement too.
+	chain := theoremSource[:len(theoremSource)-len("====\n")] + "THEOREM A == x = 0\nTHEOREM B == A \\/ x = 1\nUse == B\n====\n"
+	d, err = exportTheorem(chain, "INIT Init NEXT Next")
+	require.NoError(t, err)
+	byID = map[uint64]semantic.ResolvedNode{}
+	for _, n := range d.Nodes {
+		byID[n.ID] = n
+	}
+	assert.NotZero(t, byID[byID[d.Root].Symbols["A"]].Body)
+	assert.NotZero(t, byID[byID[d.Root].Symbols["B"]].Body)
+
+	// SANY itself refuses an ASSUME ... PROVE statement used as an expression.
+	prove := theoremSource[:len(theoremSource)-len("====\n")] + "THEOREM P == ASSUME NEW y PROVE y = y\nUse == P\n====\n"
+	d, err = exportTheorem(prove, "INIT Init NEXT Next")
 	assert.Nil(t, d)
-	assert.ErrorContains(t, err, `unsupported reference to theorem "Safe"`)
+	assert.ErrorContains(t, err, "ASSUME/PROVE used where an expression is required")
+
 	for _, cfg := range []string{"INIT Init NEXT Next INVARIANT Safe", "SPECIFICATION Safe", "INIT Init NEXT Next\nCONSTANT Inv <- Safe"} {
 		d, err := exportTheorem(theoremSource, cfg)
 		assert.Nil(t, d, cfg)
 		assert.ErrorContains(t, err, "cfg names theorem Safe", cfg)
 	}
+}
+
+// A theorem copied by a parameterized INSTANCE takes the instance's
+// parameters, which its exported statement names (Examples
+// MCReachabilityTest: P(Succ)!Reachable0).
+func TestTheoremReferenceThroughParameterizedInstance(t *testing.T) {
+	lib := "---- MODULE M ----\nCONSTANT c\nTHEOREM T == c = 1\n====\n"
+	source := "---- MODULE Thm ----\nVARIABLE x\nI(k) == INSTANCE M WITH c <- k\nInit == x = 0\nNext == x' = x\nUse == I(1)!T\n====\n"
+	resolve := func(_ context.Context, name string) (modulegraph.Input, error) {
+		if name == "M" {
+			return modulegraph.Input{Path: "M.tla", Text: []byte(lib)}, nil
+		}
+		return modulegraph.Input{}, fmt.Errorf("module %q: %w", name, fs.ErrNotExist)
+	}
+	input := modulegraph.Input{Path: "Thm.tla", FileName: "Thm", Text: []byte(source)}
+	d, err := Export(context.Background(), input, resolve, "Thm.cfg", []byte("INIT Init NEXT Next"))
+	require.NoError(t, err)
+	byID := map[uint64]semantic.ResolvedNode{}
+	for _, n := range d.Nodes {
+		byID[n.ID] = n
+	}
+	use := byID[byID[byID[d.Root].Symbols["Use"]].Body]
+	copied := byID[use.Operator]
+	assert.Equal(t, "theoremDefinition", copied.Kind)
+	require.Len(t, copied.Params, 1)
+	assert.Equal(t, "k", byID[copied.Params[0]].Name)
+	assert.NotZero(t, copied.Body)
+	assert.Len(t, use.Args, 1)
 }
 
 // ASSUME and AXIOM are assumptions to TLC and keep their exported bodies.

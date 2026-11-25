@@ -199,13 +199,12 @@ func TestScopedOverrideRefusals(t *testing.T) {
 		{scopedRoot, "CONSTANT N <- [Base] Twice SPECIFICATION Spec", "left side is not a definition of module Base"},
 		{scopedRoot, "CONSTANT N = 5 Ok <- [Base] Twice SPECIFICATION Spec", "arity 1, replaced by arity 0"},
 		{scopedRoot, "CONSTANT N = 5 Ok <- [Base] Ok SPECIFICATION Spec", "the replacement is itself replaced"},
-		{scopedRoot, "CONSTANT N = 5 Ok <- [Base] MyOk Ok <- [Base] MyOk SPECIFICATION Spec", "replaced twice"},
 		{scopedRoot, "CONSTANT N = 5 Ok <- [Base] MyOk Ok <- [MC] MyOk SPECIFICATION Spec", "replaced twice"},
 		{scopedRoot, "CONSTANT N = 5 Ok <- [Base] MyOk MyOk <- [MC] Ok SPECIFICATION Spec", "chained overrides"},
 		{scopedRoot, "CONSTANT N = 5 Ok <- [Base] Spec SPECIFICATION Spec", "arity 1, replaced by arity 0"},
 		{scopedRoot, "CONSTANT N = 5 Twice <- [Base] Spec SPECIFICATION Spec", "higher level"},
 		{param, "CONSTANT N = 5 Ok <- [Base] MyOk SPECIFICATION Spec", "P!Ok has arity 2, replaced by arity 1"},
-		{scopedRoot, "CONSTANT N = 5 Ok = [Base] 1 SPECIFICATION Spec", "module-scoped assignment =[M] unsupported"},
+		{scopedRoot, "CONSTANT N = 5 Ok = [Base] 1 SPECIFICATION Spec", "definition Ok has arity 1"},
 	} {
 		d, err := exportScoped(c.root, c.cfg, Options{})
 		if d != nil || err == nil || !strings.Contains(err.Error(), c.why) {

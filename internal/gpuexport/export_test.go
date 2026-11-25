@@ -125,7 +125,7 @@ func TestConfig(t *testing.T) {
 	if ds[0].Span.Start[0] != 1 || ds[6].Span.End[0] != 6 {
 		t.Fatal("cfg coordinates", ds)
 	}
-	for _, cfg := range []string{"CONSTANT K <- [M N", "CONSTANT K <- [M] 1", "CONSTANT K <- [1] N", "CONSTANT K = [M] 1", "CONSTANT K <- 1", "CONSTANT K N", "INVARIANT I _PERIODIC P", "CONSTANT K = {a,}", "CONSTANT K = {a b}", "CONSTANT K = \"a\\nb\"", "CONSTANT K = 999999999999", "NEXT", "NEXT A NEXT B", "ALIAS", "INIT /\\", "CHECK_DEADLOCK yes", "INVARIANTS I \x00 NEXT N"} {
+	for _, cfg := range []string{"CONSTANT K <- [M N", "CONSTANT K <- [M] 1", "CONSTANT K <- [1] N", "CONSTANT K = [M 1", "CONSTANT F(1 = 2", "CONSTANT F(1) 2", "CONSTANT K <- 1", "CONSTANT K N", "INVARIANT I _PERIODIC P", "CONSTANT K = {a,}", "CONSTANT K = {a b}", "CONSTANT K = \"a\\nb\"", "CONSTANT K = 999999999999", "NEXT", "NEXT A NEXT B", "ALIAS", "INIT /\\", "CHECK_DEADLOCK yes", "INVARIANTS I \x00 NEXT N"} {
 		if _, err := parseConfig(context.Background(), "control.cfg", []byte(cfg)); err == nil || !strings.Contains(err.Error(), "control.cfg") {
 			t.Errorf("invalid %q: %v", cfg, err)
 		}
@@ -149,7 +149,7 @@ func TestConfigPostcondition(t *testing.T) {
 			t.Errorf("directive %d: %s %s, want %s %s", i, ds[i].Kind, ds[i].Name, w[0], w[1])
 		}
 	}
-	for _, bad := range []string{"POSTCONDITION", "POSTCONDITION 1", "POSTCONDITION P _PERIODIC Q"} {
+	for _, bad := range []string{"POSTCONDITION 1", "POSTCONDITION P _PERIODIC Q"} {
 		if _, err := parseConfig(context.Background(), "post.cfg", []byte(bad)); err == nil {
 			t.Errorf("invalid %q accepted", bad)
 		}

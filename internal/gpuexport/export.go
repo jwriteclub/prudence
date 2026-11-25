@@ -32,7 +32,11 @@ type InputIdentity struct {
 	Module string `json:"module"`
 	Path   string `json:"path"`
 	Origin string `json:"origin"`
+	// SHA256 is the digest of the module's text as found (before any override).
 	SHA256 string `json:"sha256"`
+	// ClarosOverrides names the operators ("Module!Name") whose release definition was replaced by its finite
+	// equivalent (community.Overrides) in the text parsed. Additive within version 1.
+	ClarosOverrides []string `json:"claros_overrides,omitempty"`
 }
 type Document struct {
 	Schema  string `json:"schema"`
@@ -100,6 +104,21 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 	// workspace sources to the module graph; only the export's source list
 	// names their origin.
 	fromCommunity := map[string]bool{}
+	// Overrides applied per module, and the digest of each overridden module's text as found.
+	overridden := map[string][]string{}
+	foundDigest := map[string]string{}
+	withOverrides := func(name string, in modulegraph.Input) modulegraph.Input {
+		if !opts.CommunityModules {
+			return in
+		}
+		text, applied := community.Apply(name, in.Text)
+		if len(applied) > 0 {
+			overridden[name] = applied
+			foundDigest[name] = digest(in.Text)
+			in.Text = text
+		}
+		return in
+	}
 	// The root file's later modules are indexed in one pass on the first lookup that reaches it; the pass and
 	// every extraction share one budget.
 	var monolith *modulegraph.MonolithIndex
@@ -108,7 +127,7 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 			in, err := resolve(ctx, name)
 			if err == nil {
 				in.Origin = modulegraph.OriginWorkspace
-				return in, nil
+				return withOverrides(name, in), nil
 			}
 			if !errors.Is(err, fs.ErrNotExist) {
 				return modulegraph.Input{}, err
@@ -123,7 +142,7 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		if opts.CommunityModules {
 			if buf := community.Lookup(name); buf != nil {
 				fromCommunity[name] = true
-				return modulegraph.Input{Path: name + ".tla", Text: buf, Origin: modulegraph.OriginWorkspace}, nil
+				return withOverrides(name, modulegraph.Input{Path: name + ".tla", Text: buf, Origin: modulegraph.OriginWorkspace}), nil
 			}
 		}
 		// SANY's last resort: a later module of the root's file (FileUtil.createNamedInputStream falls back to
@@ -181,7 +200,12 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		} else if fromCommunity[d.Name] {
 			origin = "community"
 		}
-		doc.Sources = append(doc.Sources, InputIdentity{Module: d.Name, Path: d.Input.Path, Origin: origin, SHA256: digest(d.Input.Text)})
+		id := InputIdentity{Module: d.Name, Path: d.Input.Path, Origin: origin, SHA256: digest(d.Input.Text)}
+		if applied, ok := overridden[d.Name]; ok {
+			id.SHA256 = foundDigest[d.Name]
+			id.ClarosOverrides = applied
+		}
+		doc.Sources = append(doc.Sources, id)
 	}
 	sort.Slice(doc.Sources, func(i, j int) bool { return doc.Sources[i].Module < doc.Sources[j].Module })
 	doc.ValueOrder = nativeValueOrder(a, graph, parsed)

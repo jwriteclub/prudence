@@ -55,3 +55,15 @@ a4d127c92ebc756b9f5c4bee354fd474f83a612e188915989212d197ab17747a  SVG.tla
 396a93b959795f3057bed9ee88ffbb76e5f8364bc5c474e01f5a8ce3e1d73875  UndirectedGraphs.tla
 69cc7f09a0b1048495843778ba34afd3e1cb11881cd8e1ce7b725b376aeb9a6a  VectorClocks.tla
 ```
+
+## Finite overrides of the graph path operators
+
+TLC replaces Graphs `SimplePath`, `AreConnectedIn` and `IsStronglyConnected`, and UndirectedGraphs `SimplePath`,
+`AreConnectedIn` and `ConnectedComponents`, with Java, because their release text quantifies over `Seq(G.node)`.
+`overrides.go` holds a finite TLA+ definition equal to each one, with the equivalence argument, and gpu-export applies
+them (`Apply`) to the text it parses for a module of that name, bundled or a workspace copy, only where the module
+holds the release definition byte for byte (LF or CRLF). The files here stay unmodified; each override is one line, so
+later definitions keep their positions. The export lists the operators replaced in the source's `claros_overrides`, and
+its `sha256` stays that of the text as found. `testdata/GraphOverridesTLC.tla` (generated, see
+`overrides_tlc_test.go`) compares every override with TLC's Java on random small graphs; run it with TLC and the
+CommunityModules Java overrides on the path, and every ASSUME must hold.

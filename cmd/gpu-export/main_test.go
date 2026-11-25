@@ -144,3 +144,37 @@ func TestLaterModulesOfTheRootFile(t *testing.T) {
 	assert.Equal(t, exportedSource{"Base", "Base.tla", "workspace", fileDigest(t, filepath.Join(dir, "lib", "Base.tla"))}, got["Base"])
 	assert.Equal(t, "Spec.tla", got["Inner"].Path)
 }
+
+// testdata/graphs: the finite overrides of the graph path operators (community.Overrides) are applied to the bundled
+// Graphs and UndirectedGraphs, listed in claros_overrides with the digest of the text as found; a vendored Graphs with
+// LF line ends and a modified SimplePath gets the overrides of its other two release definitions only.
+func TestGraphOverridesListed(t *testing.T) {
+	type src struct {
+		Module    string   `json:"module"`
+		Origin    string   `json:"origin"`
+		SHA256    string   `json:"sha256"`
+		Overrides []string `json:"claros_overrides"`
+	}
+	sources := func(dir string) map[string]src {
+		var out bytes.Buffer
+		require.NoError(t, run(context.Background(), []string{filepath.Join(dir, "Spec.tla"), filepath.Join(dir, "Spec.cfg")}, &out))
+		var doc struct {
+			Sources []src `json:"sources"`
+		}
+		require.NoError(t, json.Unmarshal(out.Bytes(), &doc))
+		m := map[string]src{}
+		for _, s := range doc.Sources {
+			m[s.Module] = s
+		}
+		return m
+	}
+	bundled := sources(filepath.Join("testdata", "graphs", "spec"))
+	assert.Equal(t, []string{"Graphs!AreConnectedIn", "Graphs!IsStronglyConnected", "Graphs!SimplePath"}, bundled["Graphs"].Overrides)
+	assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256(community.Lookup("Graphs"))), bundled["Graphs"].SHA256)
+	assert.Equal(t, []string{"UndirectedGraphs!AreConnectedIn", "UndirectedGraphs!ConnectedComponents", "UndirectedGraphs!SimplePath"}, bundled["UndirectedGraphs"].Overrides)
+	assert.Empty(t, bundled["Relation"].Overrides)
+	vendored := sources(filepath.Join("testdata", "graphs", "vendored"))
+	assert.Equal(t, "workspace", vendored["Graphs"].Origin)
+	assert.Equal(t, []string{"Graphs!AreConnectedIn", "Graphs!IsStronglyConnected"}, vendored["Graphs"].Overrides)
+	assert.Equal(t, fileDigest(t, filepath.Join("testdata", "graphs", "vendored", "Graphs.tla")), vendored["Graphs"].SHA256)
+}

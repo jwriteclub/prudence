@@ -1,0 +1,4714 @@
+{
+  "productions": [
+    {
+      "name": "ParenthesesExpression",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "OpenExpression",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "String",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "Number",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Sn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "sn"
+        },
+        {
+          "name": "T1",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t1"
+        },
+        {
+          "name": "T2",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t2"
+        },
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "OpArgs",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "OpSuite",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        }
+      ]
+    },
+    {
+      "name": "ParenExpr",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "FieldVal",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "FieldSet",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "ReducedExpression",
+      "fields": [
+        {
+          "name": "Expr",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "expr"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "IfThenElse",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "CaseArm",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "OtherArm",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "LetIn",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "LetDefinitions",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "SomeQuant",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "SomeTQuant",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "QuantBound",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "ExceptSpec",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "TupleOrAction",
+      "fields": [
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "Case",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "OpOrExpr",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "NoOpExtension",
+      "fields": [
+        {
+          "name": "Tid",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tid"
+        },
+        {
+          "name": "Top",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "top"
+        },
+        {
+          "name": "Last",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "last"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "ExceptComponent",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "FairnessExpr",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Expr",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "expr"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "SBracketCases",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "BraceCases",
+      "fields": [
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Tn_0",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn_0"
+        },
+        {
+          "name": "Tn_1",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn_1"
+        },
+        {
+          "name": "Tn_2",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn_2"
+        },
+        {
+          "name": "Htn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "htn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Te",
+          "type": "bool",
+          "role": "local",
+          "java_name": "te"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "region": {
+        "role": "signature",
+        "production": "ParenthesesExpression",
+        "sha256": "a96ce01232483bd8a39a41a608ab06ad6142f32a39e5926c60441c4bdddd4dad"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "ParenthesesExpression",
+        "sha256": "2a1cf356774ebef9ac5237ee1b9701ee15551cb926618727878474ab68f1c01c"
+      },
+      "callback": "sanyParenthesesExpressionDecl_2a1cf356"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenthesesExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ParenthesesExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenthesesExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ParenthesesExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenthesesExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ParenthesesExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenthesesExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ParenthesesExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenthesesExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ParenthesesExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ParenthesesExpression",
+        "sha256": "5449655f43827c52544d4a969517e18ee682099da6a7fb69b7df54cbf43c38ad"
+      },
+      "callback": "sanyParenthesesExpressionAction_5449655f"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "OpenExpression",
+        "sha256": "9b7fe7a4b32ad0e683f9def61a741134b71387ea4605ebdcb73866682e80649d"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "OpenExpression",
+        "sha256": "2a1cf356774ebef9ac5237ee1b9701ee15551cb926618727878474ab68f1c01c"
+      },
+      "callback": "sanyOpenExpressionDecl_2a1cf356"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpenExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpenExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpenExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpenExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpenExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpenExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpenExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpenExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpenExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpenExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpenExpression",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpenExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpenExpression",
+        "sha256": "c1aacc5c442e1ef8496b599a84301f30068c0412984f745e854c22a6161e95ee"
+      },
+      "callback": "sanyOpenExpressionAction_c1aacc5c"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "String",
+        "sha256": "68d609fc2295f3a98a7cef75f00a3c77657bc2a362badf8039db8f5b070fa0d4"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "String",
+        "sha256": "8a6188f3925c272968d265167e61b4a68f41dada1bbfbfb72dc7c930e796e8fe"
+      },
+      "callback": "sanyStringDecl_8a6188f3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "String",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "String",
+        "sha256": "e1138e4aab1fa8b192fd7a0abcbed569a4a1ea6ab140c9fd94089837dd4e87b0"
+      },
+      "callback": "sanyStringAction_e1138e4a"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "Number",
+        "sha256": "80317fe6ed8cf0be393eb9845871f17888da93f52940cd284e3f666c2f0116eb"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "Number",
+        "sha256": "f836460ed7b3e63b1e4b82db9d17c2e963a61ecd30efb9731b0eaa57ccaa3140"
+      },
+      "callback": "sanyNumberDecl_f836460e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Number",
+        "sha256": "628b49d96dcde97a430dd4f597705899e09a968f793491e4b704cae33a40dc02"
+      },
+      "target": "T1"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Number",
+        "sha256": "c44474038d459e40e4714afefa7bf8dae9f9834b22f5e8ec1dd434ecb62b512e"
+      },
+      "target": "T2"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Number",
+        "sha256": "a14e7bdf268478af7b06a79cc05ec8aea2dc916a4a928fb19950ec05eacda6b7"
+      },
+      "callback": "sanyNumberAction_a14e7bdf"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Number",
+        "sha256": "628b49d96dcde97a430dd4f597705899e09a968f793491e4b704cae33a40dc02",
+        "occurrence": 1
+      },
+      "target": "T1"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Number",
+        "sha256": "843257027216fcea5b527e5b78dfd49aa150b264872f06847f9782e3edc49a84"
+      },
+      "callback": "sanyNumberAction_84325702"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Number",
+        "sha256": "579f74edfeaa06b662969ff4a46b39839f1bdf297e7f1636ed2cd9f32972718d"
+      },
+      "callback": "sanyNumberAction_579f74ed"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "OpArgs",
+        "sha256": "f671c8709c6ab0296fc6eebb51b0a7bd525ef115173419e939a041458d4d1412"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "OpArgs",
+        "sha256": "93075f4c8463da058232601a56c98082beb15e4c4bae47c5e374c969b1326294"
+      },
+      "callback": "sanyOpArgsDecl_93075f4c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpArgs",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpArgs",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyOpArgsAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpArgs",
+        "sha256": "e779214a725f082c7060c2cfa249b89709131edc99d1ffac41c1babceefa3126"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpArgs",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpArgs",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanyOpArgsAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpArgs",
+        "sha256": "e779214a725f082c7060c2cfa249b89709131edc99d1ffac41c1babceefa3126",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpArgs",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpArgs",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanyOpArgsAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpArgs",
+        "sha256": "40352df23d212a60db80223225ab1291389b9a44ef59696ca18607c694278ebb"
+      },
+      "callback": "sanyOpArgsAction_40352df2"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "OpOrExpr",
+        "sha256": "c754c1df7498c70d548eda49cf41581a5969805c737d0a5cdb91b7d60202ccfd"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "OpOrExpr",
+        "sha256": "fdf8e5e4fce82d0af477d540a604d0992c57160bf0b16cd6762a7897c44cbeb2"
+      },
+      "callback": "sanyOpOrExprDecl_fdf8e5e4"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "OpOrExpr",
+        "sha256": "672430f6a0137f3f7f391ed10f5e1f57f4c82aca5f20e38ee48248c178460bfd"
+      },
+      "callback": "sanyOpOrExprPred_672430f6"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpOrExpr",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpOrExpr",
+        "sha256": "75b0d0276df8d471c93272340ec63380c3d40947499ac3a3a807d09a3b98b5a1"
+      },
+      "callback": "sanyOpOrExprAction_75b0d027"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpOrExpr",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpOrExpr",
+        "sha256": "9477884f76a363f0a3e843704b82579f0bfdea4de084fc743d9d527cdfbbf344"
+      },
+      "callback": "sanyOpOrExprAction_9477884f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpOrExpr",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpOrExpr",
+        "sha256": "a7fbf7282e4c5349b40c9649fb617a7fc619e1c457453a02edc3ad6bb13fc3d8"
+      },
+      "callback": "sanyOpOrExprAction_a7fbf728"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpOrExpr",
+        "sha256": "a66cc48f3ab2c3fbb84a2cd969c137597d816cb26adde2d47c0e1e72723e4e28"
+      },
+      "callback": "sanyOpOrExprAction_a66cc48f"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "OpOrExpr",
+        "sha256": "f527257b960e950cf17d3fc6e410541d4f6f88e34c751fa9f1a08ffe00b42864"
+      },
+      "callback": "sanyOpOrExprPred_f527257b"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpOrExpr",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 6
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpOrExpr",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpOrExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 7
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpOrExpr",
+        "sha256": "a1322a82ff9f91f1316bab19a8e3aa075ee1ad51efac4c36d5b04411c6337605"
+      },
+      "callback": "sanyOpOrExprAction_a1322a82"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "OpSuite",
+        "sha256": "d32446055fbab22e9a627191c5ff83bc0eb5db569a0eb227dc8c6f20f19509b6"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "OpSuite",
+        "sha256": "391c103c3ef2add37943db5b45d8db358ca46bec814e6daddee4e8a2aa9b3bc1"
+      },
+      "callback": "sanyOpSuiteDecl_391c103c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OpSuite",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OpSuite",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OpSuite",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f"
+      },
+      "callback": "sanyOpSuiteAction_b8dc14e5"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "ParenExpr",
+        "sha256": "31c2e8d8ce333eb122512ec2fe9e2bdd0c62bcb332a864d34c8c4ca511846882"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "ParenExpr",
+        "sha256": "87b7c0cc720c41ca99adaa6ffbc67cb9d5142d44e104a9b7bc40aa6ae3f062cd"
+      },
+      "callback": "sanyParenExprDecl_87b7c0cc"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenExpr",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ParenExpr",
+        "sha256": "d995d3b7554add73323d53267a3648387d7ec32bb30f72116e12b4d9c8f66f58"
+      },
+      "callback": "sanyParenExprAction_d995d3b7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenExpr",
+        "sha256": "da335817e2ae3e4eada59e9a511c61f979c0a78f3079fe870043e0c6c870083d"
+      },
+      "callback": "sanyParenExprAssign_da335817"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ParenExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ParenExpr",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ParenExpr",
+        "sha256": "c50c13831e208583ef9a97b94d4f8f02d88e489b95c31cdd5e243d4dd0108cbe"
+      },
+      "callback": "sanyParenExprAction_c50c1383"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ParenExpr",
+        "sha256": "191e30888047c41aa5571b91749e4be8a90535150c2824d71fc91ee564f0bb66"
+      },
+      "callback": "sanyParenExprAction_191e3088"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "SomeQuant",
+        "sha256": "c445c9e705acf4b38bf99ec0c30aa1d8ca1948da12c798bfd8143aeac135a36d"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "SomeQuant",
+        "sha256": "dc5e7afbdbdad108cea7176d5fb2182eae330b52bc1a9481c46611cac586cf10"
+      },
+      "callback": "sanySomeQuantDecl_dc5e7afb"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "c5da3af84873632b4fe0f500a07c462a67b710d8b64ed0c685608a700f904225"
+      },
+      "callback": "sanySomeQuantAction_c5da3af8"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "51e1ef92fdcfa45c3771620ebdebe476322406265caa891cba29e2bea61453ad"
+      },
+      "callback": "sanySomeQuantAction_51e1ef92"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanySomeQuantAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "7860676a537cceb589fc9ec8996749db081b5eda74d889438cc2820bf06f724d"
+      },
+      "callback": "sanySomeQuantAction_7860676a"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "55cd292aa6d2b4daa8e50523409d351442eaee05f8d1714e06258e0b30a366ff"
+      },
+      "callback": "sanySomeQuantAction_55cd292a"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanySomeQuantAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanySomeQuantAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanySomeQuantAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanySomeQuantAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeQuant",
+        "sha256": "5b0a323f22dc55df8c723d55e8712821e4f9d5d17f60f29c5e9fdd3b68f84e4e"
+      },
+      "callback": "sanySomeQuantAction_5b0a323f"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "SomeTQuant",
+        "sha256": "43f00b00e41254c6456a3f86118bb6d87e134ed234f070c63a46737876747046"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "SomeTQuant",
+        "sha256": "efea30eb3e48b94d940c5bba53869a30b9d762af90a4f3328da67550ac0a6731"
+      },
+      "callback": "sanySomeTQuantDecl_efea30eb"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeTQuant",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanySomeTQuantAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeTQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeTQuant",
+        "sha256": "6a4227adde653996b1e6f4ea62806fc71b06a827f13723a19bed9d607126f830"
+      },
+      "callback": "sanySomeTQuantAction_6a4227ad"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeTQuant",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanySomeTQuantAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeTQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeTQuant",
+        "sha256": "b282c30d46bcb62352f488439271c9e36187e663798592cfacff7535b593a217"
+      },
+      "callback": "sanySomeTQuantAction_b282c30d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeTQuant",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanySomeTQuantAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SomeTQuant",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SomeTQuant",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SomeTQuant",
+        "sha256": "9ddb519e831347c4d90439b4df60fb5d1810e0b9d757149de344de2734caebe8"
+      },
+      "callback": "sanySomeTQuantAction_9ddb519e"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "QuantBound",
+        "sha256": "268280ef4aa51780462f9ec3e5591ed57678f8864e6ab6879c438f36998a6e51"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "QuantBound",
+        "sha256": "2e578f8f5f07a2ac5b7a1806ff79889724257b6d88c8dea75b5111825d5dde75"
+      },
+      "callback": "sanyQuantBoundDecl_2e578f8f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QuantBound",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "QuantBound",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QuantBound",
+        "sha256": "b282c30d46bcb62352f488439271c9e36187e663798592cfacff7535b593a217"
+      },
+      "callback": "sanyQuantBoundAction_b282c30d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QuantBound",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "QuantBound",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QuantBound",
+        "sha256": "b282c30d46bcb62352f488439271c9e36187e663798592cfacff7535b593a217",
+        "occurrence": 1
+      },
+      "callback": "sanyQuantBoundAction_b282c30d_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QuantBound",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QuantBound",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyQuantBoundAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QuantBound",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "QuantBound",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QuantBound",
+        "sha256": "1dbb2d932b756d0a41ac0cacfd93326c93e28a9c09de08658cc687cb083b6364"
+      },
+      "callback": "sanyQuantBoundAction_1dbb2d93"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QuantBound",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QuantBound",
+        "sha256": "43b85e3409ec461e148b5b52282bd696e96444a750bc96537e3f4640b110f171"
+      },
+      "callback": "sanyQuantBoundAction_43b85e34"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QuantBound",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "QuantBound",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QuantBound",
+        "sha256": "d2e825c799d7ed1907430f29ebdfa05a0a432eabba9f4076163da46fd5195aaf"
+      },
+      "callback": "sanyQuantBoundAction_d2e825c7"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "BraceCases",
+        "sha256": "ce98d232fdd018a40990257cb783d80ff0b09ad36ff84bb5dc5e0db5f2395efe"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "BraceCases",
+        "sha256": "7d3af777fd014dd0df366ba1157b20f2da02187fa5843521f87855b6eb6be69f"
+      },
+      "callback": "sanyBraceCasesDecl_7d3af777"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyBraceCasesAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "BraceCases",
+        "sha256": "1f97ddbe89364b951f1b1612090b202294107ec822a427b605374e7f333f610c"
+      },
+      "callback": "sanyBraceCasesPred_1f97ddbe"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "9bdc3098e6fd7a4055960c93568ce611c7c8fd095b879e662bfd9410a1d619f5"
+      },
+      "callback": "sanyBraceCasesAction_9bdc3098"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "17d17152660dc4670489179a17a153ff9959d41d8bbd2a7d1067b30229e94615"
+      },
+      "callback": "sanyBraceCasesAction_17d17152"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "78a6647849454c969e09b43421d4680cd36672fdb37df682b0cc17171a232918"
+      },
+      "target": "Tn_2"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "cd150389d68beb2830ec5cd2dff1502dc66cae9034181435b88c7cd9aab2154a"
+      },
+      "callback": "sanyBraceCasesAction_cd150389"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "9bb200b8c909d7e11de6723672525a4f772b368b92c937812fd096d3d4c99ddc"
+      },
+      "callback": "sanyBraceCasesAction_9bb200b8"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "684bfa8c2f35395704390aa7fef39d87029e4eb5add5d0693c402d732e3d82aa"
+      },
+      "callback": "sanyBraceCasesAction_684bfa8c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 6
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "d4ec808d12708e9e9fb07608960953e0a04ef9edeac4afb6f2198cfb4ac84280"
+      },
+      "callback": "sanyBraceCasesAction_d4ec808d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanyBraceCasesAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 7
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 2
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23_3"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 8
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "e8261ef22f6ecb30d2034eab8e0a2201def383183d9e11fd54c4a9ad961e1ca5"
+      },
+      "callback": "sanyBraceCasesAction_e8261ef2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 6
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 9
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "b282c30d46bcb62352f488439271c9e36187e663798592cfacff7535b593a217"
+      },
+      "callback": "sanyBraceCasesAction_b282c30d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 5
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanyBraceCasesAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 7
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 10
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "dfabf6c2811b5d312ff794d40735f7698458ded0c4d2288bda06581c29dc7eee"
+      },
+      "callback": "sanyBraceCasesAction_dfabf6c2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 6
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 3
+      },
+      "callback": "sanyBraceCasesAction_1a96508e_4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 8
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 11
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 3
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23_4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 9
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 12
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 4
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23_5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 7
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3591cdec5218a4ee70b7a24d2a4e4f83a826f4ca9b225ecdc50dba732e3ef698"
+      },
+      "callback": "sanyBraceCasesAction_3591cdec"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 10
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 13
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "dfabf6c2811b5d312ff794d40735f7698458ded0c4d2288bda06581c29dc7eee",
+        "occurrence": 1
+      },
+      "callback": "sanyBraceCasesAction_dfabf6c2_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 8
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 4
+      },
+      "callback": "sanyBraceCasesAction_1a96508e_5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 11
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 14
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 5
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23_6"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 9
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "20767e4d1dc18da6cb67019314ef4743bb458abaa624d307f5fc052a78c6a3bc"
+      },
+      "callback": "sanyBraceCasesAction_20767e4d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 12
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "BraceCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 15
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 6
+      },
+      "callback": "sanyBraceCasesAction_3f75ef23_7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "BraceCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 10
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "BraceCases",
+        "sha256": "b86ecac7f4ab59be4270d1b7e6c22e750b26c864fd5b77599592d6929534e5f3"
+      },
+      "callback": "sanyBraceCasesAction_b86ecac7"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "SBracketCases",
+        "sha256": "22a6cbfc35eb8f4d8f8482749f058cf73f0b440b73f4169870b77950bff2a97d"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "SBracketCases",
+        "sha256": "6207e1fccbcda562a89db513ac14307742018bd1cfbc210f277329bf46031f57"
+      },
+      "callback": "sanySBracketCasesDecl_6207e1fc"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanySBracketCasesAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "SBracketCases",
+        "sha256": "1f97ddbe89364b951f1b1612090b202294107ec822a427b605374e7f333f610c"
+      },
+      "callback": "sanySBracketCasesPred_1f97ddbe"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "2df5d8f3c5640bcc7f6ed3b55fed5e639dfb08c204d6e632859a38c3f21adcdb"
+      },
+      "callback": "sanySBracketCasesAction_2df5d8f3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 3
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "fb9b7dfa7af97e1ceb5fe0f8c050c2dfef19eeaeae03cef647311176e88b6d54"
+      },
+      "callback": "sanySBracketCasesAction_fb9b7dfa"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 4
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 2
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 5
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 5
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_6"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "SBracketCases",
+        "sha256": "606c34cd4d6de50fd1d47c84bb9e65f03a6c53e4f500b262dd107e8f3272fecf"
+      },
+      "callback": "sanySBracketCasesPred_606c34cd"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "ace2879581fbbd19df508224303c0a973dd011be68a75be71bc70793237cd3c6"
+      },
+      "callback": "sanySBracketCasesAction_ace28795"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "fb9b7dfa7af97e1ceb5fe0f8c050c2dfef19eeaeae03cef647311176e88b6d54",
+        "occurrence": 1
+      },
+      "callback": "sanySBracketCasesAction_fb9b7dfa_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 6
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 6
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 6
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 6
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 3
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 7
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 7
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_8"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 7
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 7
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "a960f21687e95e836a411c3dace76c386aa2cb4319d812802346e436eee80003"
+      },
+      "callback": "sanySBracketCasesAction_a960f216"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 8
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 8
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_9"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 8
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 8
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 4
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 9
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 9
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_10"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 9
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 9
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 5
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_6"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 10
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 10
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_11"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 10
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 10
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 6
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 11
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "79dd0aafe515fa0e9cb73fdcfef4ec88675b9e8cf07aff876f00f033d8d19973"
+      },
+      "callback": "sanySBracketCasesAction_79dd0aaf"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 12
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "14178accc178ee9bae172c74faf953577e55b035b4202f3be25f9ca8467fe1ad"
+      },
+      "callback": "sanySBracketCasesAction_14178acc"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 11
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 11
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 7
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_8"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 13
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 11
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_12"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 14
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "9ea58637cc65cfeefbc9e358c8bc30bdf60fc8deb290054df19849aa24f2a85a"
+      },
+      "callback": "sanySBracketCasesAction_9ea58637"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 12
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 12
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 8
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_9"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 15
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 12
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_13"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 13
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 13
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 9
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_10"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 16
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 13
+      },
+      "callback": "sanySBracketCasesAction_1a96508e_14"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 17
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "0fbc55518f36245034a888c6a7fa3d41b668a0669eaac3071b4574ce5eb97301"
+      },
+      "callback": "sanySBracketCasesAction_0fbc5551"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "SBracketCases",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 14
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "SBracketCases",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 14
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 10
+      },
+      "callback": "sanySBracketCasesAction_3f75ef23_11"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "SBracketCases",
+        "sha256": "aa73207eb261fb6f4c0180d799d00c6d951511f24cbc6ded2c78e9bc4eef114f"
+      },
+      "callback": "sanySBracketCasesAction_aa73207e"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "FieldVal",
+        "sha256": "ccd205373947fbede2f6b131872a28c5e4ed8f41ba03f90319365f4b00d0e666"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "FieldVal",
+        "sha256": "f946fd7e2caf62e7ad492b3c4f76ef9f9ce72e4e85ddd930ad4e72236375f207"
+      },
+      "callback": "sanyFieldValDecl_f946fd7e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FieldVal",
+        "sha256": "aa16c3a89e7c795cf248a368a9dc5a6a711c6dda9e70b0e24b82209d251d7312"
+      },
+      "callback": "sanyFieldValAssign_aa16c3a8"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "FieldVal",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FieldVal",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FieldVal",
+        "sha256": "cf20840ff0402d3e82a2756e7a381501eae06ef381b049201de986eec8d665a3"
+      },
+      "callback": "sanyFieldValAction_cf20840f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FieldVal",
+        "sha256": "c13c93829c1876339a3cf8ae79e75c6597120ffa6762aeb85b5cca09440a45b8"
+      },
+      "callback": "sanyFieldValAssign_c13c9382"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "FieldVal",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FieldVal",
+        "sha256": "32b491794f88153fcbe15fda24ea81765dc71c0f2025162f8fc38f88540ba3c0"
+      },
+      "callback": "sanyFieldValAction_32b49179"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "FieldSet",
+        "sha256": "5243841230c17c31790e0b819c3a702add0ca8455b0d07b3b79899bf8e1a982a"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "FieldSet",
+        "sha256": "13333d7b808b2a576ef2df4f1a746723d0713d07ca0d1912c85f0d4b0fdb4102"
+      },
+      "callback": "sanyFieldSetDecl_13333d7b"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FieldSet",
+        "sha256": "aa16c3a89e7c795cf248a368a9dc5a6a711c6dda9e70b0e24b82209d251d7312"
+      },
+      "callback": "sanyFieldSetAssign_aa16c3a8"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "FieldSet",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FieldSet",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FieldSet",
+        "sha256": "cf20840ff0402d3e82a2756e7a381501eae06ef381b049201de986eec8d665a3"
+      },
+      "callback": "sanyFieldSetAction_cf20840f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FieldSet",
+        "sha256": "c13c93829c1876339a3cf8ae79e75c6597120ffa6762aeb85b5cca09440a45b8"
+      },
+      "callback": "sanyFieldSetAssign_c13c9382"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "FieldSet",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FieldSet",
+        "sha256": "4e71536a133d8b198e16d302fab88b62f3a37911ec4b8957c99256d390b60bf5"
+      },
+      "callback": "sanyFieldSetAction_4e71536a"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "ExceptSpec",
+        "sha256": "c9cffd1b749bb6d7216ab197f8760a29b05b8303b1a615c92ac380b4bb8d342b"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "ExceptSpec",
+        "sha256": "ac1e302122cd9a637eb06297c4568e06b6591830f4f070547eef79cf6087195a"
+      },
+      "callback": "sanyExceptSpecDecl_ac1e3021"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptSpec",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptSpec",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyExceptSpecAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptSpec",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ExceptSpec",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptSpec",
+        "sha256": "f6725ec11ceeb01145a140085936afec687801176c168cd22e83e3f81318d5b2"
+      },
+      "callback": "sanyExceptSpecAction_f6725ec1"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptSpec",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptSpec",
+        "sha256": "ec52cd3de8914e37b2d5f9417d543cf56ddb01bdc8fd6260bbaef2e05424d13c"
+      },
+      "callback": "sanyExceptSpecAction_ec52cd3d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptSpec",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ExceptSpec",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptSpec",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyExceptSpecAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptSpec",
+        "sha256": "df240d228f4e6d177b72843f429ef5a7a7552dd55a778166356cca922966c79d"
+      },
+      "callback": "sanyExceptSpecAction_df240d22"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "ExceptComponent",
+        "sha256": "83d1f56c313fd63b5c3934e9a1628a17134189413da1d6f6b9d5f6fae4c2087d"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "ExceptComponent",
+        "sha256": "aaae514025767aa1cd15263374a8e69eca58b2a8e4e7c2645c36ea6fccbfbebe"
+      },
+      "callback": "sanyExceptComponentDecl_aaae5140"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "9255e1b071638754d7b5924e073882f8be36c73244a550dff1513f55912080f0"
+      },
+      "callback": "sanyExceptComponentAction_9255e1b0"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ExceptComponent",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "7c11475e52e704e6868a20054f022074e937bd647b21e481c0e6e8649b45f45b"
+      },
+      "callback": "sanyExceptComponentAction_7c11475e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyExceptComponentAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ExceptComponent",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyExceptComponentAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanyExceptComponentAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ExceptComponent",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanyExceptComponentAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ExceptComponent",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanyExceptComponentAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ExceptComponent",
+        "sha256": "aebc3b95c14b382e81b09d1a54e34f388a9a49fa99b9b8321182adc53e146c96"
+      },
+      "callback": "sanyExceptComponentAction_aebc3b95"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "TupleOrAction",
+        "sha256": "477aae78de0909ddc40cc78f3e7a3e3b2ba342639a2527cde4c45f81d3aa0b67"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "TupleOrAction",
+        "sha256": "ab30f1d501d62f75b89851abf0dc74ec44930e31b549d5ce7812f4ae2c99a48a"
+      },
+      "callback": "sanyTupleOrActionDecl_ab30f1d5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyTupleOrActionAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TupleOrAction",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyTupleOrActionAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanyTupleOrActionAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TupleOrAction",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanyTupleOrActionAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "01da1b84609898893ddb6017c00a1c29ace59b29d05c4f54ebbd850ffcca2227"
+      },
+      "callback": "sanyTupleOrActionAction_01da1b84"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "baa3db8a7e71492e8abb37b89e1bacaca0efd0ea861c6851d276c4213eea857e"
+      },
+      "callback": "sanyTupleOrActionAction_baa3db8a"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TupleOrAction",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TupleOrAction",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 2
+      },
+      "callback": "sanyTupleOrActionAction_3f75ef23_3"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TupleOrAction",
+        "sha256": "8998d26935d0d26547f05c8b27af036e8d56552f7849d76f3a02fc683b0ac718"
+      },
+      "callback": "sanyTupleOrActionAction_8998d269"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "NoOpExtension",
+        "sha256": "2b994b668e0b9b5d1248c6d3363fa1146594b435059afccd739fd0dec7a85653"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "NoOpExtension",
+        "sha256": "12be6c3cc51f3c5c7bcdba102c9a62d1069c462adfd84f8c0ac462233c53f808"
+      },
+      "callback": "sanyNoOpExtensionDecl_12be6c3c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NoOpExtension",
+        "sha256": "c71179c23b75ed3a1ecfc1e15aee1a886c5687541b1dfeec4295ec1e7f468b0f"
+      },
+      "target": "Tid"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NoOpExtension",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NoOpExtension",
+        "sha256": "28720365c5e7476a011e4f43ac003ee5f16247a263b9d623aa85ed311d73bf39"
+      },
+      "target": "Top"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NoOpExtension",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NoOpExtension",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NoOpExtension",
+        "sha256": "78999b22e0e616f85435ef548e3d9c4f2a851b5985d7ffd1e31f4cc5790fb465"
+      },
+      "callback": "sanyNoOpExtensionAction_78999b22"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NoOpExtension",
+        "sha256": "3547cb112ac4489af2310c0626cdba6f3097a2ad5a3b42ddd3b59c76c7a079a3"
+      },
+      "target": "Last"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NoOpExtension",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NoOpExtension",
+        "sha256": "9e1373c89ec8ef0aaf7f435e0da00d01230f7b7940c15b8ed4c79149cf0deca1"
+      },
+      "callback": "sanyNoOpExtensionAction_9e1373c8"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NoOpExtension",
+        "sha256": "d3a69c81009eb9c3a3cce5781032c7fc0de7a934acac16571e8f441c1ae8ce75"
+      },
+      "callback": "sanyNoOpExtensionAction_d3a69c81"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "ReducedExpression",
+        "sha256": "5995dfa7fd0fff9fa7be996fb036aa800798f46faacac2aec48a2927263d376c"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "ReducedExpression",
+        "sha256": "3b6df0b99f8f2d32eadd3cbfdef70f721ada3f8b65358e93b3777a6cb2f80068"
+      },
+      "callback": "sanyReducedExpressionDecl_3b6df0b9"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ReducedExpression",
+        "sha256": "60ba1dd5d232b0213d4e86795f5dec78684a38fb023974959dca610bb4ce9fe9"
+      },
+      "target": "Expr"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ReducedExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ReducedExpression",
+        "sha256": "60ba1dd5d232b0213d4e86795f5dec78684a38fb023974959dca610bb4ce9fe9",
+        "occurrence": 1
+      },
+      "target": "Expr"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ReducedExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ReducedExpression",
+        "sha256": "60ba1dd5d232b0213d4e86795f5dec78684a38fb023974959dca610bb4ce9fe9",
+        "occurrence": 2
+      },
+      "target": "Expr"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ReducedExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ReducedExpression",
+        "sha256": "60ba1dd5d232b0213d4e86795f5dec78684a38fb023974959dca610bb4ce9fe9",
+        "occurrence": 3
+      },
+      "target": "Expr"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ReducedExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "ReducedExpression",
+        "sha256": "60ba1dd5d232b0213d4e86795f5dec78684a38fb023974959dca610bb4ce9fe9",
+        "occurrence": 4
+      },
+      "target": "Expr"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "ReducedExpression",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "ReducedExpression",
+        "sha256": "7362657c20ff7ae5cf2c009cea0c88cc0af307fb80e009ce15d1c5973347be40"
+      },
+      "callback": "sanyReducedExpressionAction_7362657c"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "FairnessExpr",
+        "sha256": "942457a26f12e75051c9c72aa133959299fb31c1ca825bad9adb10c7724c8a29"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "FairnessExpr",
+        "sha256": "79b79e4fbfc9baa9d23893d5fe1d2971c3e94282ca83b1e19d1149d330657767"
+      },
+      "callback": "sanyFairnessExprDecl_79b79e4f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FairnessExpr",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FairnessExpr",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FairnessExpr",
+        "sha256": "d995d3b7554add73323d53267a3648387d7ec32bb30f72116e12b4d9c8f66f58"
+      },
+      "callback": "sanyFairnessExprAction_d995d3b7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FairnessExpr",
+        "sha256": "60ba1dd5d232b0213d4e86795f5dec78684a38fb023974959dca610bb4ce9fe9"
+      },
+      "target": "Expr"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "FairnessExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FairnessExpr",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FairnessExpr",
+        "sha256": "7ebed596eae76e0e39ee8d55791767b8fcee7ec3e96acb1b2d2a57ab262f6b08"
+      },
+      "callback": "sanyFairnessExprAction_7ebed596"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FairnessExpr",
+        "sha256": "4b634ff4461447cffd28039c898d108a85225d660be17674bc16e744fd893075"
+      },
+      "callback": "sanyFairnessExprAssign_4b634ff4"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "FairnessExpr",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "FairnessExpr",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FairnessExpr",
+        "sha256": "474680fc502d9caf5d445f825a3637d6c012a24e7de9504fc4d65906191a2017"
+      },
+      "callback": "sanyFairnessExprAction_474680fc"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "FairnessExpr",
+        "sha256": "8f425c6581afd00361d09811c00a17ab639dec4b3ded06a8e06bffe3084c8ceb"
+      },
+      "callback": "sanyFairnessExprAction_8f425c65"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "IfThenElse",
+        "sha256": "ef0e068a5fbe323997df8d78ba81dffc2c1b90f707e85ca0327a0a85c7551d65"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "IfThenElse",
+        "sha256": "c5c2aa243107e7d5c4c9d3bd65e2e7fa9f0b04cccd862ed680e76620d79ed012"
+      },
+      "callback": "sanyIfThenElseDecl_c5c2aa24"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "IfThenElse",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "IfThenElse",
+        "sha256": "022d597f82f39ea4092c8f95606048811e1d9410f5491e8ba5c4860a412e8109"
+      },
+      "callback": "sanyIfThenElseAction_022d597f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "IfThenElse",
+        "sha256": "da335817e2ae3e4eada59e9a511c61f979c0a78f3079fe870043e0c6c870083d"
+      },
+      "callback": "sanyIfThenElseAssign_da335817"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "IfThenElse",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "IfThenElse",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "IfThenElse",
+        "sha256": "d1d3f70a6643dfd0faa2f0070258a0fe43a5e8ecff49fc3dfde7e4636cea575b"
+      },
+      "callback": "sanyIfThenElseAction_d1d3f70a"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "IfThenElse",
+        "sha256": "4b634ff4461447cffd28039c898d108a85225d660be17674bc16e744fd893075"
+      },
+      "callback": "sanyIfThenElseAssign_4b634ff4"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "IfThenElse",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "IfThenElse",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "IfThenElse",
+        "sha256": "48dc89298ab83da006dd355bb035ff34bfeb2e6acf14320f59aefa5de52fbe98"
+      },
+      "callback": "sanyIfThenElseAction_48dc8929"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "IfThenElse",
+        "sha256": "b475479bdee04e5519aa943bcebc998b060277932030451cec5ee36006b8ead7"
+      },
+      "callback": "sanyIfThenElseAssign_b475479b"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "IfThenElse",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "IfThenElse",
+        "sha256": "62adb8bef7e815164348c1f71d6bb74b5a3f1e3be0efcd33ddf95738de184919"
+      },
+      "callback": "sanyIfThenElseAction_62adb8be"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "Case",
+        "sha256": "983cb8ae05733974433952d4a1ebfd133c2cca45160d877a06e62a21671c9de5"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "Case",
+        "sha256": "3a5850665f1869d27b1c19201eeb564146dd5e8606bd124ab969b425d6a18080"
+      },
+      "callback": "sanyCaseDecl_3a585066"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Case",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyCaseAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Case",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Case",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyCaseAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Case",
+        "sha256": "5ab02b812e1de8aef7b6420d149b7e9c4c70b0630f1a05e16b5326fc2a46fb3c"
+      },
+      "callback": "sanyCasePred_5ab02b81"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Case",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 1
+      },
+      "callback": "sanyCaseAction_1a96508e_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Case",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Case",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanyCaseAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Case",
+        "sha256": "25f9d25263169a516cb66d48cfef131da6df503de50a32980896373b3e2e2cf1"
+      },
+      "callback": "sanyCasePred_25f9d252"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Case",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a",
+        "occurrence": 2
+      },
+      "callback": "sanyCaseAction_1a96508e_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Case",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Case",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 2
+      },
+      "callback": "sanyCaseAction_3f75ef23_3"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Case",
+        "sha256": "1457f10bdc06b019c4556b73f65a2861fbbbd740011e0c2ef905657ac8c89fc0"
+      },
+      "callback": "sanyCaseAction_1457f10b"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "CaseArm",
+        "sha256": "4fed7865b5b8c4a4095e3a60a77d23df6657f14ba243f5bda9f516a3aae62732"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "CaseArm",
+        "sha256": "2ad3b6f525a754d39e5bb08bf52bba93d6465e10448be6eeab6dac928cc2cec0"
+      },
+      "callback": "sanyCaseArmDecl_2ad3b6f5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "CaseArm",
+        "sha256": "aa16c3a89e7c795cf248a368a9dc5a6a711c6dda9e70b0e24b82209d251d7312"
+      },
+      "callback": "sanyCaseArmAssign_aa16c3a8"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "CaseArm",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "CaseArm",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "CaseArm",
+        "sha256": "cf20840ff0402d3e82a2756e7a381501eae06ef381b049201de986eec8d665a3"
+      },
+      "callback": "sanyCaseArmAction_cf20840f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "CaseArm",
+        "sha256": "c13c93829c1876339a3cf8ae79e75c6597120ffa6762aeb85b5cca09440a45b8"
+      },
+      "callback": "sanyCaseArmAssign_c13c9382"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "CaseArm",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "CaseArm",
+        "sha256": "229f50a5be2cf4e69d51112427cf6ae8f25eee81f159f763633fa3ed713b96f3"
+      },
+      "callback": "sanyCaseArmAction_229f50a5"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "OtherArm",
+        "sha256": "18778b4c280b6e8b56da162cff67c0d7578fc838ca752922e2fa55404789c8c4"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "OtherArm",
+        "sha256": "b4932864ccec11598ec855f5cc060dce9a86fb4b1579235f51e8a704f1be2edd"
+      },
+      "callback": "sanyOtherArmDecl_b4932864"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OtherArm",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OtherArm",
+        "sha256": "d995d3b7554add73323d53267a3648387d7ec32bb30f72116e12b4d9c8f66f58"
+      },
+      "callback": "sanyOtherArmAction_d995d3b7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OtherArm",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OtherArm",
+        "sha256": "cf20840ff0402d3e82a2756e7a381501eae06ef381b049201de986eec8d665a3"
+      },
+      "callback": "sanyOtherArmAction_cf20840f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "OtherArm",
+        "sha256": "c13c93829c1876339a3cf8ae79e75c6597120ffa6762aeb85b5cca09440a45b8"
+      },
+      "callback": "sanyOtherArmAssign_c13c9382"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "OtherArm",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "OtherArm",
+        "sha256": "06b300b968d940366d6c120cc1d4eba81d21cc542fc78c3d44c61ef247a9b03a"
+      },
+      "callback": "sanyOtherArmAction_06b300b9"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "LetIn",
+        "sha256": "2edb45c9265fe695e0f93069db6343a4f19c6a1ee4c7c80355a6c489a9ecf216"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "LetIn",
+        "sha256": "8a4ae5ed1fb64dd42441e452c98d7fa338afc30ccd3f202a4d86a49070b3c0d3"
+      },
+      "callback": "sanyLetInDecl_8a4ae5ed"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "LetIn",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "LetIn",
+        "sha256": "d995d3b7554add73323d53267a3648387d7ec32bb30f72116e12b4d9c8f66f58"
+      },
+      "callback": "sanyLetInAction_d995d3b7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "LetIn",
+        "sha256": "da335817e2ae3e4eada59e9a511c61f979c0a78f3079fe870043e0c6c870083d"
+      },
+      "callback": "sanyLetInAssign_da335817"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "LetIn",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "LetIn",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "LetIn",
+        "sha256": "c50c13831e208583ef9a97b94d4f8f02d88e489b95c31cdd5e243d4dd0108cbe"
+      },
+      "callback": "sanyLetInAction_c50c1383"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "LetIn",
+        "sha256": "4b634ff4461447cffd28039c898d108a85225d660be17674bc16e744fd893075"
+      },
+      "callback": "sanyLetInAssign_4b634ff4"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "LetIn",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "LetIn",
+        "sha256": "684493636938d12408319463e87d1c2db81b34604912a43763374de9207b459a"
+      },
+      "callback": "sanyLetInAction_68449363"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "LetDefinitions",
+        "sha256": "61c50c5d1f53dcd33076e981856a8e72d872bd1a8abb7267a476e91501acc736"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "LetDefinitions",
+        "sha256": "e1fb5ea1931d537e66e7aceddc52c629e1f5f05a669cf5925926bd1063cbb3c1"
+      },
+      "callback": "sanyLetDefinitionsDecl_e1fb5ea1"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "LetDefinitions",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "LetDefinitions",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "LetDefinitions",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyLetDefinitionsAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "LetDefinitions",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "LetDefinitions",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "LetDefinitions",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc",
+        "occurrence": 1
+      },
+      "callback": "sanyLetDefinitionsAction_3f75ef23_2"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "LetDefinitions",
+        "sha256": "8423193c23c1ee15b8d8c7402c845241087427736a181196b4d205f8d5184c61"
+      },
+      "callback": "sanyLetDefinitionsAction_8423193c"
+    }
+  ]
+}

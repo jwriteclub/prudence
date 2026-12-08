@@ -75,7 +75,8 @@ Changes to the copied parser:
   tla2sany.parser.Operators by reflection. It equals Operators.java at 5073dc5 (v1.8.0); it differs from dc6a944 only in
   tlaplus 417491ec7: SUBSET and UNION 80-80, DOMAIN 90-90 (were 100-130), the ranges in the TLA+ Summary. operatorSynonyms is
   unchanged.
-The other copied files change only in their imports; that includes proof.go and the parserrt files.
+The other copied files change only in their imports; that includes the parserrt files. proof.go and reduce_string.go also
+name the 5073dc5 grammar's SHA-256 in their Source header.
 Added in Prudence, not copied from jigo, so it has no source hash: internal/generated/sanyparser/proof_runtime.go. Its IsProofRuntimeFailure recognizes exactly a parserrt.OperationalError whose direct cause is proof.go's errProofRuntime sentinel.
 The four private read-only lookup datasets syntaxNodeImageStrings, javaDigitStarts, canonicalOperatorData and operatorSynonyms keep their array/slice representation. Callers never mutate them or store per-call state in them.
 
@@ -206,3 +207,12 @@ Fixture source: sany-conformance 31272159ce438c9fa61dbd6b12508b621e434583 record
 14162b0a29e80345d4e1da6ce3cf4f39ca4265f5b2b13c61adc11292e7f24aae  testdata/proof-runtime/D-6a550fecb6ab/Test.tla
 52976242b91a8e189b95751a6973288a2e0de407bfed27fe01050ebdc02a16c5  testdata/proof-runtime/D-cc6f40e2dfb6/Test.tla
 54a464cefdeeb0e80e63e31bdcc13b968f9904fa14d9b181a1d990e360201069  testdata/proof-runtime/D-5ba7194164bc/Test.tla
+
+Fixture source: TLA+ CommunityModules 1805e9d5e1cef05d74806309fb87788e69b48f26 modules/Graphs.tla, MIT, see
+licenses/CommunityModules.txt. Modified for the test: SimplePath's set filter gains "/\ TRUE", so the module no longer
+holds the release definition and gpu-export must leave that operator as written.
+db7a4f810eec9b8dca166afec3bc12d275976fe56653da707b5d4a99a991fd42  cmd/gpu-export/testdata/graphs/vendored/Graphs.tla
+
+Historical list, not a fixture: testdata/sany-conformance-tlc-2026-11-15.txt names the 45 sany-conformance cases whose
+recorded dc6a944 output predates the SUBSET/UNION/DOMAIN precedence change. All 45 match SANY v1.8.0.
+28a5a993f7977bf73b86351dd9665ce3da24c9fc2155ae264537bfc562f7d81a  testdata/sany-conformance-tlc-2026-11-15.txt

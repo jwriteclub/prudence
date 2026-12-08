@@ -1434,9 +1434,6 @@ func (g *generator) declarations(tree *generated.SyntaxTreeNode, m *moduleNode) 
 		if e != nil {
 			return e
 		}
-		if e = g.atDeclaration(tree, node); e != nil {
-			return e
-		}
 		if kind == 2 {
 			u, e := g.pool.syntax.ResolveSynonym(g.pool.syntax.UniqueStringOfUnits(name.units))
 			if e != nil {

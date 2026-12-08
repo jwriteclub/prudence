@@ -293,30 +293,3 @@ func defSelectorItemText(n *generated.SyntaxTreeNode) (Parameter, bool) {
 	text := image.String()
 	return Parameter{Kind: StringParameter, JavaClass: "java.lang.String", Text: text, UTF16Units: append([]uint16{}, units...), UTF16Present: true, TextUnrepresentable: !slices.Equal(utf16.Encode([]rune(text)), units)}, true
 }
-
-// atDeclaration is the "@" check that processVariables (Generator.java:
-// 2386-2395) and processParameters (2463-2470) make before constructing each
-// OpDeclNode. processVariables tests the declared identifier. processParameters
-// tests treeNodes[lvi].getUS(), the image of the N_IdentDecl, N_PrefixDecl,
-// N_InfixDecl or N_PostfixDecl node rather than the declared name, so for the
-// parser's declaration nodes it never matches; the test is kept as written.
-// Neither check stops the declaration: the OpDeclNode named "@" is still
-// constructed and inserted (2399; buildParameter at 2471 and 2457).
-func (g *generator) atDeclaration(declaration, node *generated.SyntaxTreeNode) error {
-	image := node.Image()
-	if image == nil {
-		return nil
-	}
-	if units := image.Units(); len(units) != 1 || units[0] != '@' {
-		return nil
-	}
-	message := "Attempted to declare '@' as a variable."
-	if declaration.Kind() == generated.N_ParamDeclaration {
-		message = "Attempted to declare '@' as a constant."
-	}
-	loc, err := g.diagnosticLocation(node)
-	if err != nil {
-		return err
-	}
-	return addError(g.table.errors, 4261, loc, message)
-}

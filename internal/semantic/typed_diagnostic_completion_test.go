@@ -161,7 +161,6 @@ func TestTypedGenerationReachedProducers(t *testing.T) {
 		{4203, "Operator name %s is incomplete.", typedModule + "---- MODULE Inner ----\nX == 1\n====\nI == INSTANCE Inner\nA == I\n====\n"},
 		{4203, "Operator name %s is incomplete.", typedModule + "---- MODULE Inner ----\nCONSTANT c\nX == c\n====\nI(y) == INSTANCE Inner WITH c <- y\nA == I(1)\n====\n"},
 		{4261, "@ used where its meaning is not defined.", typedModule + "CONSTANT f\nA == [f EXCEPT ![1] = @, !.a = @]\nB == @\n====\n"},
-		{4261, "Attempted to declare '@' as a variable.", typedModule + "VARIABLE @\n====\n"},
 		{4332, "%s", typedModule + "CONSTANT C\nQ == \\A x \\in {1}: mark(x, x):: x = x\nA == other(C):: 1\n====\n"},
 		{4334, "Label not allowed within scope of declaration in nested ASSUME/PROVE.", typedModule + "THEOREM T == ASSUME ASSUME NEW x, L::TRUE PROVE TRUE PROVE TRUE\n====\n"},
 		{4335, "Labels inside EXCEPT clauses are not yet implemented.", typedModule + "Q == \\A x \\in {1}: mark:: x = x\nA == <<dup:: 1, dup:: 2>>\nCONSTANT f\nB == [f EXCEPT ![1] = bad:: 2]\n====\n"},

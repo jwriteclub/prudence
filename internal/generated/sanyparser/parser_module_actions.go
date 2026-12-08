@@ -3,7 +3,7 @@
 
 // Derived from tla+.jj, Copyright (c) 2003 Compaq Corporation,
 // distributed under the MIT license. See NOTICE.
-// Source SHA-256: bfc981f31c205333f478b773ab108159b5e2d339b659d33b0f920d56ebf4253d
+// Source SHA-256: 5d283fb6b1f4b94e52ae5e291dbb923c2b52dd67accdad4aa00343607140040a
 package generated
 
 import "errors"

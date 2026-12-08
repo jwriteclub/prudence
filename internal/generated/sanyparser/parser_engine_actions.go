@@ -1,7 +1,7 @@
 // Copyright 2026 Christopher O'Connell
 // SPDX-License-Identifier: Apache-2.0
 // Derived from tla+.jj, Copyright (c) 2003 Compaq Corporation, MIT license; see NOTICE.
-// Source SHA-256: bfc981f31c205333f478b773ab108159b5e2d339b659d33b0f920d56ebf4253d
+// Source SHA-256: 5d283fb6b1f4b94e52ae5e291dbb923c2b52dd67accdad4aa00343607140040a
 package generated
 
 import (
@@ -755,7 +755,10 @@ func sanyExtendableExprAction_1ae90f5b(r *recognizer, _ *FrameExtendableExpr) (b
 	return false, nil
 }
 func sanyExtendableExprPred_f527257b_3(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyExtendableExprAction_89616f26(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_b0a506c1(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+	if e := r.state.rejectAtField(f.Tn); e != nil {
+		return false, e
+	}
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -809,7 +812,7 @@ func sanyExtendableExprAction_386c7e35_4(r *recognizer, f *FrameExtendableExpr) 
 }
 func sanyExtendableExprPred_f527257b_8(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
 func sanyExtendableExprPred_f527257b_9(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyExtendableExprAction_e602da12(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_07bb984f(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -826,6 +829,9 @@ func sanyExtendableExprAction_e602da12(r *recognizer, f *FrameExtendableExpr) (b
 	}
 	if !ok {
 		return false, parserrt.NewBindingRejection("`::' at "+f.Tn1.Location().String()+" does not follow a label.", nodePosition(f.Tn1), nil)
+	}
+	if e = r.state.rejectAtLabel(f.Tn0, r.c.Check); e != nil {
+		return false, e
 	}
 	return false, r.state.OperatorStack.PopCurrentTop()
 }

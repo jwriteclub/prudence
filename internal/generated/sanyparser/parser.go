@@ -11,7 +11,7 @@ import (
 	"github.com/jwriteclub/prudence/internal/recursion"
 )
 
-const RecognizerAuditJSON = "{\"entry\":\"CompilationUnit\",\"parser_source_sha256\":\"bd70172f1562dd2f90412728eab3a43eba3a47dcda83d064fd1d980169ecf4b1\",\"role\":\"bound-parser-source\",\"reason\":\"One-shot parser class state and grammar-root helpers are bound to the SANY support implementation; action and helper conformance remains subject to validation.\",\"static_lifecycle\":\"STATIC=false one-shot invocation; constructor, ReInit and parse wrapper equivalence are not established.\",\"static\":false}"
+const RecognizerAuditJSON = "{\"entry\":\"CompilationUnit\",\"parser_source_sha256\":\"4efaf6aebafe635854c3be6d1a2237d656daeeb250c2dcd507259e4c0c7e185e\",\"role\":\"bound-parser-source\",\"reason\":\"One-shot parser class state and grammar-root helpers are bound to the SANY support implementation; action and helper conformance remains subject to validation.\",\"static_lifecycle\":\"STATIC=false one-shot invocation; constructor, ReInit and parse wrapper equivalence are not established.\",\"static\":false}"
 
 type recognizer struct {
 	c      *parserrt.Cursor
@@ -190,6 +190,10 @@ type FramePostfixOp struct {
 	Result *SyntaxTreeNode
 }
 type FrameIdentifier struct {
+	T      *lexer.Token
+	Result *SyntaxTreeNode
+}
+type FrameExprIdentifier struct {
 	T      *lexer.Token
 	Result *SyntaxTreeNode
 }
@@ -3340,7 +3344,7 @@ loop3:
 																return err
 															}
 															var childFrame FrameAssumption
-															if err = r.production32(&childFrame); err != nil {
+															if err = r.production33(&childFrame); err != nil {
 																return err
 															}
 															f.Tn = childFrame.Result
@@ -3359,7 +3363,7 @@ loop3:
 																		return err
 																	}
 																	var childFrame FrameTheorem
-																	if err = r.production36(&childFrame); err != nil {
+																	if err = r.production37(&childFrame); err != nil {
 																		return err
 																	}
 																	f.Tn = childFrame.Result
@@ -3410,7 +3414,7 @@ loop3:
 																						return err
 																					}
 																					var childFrame FrameUseOrHideOrBy
-																					if err = r.production38(&childFrame); err != nil {
+																					if err = r.production39(&childFrame); err != nil {
 																						return err
 																					}
 																					f.Tn = childFrame.Result
@@ -4489,7 +4493,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 					return err
 				}
 				var childFrame FrameQuantBound
-				if err = r.production59(&childFrame); err != nil {
+				if err = r.production60(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -4542,7 +4546,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 								return err
 							}
 							var childFrame FrameQuantBound
-							if err = r.production59(&childFrame); err != nil {
+							if err = r.production60(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -4608,7 +4612,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -4680,7 +4684,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 							return err
 						}
 						var childFrame FrameExpression
-						if err = r.production82(&childFrame); err != nil {
+						if err = r.production83(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -4752,7 +4756,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -4832,7 +4836,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
@@ -4952,7 +4956,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
@@ -6492,7 +6496,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 			return err
 		}
 		var childFrame FrameOpOrExpr
-		if err = r.production54(&childFrame); err != nil {
+		if err = r.production55(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -6740,7 +6744,7 @@ func (r *recognizer) production31(f *FrameIdentifier) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyIdentifierAction_3d312155(r, f)
+		returnNow, actionErr := sanyIdentifierAction_6daab3fd(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6754,7 +6758,53 @@ func (r *recognizer) production31(f *FrameIdentifier) (err error) {
 	return nil
 }
 
-func (r *recognizer) production32(f *FrameAssumption) (err error) {
+func (r *recognizer) production32(f *FrameExprIdentifier) (err error) {
+	if err = r.c.EnterDepth("ExprIdentifier"); err != nil {
+		return err
+	}
+	defer r.c.LeaveDepth()
+	if err = r.c.Check(); err != nil {
+		return err
+	}
+	r.c.Enter("ExprIdentifier")
+	defer func() {
+		r.c.Leave("ExprIdentifier")
+		if err == nil {
+			err = r.c.Check()
+		}
+	}()
+	if err = r.c.Check(); err != nil {
+		return err
+	}
+	if err = sanyExprIdentifierDecl_50e308dd(r, f); err != nil {
+		return parserrt.BoundCallbackError(err)
+	}
+	if err = r.c.Check(); err != nil {
+		return err
+	}
+	{
+		token, err := r.c.ConsumeToken(289)
+		if err != nil {
+			return err
+		}
+		f.T = token
+	}
+	{
+		returnNow, actionErr := sanyExprIdentifierAction_3d312155(r, f)
+		if actionErr != nil {
+			return parserrt.BoundCallbackError(actionErr)
+		}
+		if err = r.c.Check(); err != nil {
+			return err
+		}
+		if returnNow {
+			return nil
+		}
+	}
+	return nil
+}
+
+func (r *recognizer) production33(f *FrameAssumption) (err error) {
 	if err = r.c.EnterDepth("Assumption"); err != nil {
 		return err
 	}
@@ -6904,7 +6954,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -6936,7 +6986,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 	return nil
 }
 
-func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
+func (r *recognizer) production34(f *FrameAssumeProve) (err error) {
 	if err = r.c.EnterDepth("AssumeProve"); err != nil {
 		return err
 	}
@@ -7013,7 +7063,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 					return err
 				}
 				var childFrame FrameAssumeProve
-				if err = r.production33(&childFrame); err != nil {
+				if err = r.production34(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -7099,7 +7149,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 					return err
 				}
 				var childFrame FrameAssumeProve
-				if err = r.production33(&childFrame); err != nil {
+				if err = r.production34(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -7117,7 +7167,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 							return err
 						}
 						var childFrame FrameNewSymb
-						if err = r.production34(&childFrame); err != nil {
+						if err = r.production35(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -7137,7 +7187,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -7219,7 +7269,7 @@ loop13:
 								return err
 							}
 							var childFrame FrameAssumeProve
-							if err = r.production33(&childFrame); err != nil {
+							if err = r.production34(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -7237,7 +7287,7 @@ loop13:
 										return err
 									}
 									var childFrame FrameNewSymb
-									if err = r.production34(&childFrame); err != nil {
+									if err = r.production35(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
@@ -7257,7 +7307,7 @@ loop13:
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -7332,7 +7382,7 @@ loop13:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -7364,7 +7414,7 @@ loop13:
 	return nil
 }
 
-func (r *recognizer) production34(f *FrameNewSymb) (err error) {
+func (r *recognizer) production35(f *FrameNewSymb) (err error) {
 	if err = r.c.EnterDepth("NewSymb"); err != nil {
 		return err
 	}
@@ -7569,7 +7619,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -7873,7 +7923,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 	return nil
 }
 
-func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
+func (r *recognizer) production36(f *FrameMaybeBound) (err error) {
 	if err = r.c.EnterDepth("MaybeBound"); err != nil {
 		return err
 	}
@@ -7942,7 +7992,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				if err = r.c.Check(); err != nil {
@@ -7974,7 +8024,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 	return nil
 }
 
-func (r *recognizer) production36(f *FrameTheorem) (err error) {
+func (r *recognizer) production37(f *FrameTheorem) (err error) {
 	if err = r.c.EnterDepth("Theorem"); err != nil {
 		return err
 	}
@@ -8127,7 +8177,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 					return err
 				}
 				var childFrame FrameAssumeProve
-				if err = r.production33(&childFrame); err != nil {
+				if err = r.production34(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -8146,7 +8196,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 							return err
 						}
 						var childFrame FrameExpression
-						if err = r.production82(&childFrame); err != nil {
+						if err = r.production83(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -8183,7 +8233,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 					return err
 				}
 				var childFrame FrameProof
-				if err = r.production37(&childFrame); err != nil {
+				if err = r.production38(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -8218,7 +8268,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 	return nil
 }
 
-func (r *recognizer) production37(f *FrameProof) (err error) {
+func (r *recognizer) production38(f *FrameProof) (err error) {
 	if err = r.c.EnterDepth("Proof"); err != nil {
 		return err
 	}
@@ -8256,7 +8306,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 					return err
 				}
 				var childFrame FrameUseOrHideOrBy
-				if err = r.production38(&childFrame); err != nil {
+				if err = r.production39(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -8385,7 +8435,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 												return err
 											}
 											var childFrame FrameStep
-											if err = r.production41(&childFrame); err != nil {
+											if err = r.production42(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -8412,7 +8462,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 									return err
 								}
 								var childFrame FrameQEDStep
-								if err = r.production40(&childFrame); err != nil {
+								if err = r.production41(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -8452,7 +8502,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 	return nil
 }
 
-func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
+func (r *recognizer) production39(f *FrameUseOrHideOrBy) (err error) {
 	if err = r.c.EnterDepth("UseOrHideOrBy"); err != nil {
 		return err
 	}
@@ -8732,7 +8782,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -8849,7 +8899,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -8982,7 +9032,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -9099,7 +9149,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -9171,7 +9221,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 	return nil
 }
 
-func (r *recognizer) production39(f *FrameStepStartToken) (err error) {
+func (r *recognizer) production40(f *FrameStepStartToken) (err error) {
 	if err = r.c.EnterDepth("StepStartToken"); err != nil {
 		return err
 	}
@@ -9261,7 +9311,7 @@ func (r *recognizer) production39(f *FrameStepStartToken) (err error) {
 	return nil
 }
 
-func (r *recognizer) production40(f *FrameQEDStep) (err error) {
+func (r *recognizer) production41(f *FrameQEDStep) (err error) {
 	if err = r.c.EnterDepth("QEDStep"); err != nil {
 		return err
 	}
@@ -9290,7 +9340,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 			return err
 		}
 		var childFrame FrameStepStartToken
-		if err = r.production39(&childFrame); err != nil {
+		if err = r.production40(&childFrame); err != nil {
 			return err
 		}
 		f.T = childFrame.Result
@@ -9340,7 +9390,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 					return err
 				}
 				var childFrame FrameProof
-				if err = r.production37(&childFrame); err != nil {
+				if err = r.production38(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -9375,7 +9425,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production41(f *FrameStep) (err error) {
+func (r *recognizer) production42(f *FrameStep) (err error) {
 	if err = r.c.EnterDepth("Step"); err != nil {
 		return err
 	}
@@ -9404,7 +9454,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 			return err
 		}
 		var childFrame FrameStepStartToken
-		if err = r.production39(&childFrame); err != nil {
+		if err = r.production40(&childFrame); err != nil {
 			return err
 		}
 		f.T = childFrame.Result
@@ -9435,7 +9485,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 					return err
 				}
 				var childFrame FrameUseOrHideOrBy
-				if err = r.production38(&childFrame); err != nil {
+				if err = r.production39(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -9499,7 +9549,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 									return err
 								}
 								var childFrame FrameDefStep
-								if err = r.production42(&childFrame); err != nil {
+								if err = r.production43(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -9529,7 +9579,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameHaveStep
-										if err = r.production43(&childFrame); err != nil {
+										if err = r.production44(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -9552,7 +9602,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameTakeStep
-										if err = r.production44(&childFrame); err != nil {
+										if err = r.production45(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -9575,7 +9625,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameWitnessStep
-										if err = r.production45(&childFrame); err != nil {
+										if err = r.production46(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -9598,7 +9648,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FramePickStep
-										if err = r.production46(&childFrame); err != nil {
+										if err = r.production47(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -9621,7 +9671,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameCaseStep
-										if err = r.production47(&childFrame); err != nil {
+										if err = r.production48(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -9653,7 +9703,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 													return err
 												}
 												var childFrame FrameAssertStep
-												if err = r.production48(&childFrame); err != nil {
+												if err = r.production49(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
@@ -9708,7 +9758,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 					return err
 				}
 				var childFrame FrameProof
-				if err = r.production37(&childFrame); err != nil {
+				if err = r.production38(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -9743,7 +9793,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production42(f *FrameDefStep) (err error) {
+func (r *recognizer) production43(f *FrameDefStep) (err error) {
 	if err = r.c.EnterDepth("DefStep"); err != nil {
 		return err
 	}
@@ -9874,7 +9924,7 @@ loop17:
 	return nil
 }
 
-func (r *recognizer) production43(f *FrameHaveStep) (err error) {
+func (r *recognizer) production44(f *FrameHaveStep) (err error) {
 	if err = r.c.EnterDepth("HaveStep"); err != nil {
 		return err
 	}
@@ -9922,7 +9972,7 @@ func (r *recognizer) production43(f *FrameHaveStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -9942,7 +9992,7 @@ func (r *recognizer) production43(f *FrameHaveStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production44(f *FrameTakeStep) (err error) {
+func (r *recognizer) production45(f *FrameTakeStep) (err error) {
 	if err = r.c.EnterDepth("TakeStep"); err != nil {
 		return err
 	}
@@ -9998,7 +10048,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 					return err
 				}
 				var childFrame FrameQuantBound
-				if err = r.production59(&childFrame); err != nil {
+				if err = r.production60(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10051,7 +10101,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 								return err
 							}
 							var childFrame FrameQuantBound
-							if err = r.production59(&childFrame); err != nil {
+							if err = r.production60(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -10185,7 +10235,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production45(f *FrameWitnessStep) (err error) {
+func (r *recognizer) production46(f *FrameWitnessStep) (err error) {
 	if err = r.c.EnterDepth("WitnessStep"); err != nil {
 		return err
 	}
@@ -10233,7 +10283,7 @@ func (r *recognizer) production45(f *FrameWitnessStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -10286,7 +10336,7 @@ loop20:
 						return err
 					}
 					var childFrame FrameExpression
-					if err = r.production82(&childFrame); err != nil {
+					if err = r.production83(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
@@ -10324,7 +10374,7 @@ loop20:
 	return nil
 }
 
-func (r *recognizer) production46(f *FramePickStep) (err error) {
+func (r *recognizer) production47(f *FramePickStep) (err error) {
 	if err = r.c.EnterDepth("PickStep"); err != nil {
 		return err
 	}
@@ -10469,7 +10519,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 							return err
 						}
 						var childFrame FrameQuantBound
-						if err = r.production59(&childFrame); err != nil {
+						if err = r.production60(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -10522,7 +10572,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 										return err
 									}
 									var childFrame FrameQuantBound
-									if err = r.production59(&childFrame); err != nil {
+									if err = r.production60(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
@@ -10576,7 +10626,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -10608,7 +10658,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production47(f *FrameCaseStep) (err error) {
+func (r *recognizer) production48(f *FrameCaseStep) (err error) {
 	if err = r.c.EnterDepth("CaseStep"); err != nil {
 		return err
 	}
@@ -10656,7 +10706,7 @@ func (r *recognizer) production47(f *FrameCaseStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -10676,7 +10726,7 @@ func (r *recognizer) production47(f *FrameCaseStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production48(f *FrameAssertStep) (err error) {
+func (r *recognizer) production49(f *FrameAssertStep) (err error) {
 	if err = r.c.EnterDepth("AssertStep"); err != nil {
 		return err
 	}
@@ -10743,7 +10793,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10763,7 +10813,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 							return err
 						}
 						var childFrame FrameAssumeProve
-						if err = r.production33(&childFrame); err != nil {
+						if err = r.production34(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -10789,7 +10839,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
+func (r *recognizer) production50(f *FrameParenthesesExpression) (err error) {
 	if err = r.c.EnterDepth("ParenthesesExpression"); err != nil {
 		return err
 	}
@@ -10825,7 +10875,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameParenExpr
-				if err = r.production56(&childFrame); err != nil {
+				if err = r.production57(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10836,7 +10886,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameBraceCases
-				if err = r.production60(&childFrame); err != nil {
+				if err = r.production61(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10847,7 +10897,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSBracketCases
-				if err = r.production61(&childFrame); err != nil {
+				if err = r.production62(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10858,7 +10908,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameTupleOrAction
-				if err = r.production66(&childFrame); err != nil {
+				if err = r.production67(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10869,7 +10919,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameFairnessExpr
-				if err = r.production69(&childFrame); err != nil {
+				if err = r.production70(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10894,7 +10944,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 	return nil
 }
 
-func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
+func (r *recognizer) production51(f *FrameOpenExpression) (err error) {
 	if err = r.c.EnterDepth("OpenExpression"); err != nil {
 		return err
 	}
@@ -10930,7 +10980,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSomeQuant
-				if err = r.production57(&childFrame); err != nil {
+				if err = r.production58(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10941,7 +10991,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSomeTQuant
-				if err = r.production58(&childFrame); err != nil {
+				if err = r.production59(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10952,7 +11002,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameIfThenElse
-				if err = r.production70(&childFrame); err != nil {
+				if err = r.production71(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10963,7 +11013,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameCase
-				if err = r.production71(&childFrame); err != nil {
+				if err = r.production72(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10974,7 +11024,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameLetIn
-				if err = r.production74(&childFrame); err != nil {
+				if err = r.production75(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10985,7 +11035,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameUnboundOrBoundChoose
-				if err = r.production80(&childFrame); err != nil {
+				if err = r.production81(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -11010,7 +11060,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 	return nil
 }
 
-func (r *recognizer) production51(f *FrameString) (err error) {
+func (r *recognizer) production52(f *FrameString) (err error) {
 	if err = r.c.EnterDepth("String"); err != nil {
 		return err
 	}
@@ -11056,7 +11106,7 @@ func (r *recognizer) production51(f *FrameString) (err error) {
 	return nil
 }
 
-func (r *recognizer) production52(f *FrameNumber) (err error) {
+func (r *recognizer) production53(f *FrameNumber) (err error) {
 	if err = r.c.EnterDepth("Number"); err != nil {
 		return err
 	}
@@ -11151,7 +11201,7 @@ func (r *recognizer) production52(f *FrameNumber) (err error) {
 	return nil
 }
 
-func (r *recognizer) production53(f *FrameOpArgs) (err error) {
+func (r *recognizer) production54(f *FrameOpArgs) (err error) {
 	if err = r.c.EnterDepth("OpArgs"); err != nil {
 		return err
 	}
@@ -11199,7 +11249,7 @@ func (r *recognizer) production53(f *FrameOpArgs) (err error) {
 			return err
 		}
 		var childFrame FrameOpSuite
-		if err = r.production55(&childFrame); err != nil {
+		if err = r.production56(&childFrame); err != nil {
 			return err
 		}
 	}
@@ -11239,7 +11289,7 @@ loop23:
 						return err
 					}
 					var childFrame FrameOpSuite
-					if err = r.production55(&childFrame); err != nil {
+					if err = r.production56(&childFrame); err != nil {
 						return err
 					}
 				}
@@ -11283,7 +11333,7 @@ loop23:
 	return nil
 }
 
-func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
+func (r *recognizer) production55(f *FrameOpOrExpr) (err error) {
 	if err = r.c.EnterDepth("OpOrExpr"); err != nil {
 		return err
 	}
@@ -11433,7 +11483,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 							return err
 						}
 						var childFrame FrameLambda
-						if err = r.production81(&childFrame); err != nil {
+						if err = r.production82(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -11452,7 +11502,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -11480,7 +11530,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 	return nil
 }
 
-func (r *recognizer) production55(f *FrameOpSuite) (err error) {
+func (r *recognizer) production56(f *FrameOpSuite) (err error) {
 	if err = r.c.EnterDepth("OpSuite"); err != nil {
 		return err
 	}
@@ -11509,7 +11559,7 @@ func (r *recognizer) production55(f *FrameOpSuite) (err error) {
 			return err
 		}
 		var childFrame FrameOpOrExpr
-		if err = r.production54(&childFrame); err != nil {
+		if err = r.production55(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -11529,7 +11579,7 @@ func (r *recognizer) production55(f *FrameOpSuite) (err error) {
 	return nil
 }
 
-func (r *recognizer) production56(f *FrameParenExpr) (err error) {
+func (r *recognizer) production57(f *FrameParenExpr) (err error) {
 	if err = r.c.EnterDepth("ParenExpr"); err != nil {
 		return err
 	}
@@ -11591,7 +11641,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -11638,7 +11688,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 	return nil
 }
 
-func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
+func (r *recognizer) production58(f *FrameSomeQuant) (err error) {
 	if err = r.c.EnterDepth("SomeQuant"); err != nil {
 		return err
 	}
@@ -11803,7 +11853,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 							return err
 						}
 						var childFrame FrameQuantBound
-						if err = r.production59(&childFrame); err != nil {
+						if err = r.production60(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -11856,7 +11906,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 										return err
 									}
 									var childFrame FrameQuantBound
-									if err = r.production59(&childFrame); err != nil {
+									if err = r.production60(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
@@ -11910,7 +11960,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -11942,7 +11992,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 	return nil
 }
 
-func (r *recognizer) production58(f *FrameSomeTQuant) (err error) {
+func (r *recognizer) production59(f *FrameSomeTQuant) (err error) {
 	if err = r.c.EnterDepth("SomeTQuant"); err != nil {
 		return err
 	}
@@ -12110,7 +12160,7 @@ loop26:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -12130,7 +12180,7 @@ loop26:
 	return nil
 }
 
-func (r *recognizer) production59(f *FrameQuantBound) (err error) {
+func (r *recognizer) production60(f *FrameQuantBound) (err error) {
 	if err = r.c.EnterDepth("QuantBound"); err != nil {
 		return err
 	}
@@ -12294,7 +12344,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -12314,7 +12364,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 	return nil
 }
 
-func (r *recognizer) production60(f *FrameBraceCases) (err error) {
+func (r *recognizer) production61(f *FrameBraceCases) (err error) {
 	if err = r.c.EnterDepth("BraceCases"); err != nil {
 		return err
 	}
@@ -12443,7 +12493,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 							return err
 						}
 						var childFrame FrameExpression
-						if err = r.production82(&childFrame); err != nil {
+						if err = r.production83(&childFrame); err != nil {
 							return err
 						}
 						f.Tn_2 = childFrame.Result
@@ -12498,7 +12548,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameExpression
-										if err = r.production82(&childFrame); err != nil {
+										if err = r.production83(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -12540,7 +12590,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameExpression
-										if err = r.production82(&childFrame); err != nil {
+										if err = r.production83(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -12593,7 +12643,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 														return err
 													}
 													var childFrame FrameExpression
-													if err = r.production82(&childFrame); err != nil {
+													if err = r.production83(&childFrame); err != nil {
 														return err
 													}
 													f.Tn = childFrame.Result
@@ -12639,7 +12689,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -12692,7 +12742,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -12741,7 +12791,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameExpression
-										if err = r.production82(&childFrame); err != nil {
+										if err = r.production83(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -12782,7 +12832,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameQuantBound
-										if err = r.production59(&childFrame); err != nil {
+										if err = r.production60(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -12835,7 +12885,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 														return err
 													}
 													var childFrame FrameQuantBound
-													if err = r.production59(&childFrame); err != nil {
+													if err = r.production60(&childFrame); err != nil {
 														return err
 													}
 													f.Tn = childFrame.Result
@@ -12872,7 +12922,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
@@ -12927,7 +12977,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																	return err
 																}
 																var childFrame FrameQuantBound
-																if err = r.production59(&childFrame); err != nil {
+																if err = r.production60(&childFrame); err != nil {
 																	return err
 																}
 																f.Tn = childFrame.Result
@@ -12980,7 +13030,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																				return err
 																			}
 																			var childFrame FrameQuantBound
-																			if err = r.production59(&childFrame); err != nil {
+																			if err = r.production60(&childFrame); err != nil {
 																				return err
 																			}
 																			f.Tn = childFrame.Result
@@ -13028,7 +13078,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																	return err
 																}
 																var childFrame FrameExpression
-																if err = r.production82(&childFrame); err != nil {
+																if err = r.production83(&childFrame); err != nil {
 																	return err
 																}
 																f.Tn = childFrame.Result
@@ -13081,7 +13131,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																				return err
 																			}
 																			var childFrame FrameExpression
-																			if err = r.production82(&childFrame); err != nil {
+																			if err = r.production83(&childFrame); err != nil {
 																				return err
 																			}
 																			f.Tn = childFrame.Result
@@ -13148,7 +13198,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 	return nil
 }
 
-func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
+func (r *recognizer) production62(f *FrameSBracketCases) (err error) {
 	if err = r.c.EnterDepth("SBracketCases"); err != nil {
 		return err
 	}
@@ -13205,7 +13255,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 					return err
 				}
 				var childFrame FrameQuantBound
-				if err = r.production59(&childFrame); err != nil {
+				if err = r.production60(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -13258,7 +13308,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 								return err
 							}
 							var childFrame FrameQuantBound
-							if err = r.production59(&childFrame); err != nil {
+							if err = r.production60(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -13305,7 +13355,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -13355,7 +13405,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 							return err
 						}
 						var childFrame FrameFieldVal
-						if err = r.production62(&childFrame); err != nil {
+						if err = r.production63(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -13408,7 +13458,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 										return err
 									}
 									var childFrame FrameFieldVal
-									if err = r.production62(&childFrame); err != nil {
+									if err = r.production63(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
@@ -13477,7 +13527,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 									return err
 								}
 								var childFrame FrameFieldVal
-								if err = r.production62(&childFrame); err != nil {
+								if err = r.production63(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -13530,7 +13580,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 												return err
 											}
 											var childFrame FrameFieldVal
-											if err = r.production62(&childFrame); err != nil {
+											if err = r.production63(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -13586,7 +13636,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 											return err
 										}
 										var childFrame FrameFieldSet
-										if err = r.production63(&childFrame); err != nil {
+										if err = r.production64(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
@@ -13639,7 +13689,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														return err
 													}
 													var childFrame FrameFieldSet
-													if err = r.production63(&childFrame); err != nil {
+													if err = r.production64(&childFrame); err != nil {
 														return err
 													}
 													f.Tn = childFrame.Result
@@ -13695,7 +13745,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
@@ -13755,7 +13805,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 																		return err
 																	}
 																	var childFrame FrameExpression
-																	if err = r.production82(&childFrame); err != nil {
+																	if err = r.production83(&childFrame); err != nil {
 																		return err
 																	}
 																	f.Tn = childFrame.Result
@@ -13822,7 +13872,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 															return err
 														}
 														var childFrame FrameExpression
-														if err = r.production82(&childFrame); err != nil {
+														if err = r.production83(&childFrame); err != nil {
 															return err
 														}
 														f.Tn = childFrame.Result
@@ -13883,7 +13933,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 															return err
 														}
 														var childFrame FrameExceptSpec
-														if err = r.production64(&childFrame); err != nil {
+														if err = r.production65(&childFrame); err != nil {
 															return err
 														}
 														f.Tn = childFrame.Result
@@ -13936,7 +13986,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 																		return err
 																	}
 																	var childFrame FrameExceptSpec
-																	if err = r.production64(&childFrame); err != nil {
+																	if err = r.production65(&childFrame); err != nil {
 																		return err
 																	}
 																	f.Tn = childFrame.Result
@@ -14003,7 +14053,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 															return err
 														}
 														var childFrame FrameReducedExpression
-														if err = r.production68(&childFrame); err != nil {
+														if err = r.production69(&childFrame); err != nil {
 															return err
 														}
 														f.Tn = childFrame.Result
@@ -14052,7 +14102,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 	return nil
 }
 
-func (r *recognizer) production62(f *FrameFieldVal) (err error) {
+func (r *recognizer) production63(f *FrameFieldVal) (err error) {
 	if err = r.c.EnterDepth("FieldVal"); err != nil {
 		return err
 	}
@@ -14146,7 +14196,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -14174,7 +14224,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 	return nil
 }
 
-func (r *recognizer) production63(f *FrameFieldSet) (err error) {
+func (r *recognizer) production64(f *FrameFieldSet) (err error) {
 	if err = r.c.EnterDepth("FieldSet"); err != nil {
 		return err
 	}
@@ -14268,7 +14318,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -14296,7 +14346,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 	return nil
 }
 
-func (r *recognizer) production64(f *FrameExceptSpec) (err error) {
+func (r *recognizer) production65(f *FrameExceptSpec) (err error) {
 	if err = r.c.EnterDepth("ExceptSpec"); err != nil {
 		return err
 	}
@@ -14344,7 +14394,7 @@ func (r *recognizer) production64(f *FrameExceptSpec) (err error) {
 			return err
 		}
 		var childFrame FrameExceptComponent
-		if err = r.production65(&childFrame); err != nil {
+		if err = r.production66(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -14378,7 +14428,7 @@ loop39:
 						return err
 					}
 					var childFrame FrameExceptComponent
-					if err = r.production65(&childFrame); err != nil {
+					if err = r.production66(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
@@ -14425,7 +14475,7 @@ loop39:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -14457,7 +14507,7 @@ loop39:
 	return nil
 }
 
-func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
+func (r *recognizer) production66(f *FrameExceptComponent) (err error) {
 	if err = r.c.EnterDepth("ExceptComponent"); err != nil {
 		return err
 	}
@@ -14511,14 +14561,14 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 				if err = r.c.Check(); err != nil {
 					return err
 				}
-				var childFrame FrameIdentifier
-				if err = r.production31(&childFrame); err != nil {
+				var childFrame FrameExprIdentifier
+				if err = r.production32(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyExceptComponentAction_7c46dfb6(r, f)
+				returnNow, actionErr := sanyExceptComponentAction_7c11475e(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14554,7 +14604,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -14607,7 +14657,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 								return err
 							}
 							var childFrame FrameExpression
-							if err = r.production82(&childFrame); err != nil {
+							if err = r.production83(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -14669,7 +14719,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 	return nil
 }
 
-func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
+func (r *recognizer) production67(f *FrameTupleOrAction) (err error) {
 	if err = r.c.EnterDepth("TupleOrAction"); err != nil {
 		return err
 	}
@@ -14725,7 +14775,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -14778,7 +14828,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 								return err
 							}
 							var childFrame FrameExpression
-							if err = r.production82(&childFrame); err != nil {
+							if err = r.production83(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -14855,7 +14905,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 					return err
 				}
 				var childFrame FrameReducedExpression
-				if err = r.production68(&childFrame); err != nil {
+				if err = r.production69(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -14892,7 +14942,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 	return nil
 }
 
-func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
+func (r *recognizer) production68(f *FrameNoOpExtension) (err error) {
 	if err = r.c.EnterDepth("NoOpExtension"); err != nil {
 		return err
 	}
@@ -14920,8 +14970,8 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 		if err = r.c.Check(); err != nil {
 			return err
 		}
-		var childFrame FrameIdentifier
-		if err = r.production31(&childFrame); err != nil {
+		var childFrame FrameExprIdentifier
+		if err = r.production32(&childFrame); err != nil {
 			return err
 		}
 		f.Tid = childFrame.Result
@@ -14939,7 +14989,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 					return err
 				}
 				var childFrame FrameOpArgs
-				if err = r.production53(&childFrame); err != nil {
+				if err = r.production54(&childFrame); err != nil {
 					return err
 				}
 				f.Top = childFrame.Result
@@ -14978,7 +15028,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 					return err
 				}
 				var childFrame FrameNoOpExtension
-				if err = r.production67(&childFrame); err != nil {
+				if err = r.production68(&childFrame); err != nil {
 					return err
 				}
 				f.Last = childFrame.Result
@@ -15014,7 +15064,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 	return nil
 }
 
-func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
+func (r *recognizer) production69(f *FrameReducedExpression) (err error) {
 	if err = r.c.EnterDepth("ReducedExpression"); err != nil {
 		return err
 	}
@@ -15050,7 +15100,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameNoOpExtension
-				if err = r.production67(&childFrame); err != nil {
+				if err = r.production68(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15061,7 +15111,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameParenExpr
-				if err = r.production56(&childFrame); err != nil {
+				if err = r.production57(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15072,7 +15122,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameBraceCases
-				if err = r.production60(&childFrame); err != nil {
+				if err = r.production61(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15083,7 +15133,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSBracketCases
-				if err = r.production61(&childFrame); err != nil {
+				if err = r.production62(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15094,7 +15144,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameTupleOrAction
-				if err = r.production66(&childFrame); err != nil {
+				if err = r.production67(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15119,7 +15169,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 	return nil
 }
 
-func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
+func (r *recognizer) production70(f *FrameFairnessExpr) (err error) {
 	if err = r.c.EnterDepth("FairnessExpr"); err != nil {
 		return err
 	}
@@ -15187,7 +15237,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 			return err
 		}
 		var childFrame FrameReducedExpression
-		if err = r.production68(&childFrame); err != nil {
+		if err = r.production69(&childFrame); err != nil {
 			return err
 		}
 		f.Expr = childFrame.Result
@@ -15238,7 +15288,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				if err = r.c.Check(); err != nil {
@@ -15288,7 +15338,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 	return nil
 }
 
-func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
+func (r *recognizer) production71(f *FrameIfThenElse) (err error) {
 	if err = r.c.EnterDepth("IfThenElse"); err != nil {
 		return err
 	}
@@ -15350,7 +15400,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15401,7 +15451,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15452,7 +15502,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15480,7 +15530,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 	return nil
 }
 
-func (r *recognizer) production71(f *FrameCase) (err error) {
+func (r *recognizer) production72(f *FrameCase) (err error) {
 	if err = r.c.EnterDepth("Case"); err != nil {
 		return err
 	}
@@ -15528,7 +15578,7 @@ func (r *recognizer) production71(f *FrameCase) (err error) {
 			return err
 		}
 		var childFrame FrameCaseArm
-		if err = r.production72(&childFrame); err != nil {
+		if err = r.production73(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -15583,7 +15633,7 @@ loop42:
 						return err
 					}
 					var childFrame FrameCaseArm
-					if err = r.production72(&childFrame); err != nil {
+					if err = r.production73(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
@@ -15638,7 +15688,7 @@ loop42:
 					return err
 				}
 				var childFrame FrameOtherArm
-				if err = r.production73(&childFrame); err != nil {
+				if err = r.production74(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -15673,7 +15723,7 @@ loop42:
 	return nil
 }
 
-func (r *recognizer) production72(f *FrameCaseArm) (err error) {
+func (r *recognizer) production73(f *FrameCaseArm) (err error) {
 	if err = r.c.EnterDepth("CaseArm"); err != nil {
 		return err
 	}
@@ -15716,7 +15766,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15767,7 +15817,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15795,7 +15845,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 	return nil
 }
 
-func (r *recognizer) production73(f *FrameOtherArm) (err error) {
+func (r *recognizer) production74(f *FrameOtherArm) (err error) {
 	if err = r.c.EnterDepth("OtherArm"); err != nil {
 		return err
 	}
@@ -15876,7 +15926,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15904,7 +15954,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 	return nil
 }
 
-func (r *recognizer) production74(f *FrameLetIn) (err error) {
+func (r *recognizer) production75(f *FrameLetIn) (err error) {
 	if err = r.c.EnterDepth("LetIn"); err != nil {
 		return err
 	}
@@ -15966,7 +16016,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 			return err
 		}
 		var childFrame FrameLetDefinitions
-		if err = r.production75(&childFrame); err != nil {
+		if err = r.production76(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16017,7 +16067,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16045,7 +16095,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 	return nil
 }
 
-func (r *recognizer) production75(f *FrameLetDefinitions) (err error) {
+func (r *recognizer) production76(f *FrameLetDefinitions) (err error) {
 	if err = r.c.EnterDepth("LetDefinitions"); err != nil {
 		return err
 	}
@@ -16216,7 +16266,7 @@ loop43:
 	return nil
 }
 
-func (r *recognizer) production76(f *FrameJunctions) (err error) {
+func (r *recognizer) production77(f *FrameJunctions) (err error) {
 	if err = r.c.EnterDepth("Junctions"); err != nil {
 		return err
 	}
@@ -16265,7 +16315,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 					return err
 				}
 				var childFrame FrameDisjList
-				if err = r.production77(&childFrame); err != nil {
+				if err = r.production78(&childFrame); err != nil {
 					return err
 				}
 			}
@@ -16295,7 +16345,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 							return err
 						}
 						var childFrame FrameConjList
-						if err = r.production78(&childFrame); err != nil {
+						if err = r.production79(&childFrame); err != nil {
 							return err
 						}
 					}
@@ -16320,7 +16370,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 	return nil
 }
 
-func (r *recognizer) production77(f *FrameDisjList) (err error) {
+func (r *recognizer) production78(f *FrameDisjList) (err error) {
 	if err = r.c.EnterDepth("DisjList"); err != nil {
 		return err
 	}
@@ -16350,7 +16400,7 @@ func (r *recognizer) production77(f *FrameDisjList) (err error) {
 		}
 		var childFrame FrameJuncItem
 		childFrame.ItemKind = (int32(N_DisjItem))
-		if err = r.production79(&childFrame); err != nil {
+		if err = r.production80(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -16387,7 +16437,7 @@ loop44:
 					}
 					var childFrame FrameJuncItem
 					childFrame.ItemKind = (int32(N_DisjItem))
-					if err = r.production79(&childFrame); err != nil {
+					if err = r.production80(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
@@ -16412,7 +16462,7 @@ loop44:
 	return nil
 }
 
-func (r *recognizer) production78(f *FrameConjList) (err error) {
+func (r *recognizer) production79(f *FrameConjList) (err error) {
 	if err = r.c.EnterDepth("ConjList"); err != nil {
 		return err
 	}
@@ -16442,7 +16492,7 @@ func (r *recognizer) production78(f *FrameConjList) (err error) {
 		}
 		var childFrame FrameJuncItem
 		childFrame.ItemKind = (int32(N_ConjItem))
-		if err = r.production79(&childFrame); err != nil {
+		if err = r.production80(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -16479,7 +16529,7 @@ loop45:
 					}
 					var childFrame FrameJuncItem
 					childFrame.ItemKind = (int32(N_ConjItem))
-					if err = r.production79(&childFrame); err != nil {
+					if err = r.production80(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
@@ -16504,7 +16554,7 @@ loop45:
 	return nil
 }
 
-func (r *recognizer) production79(f *FrameJuncItem) (err error) {
+func (r *recognizer) production80(f *FrameJuncItem) (err error) {
 	if err = r.c.EnterDepth("JuncItem"); err != nil {
 		return err
 	}
@@ -16586,7 +16636,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16614,7 +16664,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 	return nil
 }
 
-func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
+func (r *recognizer) production81(f *FrameUnboundOrBoundChoose) (err error) {
 	if err = r.c.EnterDepth("UnboundOrBoundChoose"); err != nil {
 		return err
 	}
@@ -16753,7 +16803,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 			return err
 		}
 		var childFrame FrameMaybeBound
-		if err = r.production35(&childFrame); err != nil {
+		if err = r.production36(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16804,7 +16854,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16832,7 +16882,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 	return nil
 }
 
-func (r *recognizer) production81(f *FrameLambda) (err error) {
+func (r *recognizer) production82(f *FrameLambda) (err error) {
 	if err = r.c.EnterDepth("Lambda"); err != nil {
 		return err
 	}
@@ -16980,7 +17030,7 @@ loop46:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
@@ -17000,7 +17050,7 @@ loop46:
 	return nil
 }
 
-func (r *recognizer) production82(f *FrameExpression) (err error) {
+func (r *recognizer) production83(f *FrameExpression) (err error) {
 	if err = r.c.EnterDepth("Expression"); err != nil {
 		return err
 	}
@@ -17136,7 +17186,7 @@ loop47:
 					return err
 				}
 				var childFrame FrameOpenExpression
-				if err = r.production50(&childFrame); err != nil {
+				if err = r.production51(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -17168,7 +17218,7 @@ loop47:
 							return err
 						}
 						var childFrame FrameExtendableExpr
-						if err = r.production83(&childFrame); err != nil {
+						if err = r.production84(&childFrame); err != nil {
 							return err
 						}
 					}
@@ -17193,7 +17243,7 @@ loop47:
 	return nil
 }
 
-func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
+func (r *recognizer) production84(f *FrameExtendableExpr) (err error) {
 	if err = r.c.EnterDepth("ExtendableExpr"); err != nil {
 		return err
 	}
@@ -17236,7 +17286,7 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 					return err
 				}
 				var childFrame FrameJunctions
-				if err = r.production76(&childFrame); err != nil {
+				if err = r.production77(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -17266,7 +17316,7 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 							return err
 						}
 						var childFrame FrameParenthesesExpression
-						if err = r.production49(&childFrame); err != nil {
+						if err = r.production50(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -17298,7 +17348,7 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 									return err
 								}
 								var childFrame FramePrimitiveExp
-								if err = r.production84(&childFrame); err != nil {
+								if err = r.production85(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -17423,14 +17473,14 @@ loop48:
 									if err = r.c.Check(); err != nil {
 										return err
 									}
-									var childFrame FrameIdentifier
-									if err = r.production31(&childFrame); err != nil {
+									var childFrame FrameExprIdentifier
+									if err = r.production32(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyExtendableExprAction_89616f26(r, f)
+									returnNow, actionErr := sanyExtendableExprAction_b0a506c1(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -17473,7 +17523,7 @@ loop48:
 												return err
 											}
 											var childFrame FrameSBracketCases
-											if err = r.production61(&childFrame); err != nil {
+											if err = r.production62(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -17659,7 +17709,7 @@ loop48:
 									return err
 								}
 								var childFrame FrameOpenExpression
-								if err = r.production50(&childFrame); err != nil {
+								if err = r.production51(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -17691,7 +17741,7 @@ loop48:
 											return err
 										}
 										var childFrame FrameExtendableExpr
-										if err = r.production83(&childFrame); err != nil {
+										if err = r.production84(&childFrame); err != nil {
 											return err
 										}
 									}
@@ -17724,7 +17774,7 @@ loop48:
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyExtendableExprAction_e602da12(r, f)
+								returnNow, actionErr := sanyExtendableExprAction_07bb984f(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -17740,7 +17790,7 @@ loop48:
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn2 = childFrame.Result
@@ -17781,7 +17831,7 @@ loop48:
 	return nil
 }
 
-func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
+func (r *recognizer) production85(f *FramePrimitiveExp) (err error) {
 	if err = r.c.EnterDepth("PrimitiveExp"); err != nil {
 		return err
 	}
@@ -17824,7 +17874,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 					return err
 				}
 				var childFrame FrameString
-				if err = r.production51(&childFrame); err != nil {
+				if err = r.production52(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -17849,7 +17899,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 							return err
 						}
 						var childFrame FrameNumber
-						if err = r.production52(&childFrame); err != nil {
+						if err = r.production53(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -17873,8 +17923,8 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 										if err = r.c.Check(); err != nil {
 											return err
 										}
-										var childFrame FrameIdentifier
-										if err = r.production31(&childFrame); err != nil {
+										var childFrame FrameExprIdentifier
+										if err = r.production32(&childFrame); err != nil {
 											return err
 										}
 										f.Tn0 = childFrame.Result
@@ -17980,7 +18030,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 											return err
 										}
 										var childFrame FrameOpArgs
-										if err = r.production53(&childFrame); err != nil {
+										if err = r.production54(&childFrame); err != nil {
 											return err
 										}
 										f.TnOpArgs = childFrame.Result
@@ -18005,7 +18055,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 												return err
 											}
 											var childFrame FrameBangExt
-											if err = r.production85(&childFrame); err != nil {
+											if err = r.production86(&childFrame); err != nil {
 												return err
 											}
 											f.Tn1 = childFrame.Result
@@ -18064,7 +18114,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 	return nil
 }
 
-func (r *recognizer) production85(f *FrameBangExt) (err error) {
+func (r *recognizer) production86(f *FrameBangExt) (err error) {
 	if err = r.c.EnterDepth("BangExt"); err != nil {
 		return err
 	}
@@ -18211,7 +18261,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 							return err
 						}
 						var childFrame FrameOpArgs
-						if err = r.production53(&childFrame); err != nil {
+						if err = r.production54(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -18244,7 +18294,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 							return err
 						}
 						var childFrame FrameOpArgs
-						if err = r.production53(&childFrame); err != nil {
+						if err = r.production54(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -18276,7 +18326,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 									return err
 								}
 								var childFrame FrameStructOp
-								if err = r.production86(&childFrame); err != nil {
+								if err = r.production87(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -18316,7 +18366,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 	return nil
 }
 
-func (r *recognizer) production86(f *FrameStructOp) (err error) {
+func (r *recognizer) production87(f *FrameStructOp) (err error) {
 	if err = r.c.EnterDepth("StructOp"); err != nil {
 		return err
 	}
@@ -18376,7 +18426,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 					return err
 				}
 				var childFrame FrameNumber
-				if err = r.production52(&childFrame); err != nil {
+				if err = r.production53(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -18420,7 +18470,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 	return nil
 }
 
-func (r *recognizer) production87(f *FrameOpenStart) (err error) {
+func (r *recognizer) production88(f *FrameOpenStart) (err error) {
 	if err = r.c.EnterDepth("OpenStart"); err != nil {
 		return err
 	}
@@ -26220,7 +26270,7 @@ func (r *recognizer) scanR384(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 							return parserrt.ScanMismatched, err
 						}
 						mark := s.Mark()
-						outcome, err := r.scanR502(s)
+						outcome, err := r.scanR503(s)
 						if err != nil || outcome == parserrt.ScanBudgetSatisfied {
 							return outcome, err
 						}
@@ -26301,7 +26351,7 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				}
 				if matches {
 					{
-						outcome, err := r.scanR507(s)
+						outcome, err := r.scanR508(s)
 						if err != nil || outcome != parserrt.ScanMismatched {
 							return outcome, err
 						}
@@ -26312,7 +26362,7 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR508(s)
+				outcome, err := r.scanR509(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -26327,7 +26377,7 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				}
 				if matches {
 					{
-						outcome, err := r.scanR509(s)
+						outcome, err := r.scanR510(s)
 						if err != nil || outcome != parserrt.ScanMismatched {
 							return outcome, err
 						}
@@ -26338,7 +26388,7 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR510(s)
+				outcome, err := r.scanR511(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27271,7 +27321,7 @@ func (r *recognizer) scanR437(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR92(s)
+			return r.scanR458(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27449,7 +27499,7 @@ func (r *recognizer) scanR447(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR460(s)
+			return r.scanR461(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27468,7 +27518,7 @@ func (r *recognizer) scanR448(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR461(s)
+			return r.scanR462(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27487,7 +27537,7 @@ func (r *recognizer) scanR449(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR462(s)
+			return r.scanR463(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27506,7 +27556,7 @@ func (r *recognizer) scanR450(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR463(s)
+			return r.scanR464(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27525,7 +27575,7 @@ func (r *recognizer) scanR451(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR464(s)
+			return r.scanR465(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27544,7 +27594,7 @@ func (r *recognizer) scanR452(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR465(s)
+			return r.scanR466(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27563,7 +27613,7 @@ func (r *recognizer) scanR453(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR466(s)
+			return r.scanR467(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27582,7 +27632,7 @@ func (r *recognizer) scanR454(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR467(s)
+			return r.scanR468(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27646,15 +27696,6 @@ func (r *recognizer) scanR456(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR468(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
-			{
 				outcome, err := r.scanR469(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
@@ -27665,6 +27706,15 @@ func (r *recognizer) scanR456(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 			}
 			{
 				outcome, err := r.scanR470(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR471(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27688,7 +27738,7 @@ func (r *recognizer) scanR457(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR471(s)
+			return r.scanR472(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27697,8 +27747,48 @@ func (r *recognizer) scanR457(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR460"); err != nil {
+func (r *recognizer) scanR458(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR458"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	s.EnterProduction("ExprIdentifier")
+	defer func() {
+		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
+			s.LeaveProduction("ExprIdentifier", outcome)
+			err = s.Check()
+		}
+	}()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return s.Token(289)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return parserrt.ScanMatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR461(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR461"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27754,7 +27844,7 @@ func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR492(s)
+				outcome, err := r.scanR493(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27763,7 +27853,7 @@ func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR493(s)
+				outcome, err := r.scanR494(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27777,8 +27867,8 @@ func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR461(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR461"); err != nil {
+func (r *recognizer) scanR462(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR462"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27841,8 +27931,8 @@ func (r *recognizer) scanR461(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR462(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR462"); err != nil {
+func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR463"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27889,8 +27979,8 @@ func (r *recognizer) scanR462(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR463"); err != nil {
+func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR464"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27928,7 +28018,7 @@ func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR494(s)
+			return r.scanR495(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27937,8 +28027,8 @@ func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR464"); err != nil {
+func (r *recognizer) scanR465(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR465"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27976,7 +28066,7 @@ func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR495(s)
+			return r.scanR496(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27985,8 +28075,8 @@ func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR465(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR465"); err != nil {
+func (r *recognizer) scanR466(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR466"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28026,64 +28116,16 @@ func (r *recognizer) scanR465(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR496(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
-			{
 				outcome, err := r.scanR497(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
 			}
-			return parserrt.ScanMismatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
-func (r *recognizer) scanR466(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR466"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	s.EnterProduction("Junctions")
-	defer func() {
-		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
-			s.LeaveProduction("Junctions", outcome)
-			err = s.Check()
-		}
-	}()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			mark := s.Mark()
-			{
-				outcome, err := r.scanR476(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
 			if err := s.Restore(mark); err != nil {
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR477(s)
+				outcome, err := r.scanR498(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -28108,6 +28150,54 @@ func (r *recognizer) scanR467(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
+	s.EnterProduction("Junctions")
+	defer func() {
+		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
+			s.LeaveProduction("Junctions", outcome)
+			err = s.Check()
+		}
+	}()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			mark := s.Mark()
+			{
+				outcome, err := r.scanR477(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR478(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
+			return parserrt.ScanMismatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR468(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR468"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
 	s.EnterProduction("ParenthesesExpression")
 	defer func() {
 		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
@@ -28121,15 +28211,6 @@ func (r *recognizer) scanR467(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
-			{
-				outcome, err := r.scanR478(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
 			{
 				outcome, err := r.scanR479(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
@@ -28163,26 +28244,16 @@ func (r *recognizer) scanR467(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 					return outcome, err
 				}
 			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR483(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
 			return parserrt.ScanMismatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
-func (r *recognizer) scanR468(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR468"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR386(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28201,7 +28272,7 @@ func (r *recognizer) scanR469(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR155(s)
+			return r.scanR386(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28220,7 +28291,7 @@ func (r *recognizer) scanR470(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR152(s)
+			return r.scanR155(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28231,6 +28302,25 @@ func (r *recognizer) scanR470(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 
 func (r *recognizer) scanR471(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR471"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return r.scanR152(s)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR472(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR472"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28253,33 +28343,6 @@ func (r *recognizer) scanR471(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			return s.Token(73)
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
-func (r *recognizer) scanR476(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR476"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return parserrt.ScanMatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR483(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28325,6 +28388,14 @@ func (r *recognizer) scanR478(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return parserrt.ScanMatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
 			return r.scanR485(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
@@ -28363,7 +28434,7 @@ func (r *recognizer) scanR480(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR385(s)
+			return r.scanR487(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28382,7 +28453,7 @@ func (r *recognizer) scanR481(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR487(s)
+			return r.scanR385(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28418,19 +28489,6 @@ func (r *recognizer) scanR483(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	s.EnterProduction("DisjList")
-	defer func() {
-		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
-			s.LeaveProduction("DisjList", outcome)
-			err = s.Check()
-		}
-	}()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			return r.scanR489(s)
@@ -28453,6 +28511,38 @@ func (r *recognizer) scanR484(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
+	s.EnterProduction("DisjList")
+	defer func() {
+		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
+			s.LeaveProduction("DisjList", outcome)
+			err = s.Check()
+		}
+	}()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return r.scanR490(s)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR485(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR485"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
 	s.EnterProduction("ConjList")
 	defer func() {
 		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
@@ -28465,7 +28555,7 @@ func (r *recognizer) scanR484(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR489(s)
+			return r.scanR490(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28474,8 +28564,8 @@ func (r *recognizer) scanR484(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR485(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR485"); err != nil {
+func (r *recognizer) scanR486(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR486"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28522,8 +28612,8 @@ func (r *recognizer) scanR485(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR486(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR486"); err != nil {
+func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR487"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28589,8 +28679,8 @@ func (r *recognizer) scanR486(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR487"); err != nil {
+func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR488"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28649,7 +28739,7 @@ func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR511(s)
+				outcome, err := r.scanR512(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -28658,7 +28748,7 @@ func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR512(s)
+				outcome, err := r.scanR513(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -28672,8 +28762,8 @@ func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR488"); err != nil {
+func (r *recognizer) scanR489(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR489"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28727,7 +28817,7 @@ func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR513(s)
+			return r.scanR514(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28736,8 +28826,8 @@ func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR489(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR489"); err != nil {
+func (r *recognizer) scanR490(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR490"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28800,8 +28890,8 @@ func (r *recognizer) scanR489(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR492(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR492"); err != nil {
+func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR493"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28827,8 +28917,8 @@ func (r *recognizer) scanR492(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR493"); err != nil {
+func (r *recognizer) scanR494(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR494"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28837,7 +28927,7 @@ func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR500(s)
+			return r.scanR501(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28846,8 +28936,8 @@ func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR494(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR494"); err != nil {
+func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR495"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28878,8 +28968,8 @@ func (r *recognizer) scanR494(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR495"); err != nil {
+func (r *recognizer) scanR496(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR496"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28902,7 +28992,7 @@ func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			{
-				outcome, err := r.scanR501(s)
+				outcome, err := r.scanR502(s)
 				if err != nil || outcome != parserrt.ScanMatched {
 					return outcome, err
 				}
@@ -28912,7 +29002,7 @@ func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 					return parserrt.ScanMismatched, err
 				}
 				mark := s.Mark()
-				outcome, err := r.scanR501(s)
+				outcome, err := r.scanR502(s)
 				if err != nil || outcome == parserrt.ScanBudgetSatisfied {
 					return outcome, err
 				}
@@ -28932,8 +29022,8 @@ func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR496(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR496"); err != nil {
+func (r *recognizer) scanR497(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR497"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28951,8 +29041,8 @@ func (r *recognizer) scanR496(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR497(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR497"); err != nil {
+func (r *recognizer) scanR498(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR498"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28970,8 +29060,8 @@ func (r *recognizer) scanR497(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR500"); err != nil {
+func (r *recognizer) scanR501(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR501"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28995,7 +29085,7 @@ func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR503(s)
+				outcome, err := r.scanR504(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -29004,7 +29094,7 @@ func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR504(s)
+				outcome, err := r.scanR505(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -29018,33 +29108,6 @@ func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR501(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR501"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	mark := s.Mark()
-	{
-		outcome, err := r.scanR505(s)
-		if err != nil || outcome != parserrt.ScanMismatched {
-			return outcome, err
-		}
-	}
-	if err := s.Restore(mark); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := r.scanR506(s)
-		if err != nil || outcome != parserrt.ScanMismatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMismatched, nil
-}
-
 func (r *recognizer) scanR502(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR502"); err != nil {
 		return parserrt.ScanMismatched, err
@@ -29053,15 +29116,23 @@ func (r *recognizer) scanR502(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
+	mark := s.Mark()
 	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR514(s)
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
+		outcome, err := r.scanR506(s)
+		if err != nil || outcome != parserrt.ScanMismatched {
 			return outcome, err
 		}
 	}
-	return parserrt.ScanMatched, nil
+	if err := s.Restore(mark); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := r.scanR507(s)
+		if err != nil || outcome != parserrt.ScanMismatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMismatched, nil
 }
 
 func (r *recognizer) scanR503(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
@@ -29074,7 +29145,7 @@ func (r *recognizer) scanR503(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR369(s)
+			return r.scanR515(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29093,7 +29164,7 @@ func (r *recognizer) scanR504(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR92(s)
+			return r.scanR369(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29112,7 +29183,7 @@ func (r *recognizer) scanR505(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR81(s)
+			return r.scanR92(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29131,7 +29202,7 @@ func (r *recognizer) scanR506(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR166(s)
+			return r.scanR81(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29150,7 +29221,7 @@ func (r *recognizer) scanR507(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR500(s)
+			return r.scanR166(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29169,7 +29240,7 @@ func (r *recognizer) scanR508(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR515(s)
+			return r.scanR501(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29188,15 +29259,7 @@ func (r *recognizer) scanR509(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return parserrt.ScanMatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR515(s)
+			return r.scanR516(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29212,6 +29275,14 @@ func (r *recognizer) scanR510(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	defer s.LeaveDepth()
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return parserrt.ScanMatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
@@ -29234,7 +29305,7 @@ func (r *recognizer) scanR511(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return s.Token(104)
+			return r.scanR517(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29253,7 +29324,7 @@ func (r *recognizer) scanR512(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return s.Token(103)
+			return s.Token(104)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29264,6 +29335,25 @@ func (r *recognizer) scanR512(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 
 func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR513"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return s.Token(103)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR514(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR514"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29286,15 +29376,6 @@ func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
-			{
-				outcome, err := r.scanR517(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
 			{
 				outcome, err := r.scanR518(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
@@ -29328,6 +29409,15 @@ func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 					return outcome, err
 				}
 			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR522(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
 			return parserrt.ScanMismatched, nil
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
@@ -29337,8 +29427,8 @@ func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR514(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR514"); err != nil {
+func (r *recognizer) scanR515(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR515"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29369,8 +29459,8 @@ func (r *recognizer) scanR514(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR515(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR515"); err != nil {
+func (r *recognizer) scanR516(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR516"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29401,8 +29491,8 @@ func (r *recognizer) scanR515(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR516(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR516"); err != nil {
+func (r *recognizer) scanR517(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR517"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29433,25 +29523,6 @@ func (r *recognizer) scanR516(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR517(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR517"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR522(s)
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
 func (r *recognizer) scanR518(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR518"); err != nil {
 		return parserrt.ScanMismatched, err
@@ -29462,7 +29533,7 @@ func (r *recognizer) scanR518(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR485(s)
+			return r.scanR523(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29500,7 +29571,7 @@ func (r *recognizer) scanR520(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR385(s)
+			return r.scanR487(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29519,7 +29590,7 @@ func (r *recognizer) scanR521(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR487(s)
+			return r.scanR385(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29530,6 +29601,25 @@ func (r *recognizer) scanR521(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 
 func (r *recognizer) scanR522(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR522"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return r.scanR488(s)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR523(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR523"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29553,7 +29643,7 @@ func (r *recognizer) scanR522(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			{
 				outcome, err := func() (parserrt.ScanOutcome, error) {
-					return r.scanR92(s)
+					return r.scanR458(s)
 				}()
 				if err != nil || outcome != parserrt.ScanMatched {
 					return outcome, err

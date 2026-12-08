@@ -3,12 +3,14 @@
 
 // Derived from tla+.jj, Copyright (c) 2003 Compaq Corporation,
 // distributed under the MIT license. See NOTICE.
-// Source SHA-256: bfc981f31c205333f478b773ab108159b5e2d339b659d33b0f920d56ebf4253d
+// Source SHA-256: 5d283fb6b1f4b94e52ae5e291dbb923c2b52dd67accdad4aa00343607140040a
 package generated
 
 import (
 	"errors"
+	"fmt"
 	"github.com/jwriteclub/prudence/internal/lexer"
+	"github.com/jwriteclub/prudence/internal/parserrt"
 )
 
 // Each no-op declaration contains only the uninitialized Java local Token t.
@@ -20,6 +22,7 @@ func sanyPrefixOpDecl_50e308dd(*recognizer, *FramePrefixOp) error               
 func sanyNonExpPrefixOpDecl_50e308dd(*recognizer, *FrameNonExpPrefixOp) error   { return nil }
 func sanyPostfixOpDecl_50e308dd(*recognizer, *FramePostfixOp) error             { return nil }
 func sanyIdentifierDecl_50e308dd(*recognizer, *FrameIdentifier) error           { return nil }
+func sanyExprIdentifierDecl_50e308dd(*recognizer, *FrameExprIdentifier) error   { return nil }
 
 func sanyInfixOpDecl_667e6431(r *recognizer, _ *FrameInfixOp) error {
 	return r.state.bpa(r, r.state.UniqueStringOf("Infix Op"))
@@ -104,7 +107,21 @@ func sanyPostfixOpAction_bbdad862(r *recognizer, f *FramePostfixOp) (bool, error
 	f.Result = n
 	return true, nil
 }
-func sanyIdentifierAction_3d312155(r *recognizer, f *FrameIdentifier) (bool, error) {
+func sanyIdentifierAction_6daab3fd(r *recognizer, f *FrameIdentifier) (bool, error) {
+	if f.T != nil && f.T.Image == "@" {
+		pos := f.T.Begin
+		msg := fmt.Sprintf("The @ symbol has special syntactic meaning and cannot be used as an ordinary declared identifier at line %d, column %d.", pos.Line, pos.Column)
+		return false, parserrt.NewBindingRejection(msg, pos, nil)
+	}
+	n, err := r.state.NewTokenNode(r.state.mn, f.T)
+	if err != nil {
+		return false, err
+	}
+	f.Result = n
+	return true, nil
+}
+
+func sanyExprIdentifierAction_3d312155(r *recognizer, f *FrameExprIdentifier) (bool, error) {
 	n, err := r.state.NewTokenNode(r.state.mn, f.T)
 	if err != nil {
 		return false, err

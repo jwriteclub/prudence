@@ -27,8 +27,11 @@ type sentinelCase struct {
 	entries  []sanyEntry
 }
 
-// Recorded stock SANY output (tlaplus dc6a944) for the deep-cuts/fuzz-jazzer
-// cases; sources are copied under testdata/sentinel.
+// Recorded stock SANY output for the fuzz-jazzer cases, identical at tlaplus
+// dc6a944 and v1.8.0 (5073dc5); sources are copied under testdata/sentinel.
+// D-5a22a0a14135 was dropped at v1.8.0: SANY now rejects it in the parser
+// ("@ ... cannot be used as a label parameter"), so it has no semantic
+// diagnostics and no never-set locations.
 var sentinelCases = []sentinelCase{
 	{id: "D-072e65b52eb4", root: "Fairness_INSTANCE_test.tla", entries: []sanyEntry{
 		{l1: 6, c1: 13, l2: 6, c2: 16, message: "Unknown operator: `vars'."},
@@ -53,24 +56,6 @@ var sentinelCases = []sentinelCase{
 		{message: "Need name or step number here, not `N_IdPrefix'."},
 		{l1: 19, c1: 21, l2: 19, c2: 25, message: "DEF clause entry should describe a defined operator."},
 		{l1: 21, c1: 9, l2: 21, c2: 22, message: "Unknown operator: `InstantiatedSs'."},
-	}},
-	{id: "D-5a22a0a14135", root: "SubrefLL_test.tla", entries: []sanyEntry{
-		{l1: 12, c1: 23, l2: 12, c2: 25, message: "Unknown operator: `lab'."},
-		{l1: 14, c1: 12, l2: 14, c2: 12, message: "The operator % requires 2 arguments."},
-		{l1: 15, c1: 1, l2: 15, c2: 37, message: "Operator Foo already defined or declared."},
-		{l1: 15, c1: 27, l2: 15, c2: 27, message: "Illegal parameter @ of label `lab'."},
-		{l1: 15, c1: 23, l2: 15, c2: 37, message: "Label lab must contain formal parameter `x'."},
-		{l1: 15, c1: 23, l2: 15, c2: 37, message: "Label lab declares extra parameter(s)  @  "},
-		{l1: 15, c1: 1, l2: 15, c2: 37, message: "Multiply-defined symbol 'Foo': this definition or declaration conflicts \nwith the one at line 7, col 1 to line 7, col 13 of module SubrefLL_test."},
-		{l1: 17, c1: 8, l2: 17, c2: 14, message: "The operator Foo requires 1 arguments."},
-		{message: "Unexpected token found."},
-		{l1: 19, c1: 12, l2: 19, c2: 12, message: "Unexpected token found."},
-		{l1: 19, c1: 16, l2: 19, c2: 16, message: "Unexpected token found."},
-		{message: "Need name or step number here, not `N_IdPrefix'."},
-		{l1: 19, c1: 9, l2: 19, c2: 25, message: "DEF clause entry should describe a defined operator."},
-		{l1: 19, c1: 1, l2: 19, c2: 25, message: "Empty USE or HIDE statement."},
-		{l1: 21, c1: 9, l2: 21, c2: 11, message: "ASSUME/PROVE used where an expression is required."},
-		{l1: 21, c1: 15, l2: 21, c2: 21, message: "The operator Foo requires 1 arguments."},
 	}},
 	{id: "D-a9c6a1692280", root: "def_nondef_test.tla", entries: []sanyEntry{
 		{l1: 9, c1: 13, l2: 9, c2: 13, message: "The operator \\times requires 2 arguments."},

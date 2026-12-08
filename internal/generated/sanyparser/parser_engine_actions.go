@@ -11,12 +11,12 @@ import (
 	"math"
 )
 
-func sanyRegion78776(r *recognizer, f *FrameSomeFixDecl) error {
+func sanySomeFixDeclDecl_a3228aa6(r *recognizer, f *FrameSomeFixDecl) error {
 	f.LocalASTN = nil
 	f.Sn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("Op. Symbol Declaration"))
 }
-func sanyRegion79037(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_27f15be8(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	f.Kind = int32(N_PrefixDecl)
 	if r.state.lastOp == nil {
 		return false, errors.New("sany: nil last operator")
@@ -29,7 +29,7 @@ func sanyRegion79037(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("_")
 	return false, nil
 }
-func sanyRegion79179(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_02b74299(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	store := sanyNodeSlot(f.Sn, 1)
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
@@ -37,11 +37,11 @@ func sanyRegion79179(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	}
 	return false, store(n)
 }
-func sanyRegion79240(r *recognizer, _ *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_1016d2c4(r *recognizer, _ *FrameSomeFixDecl) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("infix or postfix operator")
 	return false, nil
 }
-func sanyRegion79374(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_33b154dc(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	f.Kind = int32(N_InfixDecl)
 	if r.state.lastOp == nil {
 		return false, errors.New("sany: nil last operator")
@@ -62,7 +62,7 @@ func sanyRegion79374(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("_")
 	return false, nil
 }
-func sanyRegion79570(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_b38da942(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	store := sanyNodeSlot(f.Sn, 2)
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
@@ -70,7 +70,7 @@ func sanyRegion79570(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	}
 	return false, store(n)
 }
-func sanyRegion79633(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_1bd2fc1f(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	f.Kind = int32(N_PostfixDecl)
 	if r.state.lastOp == nil {
 		return false, errors.New("sany: nil last operator")
@@ -87,7 +87,7 @@ func sanyRegion79633(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	}
 	return false, store(n)
 }
-func sanyRegion79813(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
+func sanySomeFixDeclAction_dc0265cf(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	if e := r.state.epa(); e != nil {
 		return false, e
 	}
@@ -98,7 +98,7 @@ func sanyRegion79813(r *recognizer, f *FrameSomeFixDecl) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion79897(r *recognizer, f *FrameInstance) error {
+func sanyInstanceDecl_ab58e554(r *recognizer, f *FrameInstance) error {
 	f.Zn = nil
 	if e := r.state.bpa(r, r.state.UniqueStringOf("Instance")); e != nil {
 		return e
@@ -106,7 +106,7 @@ func sanyRegion79897(r *recognizer, f *FrameInstance) error {
 	r.state.expecting = r.state.UniqueStringOf("LOCAL or instance")
 	return nil
 }
-func sanyRegion80031(r *recognizer, f *FrameInstance) (bool, error) {
+func sanyInstanceAction_4df63e6b(r *recognizer, f *FrameInstance) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -114,14 +114,14 @@ func sanyRegion80031(r *recognizer, f *FrameInstance) (bool, error) {
 	f.Zn = n
 	return false, nil
 }
-func sanyRegion80097(r *recognizer, f *FrameInstance) (bool, error) {
+func sanyInstanceAction_e34c8a86(r *recognizer, f *FrameInstance) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("COMMA or Module Body")
 	return false, nil
 }
-func sanyRegion80154(r *recognizer, f *FrameInstance) (bool, error) {
+func sanyInstanceAction_945628d5(r *recognizer, f *FrameInstance) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -136,10 +136,10 @@ func sanyRegion80154(r *recognizer, f *FrameInstance) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion80296(r *recognizer, _ *FrameInstantiation) error {
+func sanyInstantiationDecl_a2c2b14b(r *recognizer, _ *FrameInstantiation) error {
 	return r.state.bpa(r, r.state.UniqueStringOf("NonLocalInstance"))
 }
-func sanyRegion80379(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_77fa0ab5(r *recognizer, f *FrameInstantiation) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -162,7 +162,7 @@ func sanyRegion80379(r *recognizer, f *FrameInstantiation) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion80543(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_c2173ad7(r *recognizer, f *FrameInstantiation) (bool, error) {
 	if f.Tn == nil {
 		return false, errors.New("sany: nil dependency node")
 	}
@@ -175,7 +175,7 @@ func sanyRegion80543(r *recognizer, f *FrameInstantiation) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("WITH or another definition.")
 	return false, nil
 }
-func sanyRegion80648(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_ab177337(r *recognizer, f *FrameInstantiation) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -186,14 +186,14 @@ func sanyRegion80648(r *recognizer, f *FrameInstantiation) (bool, error) {
 	r.state.expecting = r.state.emptyString
 	return false, nil
 }
-func sanyRegion80739(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_76a90e81(r *recognizer, f *FrameInstantiation) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.emptyString
 	return false, nil
 }
-func sanyRegion80821(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_ab177337_2(r *recognizer, f *FrameInstantiation) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -204,14 +204,14 @@ func sanyRegion80821(r *recognizer, f *FrameInstantiation) (bool, error) {
 	r.state.expecting = r.state.emptyString
 	return false, nil
 }
-func sanyRegion80914(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_76a90e81_2(r *recognizer, f *FrameInstantiation) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.emptyString
 	return false, nil
 }
-func sanyRegion80971(r *recognizer, f *FrameInstantiation) (bool, error) {
+func sanyInstantiationAction_8f7828df(r *recognizer, f *FrameInstantiation) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -226,28 +226,28 @@ func sanyRegion80971(r *recognizer, f *FrameInstantiation) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion81887(r *recognizer, f *FrameSubstitution) error {
+func sanySubstitutionDecl_347232b0(r *recognizer, f *FrameSubstitution) error {
 	f.Zn = make([]*SyntaxTreeNode, 3)
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("Substitution"))
 }
-func sanyRegion82036(_ *recognizer, f *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_1eea4363(_ *recognizer, f *FrameSubstitution) (bool, error) {
 	return false, sanyNodeSlot(f.Zn, 0)(f.Tn)
 }
-func sanyRegion82370(_ *recognizer, f *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_1eea4363_2(_ *recognizer, f *FrameSubstitution) (bool, error) {
 	return false, sanyNodeSlot(f.Zn, 0)(f.Tn)
 }
-func sanyRegion82405(_ *recognizer, f *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_1eea4363_3(_ *recognizer, f *FrameSubstitution) (bool, error) {
 	return false, sanyNodeSlot(f.Zn, 0)(f.Tn)
 }
-func sanyRegion82442(_ *recognizer, f *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_1eea4363_4(_ *recognizer, f *FrameSubstitution) (bool, error) {
 	return false, sanyNodeSlot(f.Zn, 0)(f.Tn)
 }
-func sanyRegion82462(r *recognizer, _ *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_bdc012d9(r *recognizer, _ *FrameSubstitution) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("<-")
 	return false, nil
 }
-func sanyRegion82503(r *recognizer, f *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_c4365461(r *recognizer, f *FrameSubstitution) (bool, error) {
 	if f.Tn == nil {
 		return false, errors.New("sany: nil substitution node")
 	}
@@ -263,7 +263,7 @@ func sanyRegion82503(r *recognizer, f *FrameSubstitution) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("Expression or Op. Symbol")
 	return false, nil
 }
-func sanyRegion82626(r *recognizer, f *FrameSubstitution) (bool, error) {
+func sanySubstitutionAction_ca085a48(r *recognizer, f *FrameSubstitution) (bool, error) {
 	if e := r.state.epa(); e != nil {
 		return false, e
 	}
@@ -303,7 +303,7 @@ func sanyBulletValues(r *recognizer) (int32, int32, error) {
 	}
 	return int32(c), int32(b.Kind), nil
 }
-func sanyRegion147857(r *recognizer, _ *FrameJunctions) error {
+func sanyJunctionsDecl_26b1681e(r *recognizer, _ *FrameJunctions) error {
 	c, k, e := sanyBulletValues(r)
 	if e != nil {
 		return e
@@ -313,15 +313,15 @@ func sanyRegion147857(r *recognizer, _ *FrameJunctions) error {
 	}
 	return r.state.bpa(r, r.state.UniqueStringOf("AND-OR Junction"))
 }
-func sanyRegion148334(_ *recognizer, f *FrameJunctions) (bool, error) {
+func sanyJunctionsAction_47084f5d(_ *recognizer, f *FrameJunctions) (bool, error) {
 	f.Kind = int32(N_DisjList)
 	return false, nil
 }
-func sanyRegion148406(_ *recognizer, f *FrameJunctions) (bool, error) {
+func sanyJunctionsAction_0dfa039d(_ *recognizer, f *FrameJunctions) (bool, error) {
 	f.Kind = int32(N_ConjList)
 	return false, nil
 }
-func sanyRegion148445(r *recognizer, f *FrameJunctions) (bool, error) {
+func sanyJunctionsAction_afcbb5a4(r *recognizer, f *FrameJunctions) (bool, error) {
 	if e := r.state.junctionListCtx.Terminate(); e != nil {
 		return false, e
 	}
@@ -339,39 +339,39 @@ func sanyRegion148445(r *recognizer, f *FrameJunctions) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion148614(*recognizer, *FrameDisjList) error { return nil }
-func sanyRegion148670(r *recognizer, f *FrameDisjList) (bool, error) {
+func sanyDisjListDecl_2a1cf356(*recognizer, *FrameDisjList) error { return nil }
+func sanyDisjListAction_0db91c6c(r *recognizer, f *FrameDisjList) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion148706(r *recognizer) (bool, error) {
+func sanyDisjListPred_be92ae77(r *recognizer) (bool, error) {
 	c, k, e := sanyBulletValues(r)
 	if e != nil {
 		return false, e
 	}
 	return r.state.junctionListCtx.IsNewBullet(c, k), nil
 }
-func sanyRegion148815(r *recognizer, f *FrameDisjList) (bool, error) {
+func sanyDisjListAction_068bd727(r *recognizer, f *FrameDisjList) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion148858(*recognizer, *FrameConjList) error { return nil }
-func sanyRegion148914(r *recognizer, f *FrameConjList) (bool, error) {
+func sanyConjListDecl_2a1cf356(*recognizer, *FrameConjList) error { return nil }
+func sanyConjListAction_efbb93bc(r *recognizer, f *FrameConjList) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion148951(r *recognizer) (bool, error) {
+func sanyConjListPred_be92ae77(r *recognizer) (bool, error) {
 	c, k, e := sanyBulletValues(r)
 	if e != nil {
 		return false, e
 	}
 	return r.state.junctionListCtx.IsNewBullet(c, k), nil
 }
-func sanyRegion149060(r *recognizer, f *FrameConjList) (bool, error) {
+func sanyConjListAction_3f75ef23(r *recognizer, f *FrameConjList) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion149130(r *recognizer, f *FrameJuncItem) error {
+func sanyJuncItemDecl_012a8485(r *recognizer, f *FrameJuncItem) error {
 	f.Zn = make([]*SyntaxTreeNode, 2)
 	return r.state.bpa(r, r.state.UniqueStringOf("Junction Item"))
 }
-func sanyRegion149306(r *recognizer, f *FrameJuncItem) (bool, error) {
+func sanyJuncItemAction_bc3b6f1b(r *recognizer, f *FrameJuncItem) (bool, error) {
 	store := sanyNodeSlot(f.Zn, 0)
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
@@ -379,10 +379,10 @@ func sanyRegion149306(r *recognizer, f *FrameJuncItem) (bool, error) {
 	}
 	return false, store(n)
 }
-func sanyRegion149351(_ *recognizer, f *FrameJuncItem) (func(*SyntaxTreeNode) error, error) {
+func sanyJuncItemAssign_da335817(_ *recognizer, f *FrameJuncItem) (func(*SyntaxTreeNode) error, error) {
 	return sanyNodeSlot(f.Zn, 1), nil
 }
-func sanyRegion149374(r *recognizer, f *FrameJuncItem) (bool, error) {
+func sanyJuncItemAction_1f1252a5(r *recognizer, f *FrameJuncItem) (bool, error) {
 	if e := r.state.epa(); e != nil {
 		return false, e
 	}
@@ -403,11 +403,11 @@ func sanyRegion149374(r *recognizer, f *FrameJuncItem) (bool, error) {
 	f.Result = f.Tn
 	return true, nil
 }
-func sanyRegion149879(r *recognizer, f *FrameUnboundOrBoundChoose) error {
+func sanyUnboundOrBoundChooseDecl_b1c4e6c2(r *recognizer, f *FrameUnboundOrBoundChoose) error {
 	f.Zn = make([]*SyntaxTreeNode, 5)
 	return r.state.bpa(r, r.state.UniqueStringOf("(Un)Bounded Choose"))
 }
-func sanyRegion150008(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error) {
+func sanyUnboundOrBoundChooseAction_d995d3b7(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error) {
 	store := sanyNodeSlot(f.Zn, 0)
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
@@ -415,16 +415,16 @@ func sanyRegion150008(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error)
 	}
 	return false, store(n)
 }
-func sanyRegion150051(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
+func sanyUnboundOrBoundChooseAssign_da335817(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
 	return sanyNodeSlot(f.Zn, 1), nil
 }
-func sanyRegion150076(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
+func sanyUnboundOrBoundChooseAssign_da335817_2(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
 	return sanyNodeSlot(f.Zn, 1), nil
 }
-func sanyRegion150106(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
+func sanyUnboundOrBoundChooseAssign_c13c9382(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
 	return sanyNodeSlot(f.Zn, 2), nil
 }
-func sanyRegion150141(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error) {
+func sanyUnboundOrBoundChooseAction_bc037882(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error) {
 	store := sanyNodeSlot(f.Zn, 3)
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
@@ -432,10 +432,10 @@ func sanyRegion150141(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error)
 	}
 	return false, store(n)
 }
-func sanyRegion150182(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
+func sanyUnboundOrBoundChooseAssign_c49d680c(_ *recognizer, f *FrameUnboundOrBoundChoose) (func(*SyntaxTreeNode) error, error) {
 	return sanyNodeSlot(f.Zn, 4), nil
 }
-func sanyRegion150205(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error) {
+func sanyUnboundOrBoundChooseAction_c698dc94(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error) {
 	_, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -450,10 +450,10 @@ func sanyRegion150205(r *recognizer, f *FrameUnboundOrBoundChoose) (bool, error)
 	f.Result = n
 	return true, nil
 }
-func sanyRegion150964(r *recognizer, _ *FrameLambda) error {
+func sanyLambdaDecl_cbbec37c(r *recognizer, _ *FrameLambda) error {
 	return r.state.bpa(r, r.state.UniqueStringOf("Lambda"))
 }
-func sanyRegion151032(r *recognizer, f *FrameLambda) (bool, error) {
+func sanyLambdaAction_47c97b46(r *recognizer, f *FrameLambda) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -464,14 +464,14 @@ func sanyRegion151032(r *recognizer, f *FrameLambda) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("Identifier")
 	return false, nil
 }
-func sanyRegion151140(r *recognizer, f *FrameLambda) (bool, error) {
+func sanyLambdaAction_4cefb31c(r *recognizer, f *FrameLambda) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("`,' or `:'")
 	return false, nil
 }
-func sanyRegion151253(r *recognizer, f *FrameLambda) (bool, error) {
+func sanyLambdaAction_d55cb415(r *recognizer, f *FrameLambda) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -482,14 +482,14 @@ func sanyRegion151253(r *recognizer, f *FrameLambda) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("Identifier")
 	return false, nil
 }
-func sanyRegion151372(r *recognizer, f *FrameLambda) (bool, error) {
+func sanyLambdaAction_18056c45(r *recognizer, f *FrameLambda) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("`,' or `:'")
 	return false, nil
 }
-func sanyRegion151470(r *recognizer, f *FrameLambda) (bool, error) {
+func sanyLambdaAction_f2b3e4ba(r *recognizer, f *FrameLambda) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -500,7 +500,7 @@ func sanyRegion151470(r *recognizer, f *FrameLambda) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("Expression")
 	return false, nil
 }
-func sanyRegion151578(r *recognizer, f *FrameLambda) (bool, error) {
+func sanyLambdaAction_c9bb2843(r *recognizer, f *FrameLambda) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
@@ -518,7 +518,7 @@ func sanyRegion151578(r *recognizer, f *FrameLambda) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion169303(*recognizer, *FrameOpenStart) error { return nil }
+func sanyOpenStartDecl_8eb95bcb(*recognizer, *FrameOpenStart) error { return nil }
 
 func sanyAtToken(r *recognizer) (bool, error) {
 	t, e := r.Token(1)
@@ -531,30 +531,30 @@ func sanyAtToken(r *recognizer) (bool, error) {
 	u := tokenUnits(t)
 	return len(u) == 1 && u[0] == '@', nil
 }
-func sanyRegion166905(r *recognizer, _ *FrameBangExt) error {
+func sanyBangExtDecl_4e28a5fd(r *recognizer, _ *FrameBangExt) error {
 	return r.state.bpa(r, r.state.UniqueStringOf("Bang Extension"))
 }
-func sanyRegion167673(r *recognizer, f *FrameBangExt) (bool, error) {
+func sanyBangExtAction_9d0283f3(r *recognizer, f *FrameBangExt) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
 	}
 	return false, r.state.addHeir(n)
 }
-func sanyRegion167748(r *recognizer) (bool, error) { at, e := sanyAtToken(r); return !at, e }
-func sanyRegion168289(r *recognizer, f *FrameBangExt) (bool, error) {
+func sanyBangExtPred_da7e9e9f(r *recognizer) (bool, error) { at, e := sanyAtToken(r); return !at, e }
+func sanyBangExtAction_b8dc14e5(r *recognizer, f *FrameBangExt) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion168345(r *recognizer, f *FrameBangExt) (bool, error) {
+func sanyBangExtAction_d6d7e522(r *recognizer, f *FrameBangExt) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion168390(r *recognizer, f *FrameBangExt) (bool, error) {
+func sanyBangExtAction_d6d7e522_2(r *recognizer, f *FrameBangExt) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion168427(r *recognizer, f *FrameBangExt) (bool, error) {
+func sanyBangExtAction_d6d7e522_3(r *recognizer, f *FrameBangExt) (bool, error) {
 	return false, r.state.addHeir(f.Tn)
 }
-func sanyRegion168449(r *recognizer, f *FrameBangExt) (bool, error) {
+func sanyBangExtAction_6f2b95d5(r *recognizer, f *FrameBangExt) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -570,7 +570,7 @@ func sanyRegion168449(r *recognizer, f *FrameBangExt) (bool, error) {
 	f.Result = f.Tn
 	return true, nil
 }
-func sanyRegion168585(r *recognizer, f *FrameStructOp) error {
+func sanyStructOpDecl_952421ef(r *recognizer, f *FrameStructOp) error {
 	f.Tn = nil
 	f.T = nil
 	if e := r.state.bpa(r, r.state.UniqueStringOf("StructOp")); e != nil {
@@ -579,8 +579,8 @@ func sanyRegion168585(r *recognizer, f *FrameStructOp) error {
 	r.state.expecting = r.state.UniqueStringOf("`<<' , `>>' , `:' , `@' , or number")
 	return nil
 }
-func sanyRegion168780(r *recognizer) (bool, error) { return sanyAtToken(r) }
-func sanyRegion168836(r *recognizer, f *FrameStructOp) (bool, error) {
+func sanyStructOpPred_92218959(r *recognizer) (bool, error) { return sanyAtToken(r) }
+func sanyStructOpAction_e0ccb4a4(r *recognizer, f *FrameStructOp) (bool, error) {
 	if e := r.state.epa(); e != nil {
 		return false, e
 	}
@@ -660,23 +660,23 @@ func sanyPushGeneral(r *recognizer, kind int, heirs []*SyntaxTreeNode) error {
 	}
 	return nil
 }
-func sanyRegion151791(r *recognizer, _ *FrameExpression) error {
+func sanyExpressionDecl_a2e92dd0(r *recognizer, _ *FrameExpression) error {
 	if e := r.state.bpa(r, r.state.UniqueStringOf("Expression")); e != nil {
 		return e
 	}
 	r.state.OperatorStack.NewStack()
 	return nil
 }
-func sanyRegion151969(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion152050(_ *recognizer, f *FrameExpression) (bool, error) {
+func sanyExpressionPred_f527257b(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExpressionAction_f7df9e4f(_ *recognizer, f *FrameExpression) (bool, error) {
 	f.Kind = int32(N_GenPrefixOp)
 	return false, nil
 }
-func sanyRegion152095(_ *recognizer, f *FrameExpression) (bool, error) {
+func sanyExpressionAction_29e0bb08(_ *recognizer, f *FrameExpression) (bool, error) {
 	f.Kind = int32(N_GenInfixOp)
 	return false, nil
 }
-func sanyRegion152437(r *recognizer, f *FrameExpression) (bool, error) {
+func sanyExpressionAction_06cc784d(r *recognizer, f *FrameExpression) (bool, error) {
 	heirs := make([]*SyntaxTreeNode, 2)
 	n, e := r.state.NewNode(r.state.mn, N_IdPrefix, nil)
 	if e != nil {
@@ -686,12 +686,12 @@ func sanyRegion152437(r *recognizer, f *FrameExpression) (bool, error) {
 	heirs[1] = f.Tn
 	return false, sanyPushGeneral(r, int(f.Kind), heirs)
 }
-func sanyRegion153081(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion153165(r *recognizer, f *FrameExpression) (bool, error) {
+func sanyExpressionPred_f527257b_2(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExpressionAction_386c7e35(r *recognizer, f *FrameExpression) (bool, error) {
 	return false, r.state.OperatorStack.PushOnStack(f.Tn, nil)
 }
-func sanyRegion153221(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion153578(r *recognizer, f *FrameExpression) (bool, error) {
+func sanyExpressionPred_f527257b_3(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExpressionAction_26e11789(r *recognizer, f *FrameExpression) (bool, error) {
 	if e := r.state.epa(); e != nil {
 		return false, e
 	}
@@ -710,20 +710,22 @@ func sanyRegion153578(r *recognizer, f *FrameExpression) (bool, error) {
 	return true, nil
 }
 
-func sanyRegion153841(r *recognizer, _ *FrameExtendableExpr) error {
+func sanyExtendableExprDecl_fe1fe796(r *recognizer, _ *FrameExtendableExpr) error {
 	return r.state.bpa(r, r.state.UniqueStringOf("ExtendableExpr"))
 }
-func sanyRegion154262(r *recognizer) (bool, error) { return r.state.OperatorStack.PreInEmptyTop(), nil }
-func sanyRegion154320(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_ca2151b4(r *recognizer) (bool, error) {
+	return r.state.OperatorStack.PreInEmptyTop(), nil
+}
+func sanyExtendableExprAction_386c7e35(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, r.state.OperatorStack.PushOnStack(f.Tn, nil)
 }
-func sanyRegion154630(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_386c7e35_2(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, r.state.OperatorStack.PushOnStack(f.Tn, nil)
 }
-func sanyRegion154929(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_386c7e35_3(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, r.state.OperatorStack.PushOnStack(f.Tn, nil)
 }
-func sanyRegion155001(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprPred_f527257b(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
 func sanyExtendGeneral(r *recognizer, f *FrameExtendableExpr, kind int) error {
 	f.Heirs = make([]*SyntaxTreeNode, 2)
 	n, e := r.state.NewNode(r.state.mn, N_IdPrefix, nil)
@@ -734,11 +736,11 @@ func sanyExtendGeneral(r *recognizer, f *FrameExtendableExpr, kind int) error {
 	f.Heirs[1] = f.Tn
 	return sanyPushGeneral(r, kind, f.Heirs)
 }
-func sanyRegion155087(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_3183f74c(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, sanyExtendGeneral(r, f, N_GenPostfixOp)
 }
-func sanyRegion155452(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion155531(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_2(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_1ae90f5b(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
 	t, e := r.Token(1)
 	if e != nil {
 		return false, e
@@ -752,20 +754,20 @@ func sanyRegion155531(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion155640(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion155728(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_3(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_89616f26(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
 	}
 	return false, sanyReduceRecord(r, n, f.Tn)
 }
-func sanyRegion155815(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion156109(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_4(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_762a481c(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("function argument")
 	return false, nil
 }
-func sanyRegion156172(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_4ec82455(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	ok, e := IsGenOp(f.Tn)
 	if e != nil {
 		return false, e
@@ -785,29 +787,29 @@ func sanyRegion156172(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion157035(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion157117(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_5(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_394f454d(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, sanyExtendGeneral(r, f, N_GenInfixOp)
 }
-func sanyRegion157506(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion157589(_ *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_6(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_f7df9e4f(_ *recognizer, f *FrameExtendableExpr) (bool, error) {
 	f.Kind = int32(N_GenPrefixOp)
 	return false, nil
 }
-func sanyRegion157636(_ *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_29e0bb08(_ *recognizer, f *FrameExtendableExpr) (bool, error) {
 	f.Kind = int32(N_GenInfixOp)
 	return false, nil
 }
-func sanyRegion157989(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_55d975f0(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, sanyExtendGeneral(r, f, int(f.Kind))
 }
-func sanyRegion158625(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion158711(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_7(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_386c7e35_4(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	return false, r.state.OperatorStack.PushOnStack(f.Tn, nil)
 }
-func sanyRegion158769(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion159162(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion159245(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprPred_f527257b_8(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprPred_f527257b_9(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyExtendableExprAction_e602da12(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -827,7 +829,7 @@ func sanyRegion159245(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	}
 	return false, r.state.OperatorStack.PopCurrentTop()
 }
-func sanyRegion159595(r *recognizer, f *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_64ac3f2e(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	ok, e := r.state.labelDoesNotChangeParse(f.Tn2, r.state.lastOp)
 	if e != nil {
 		return false, e
@@ -846,7 +848,7 @@ func sanyRegion159595(r *recognizer, f *FrameExtendableExpr) (bool, error) {
 	f.Tn = n
 	return false, r.state.OperatorStack.PushOnStack(f.Tn, nil)
 }
-func sanyRegion160265(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
+func sanyExtendableExprAction_36f36e7e(r *recognizer, _ *FrameExtendableExpr) (bool, error) {
 	return false, r.state.epa()
 }
 
@@ -860,14 +862,14 @@ func sanyChild(n *SyntaxTreeNode, i int) (*SyntaxTreeNode, error) {
 	}
 	return a[i], nil
 }
-func sanyRegion160330(r *recognizer, f *FramePrimitiveExp) error {
+func sanyPrimitiveExpDecl_8d8eaed3(r *recognizer, f *FramePrimitiveExp) error {
 	f.TnOpArgs = nil
 	f.TnBangs = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("Primitive expression"))
 }
-func sanyRegion160537(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion160663(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
-func sanyRegion160852(r *recognizer, f *FramePrimitiveExp) (bool, error) {
+func sanyPrimitiveExpPred_f527257b(r *recognizer) (bool, error)   { return sanyAboveCurrent(r) }
+func sanyPrimitiveExpPred_f527257b_2(r *recognizer) (bool, error) { return sanyAboveCurrent(r) }
+func sanyPrimitiveExpAction_889d47f0(r *recognizer, f *FramePrimitiveExp) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -901,10 +903,10 @@ func sanyRegion160852(r *recognizer, f *FramePrimitiveExp) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion162026(r *recognizer, f *FramePrimitiveExp) (bool, error) {
+func sanyPrimitiveExpAction_401365c3(r *recognizer, f *FramePrimitiveExp) (bool, error) {
 	return false, r.state.addHeir(f.Tn1)
 }
-func sanyRegion162060(r *recognizer, f *FramePrimitiveExp) (bool, error) {
+func sanyPrimitiveExpAction_3824ca1a(r *recognizer, f *FramePrimitiveExp) (bool, error) {
 	bangs, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -1029,7 +1031,7 @@ func sanyRegion162060(r *recognizer, f *FramePrimitiveExp) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion166829(r *recognizer, f *FramePrimitiveExp) (bool, error) {
+func sanyPrimitiveExpAction_46a8e9ce(r *recognizer, f *FramePrimitiveExp) (bool, error) {
 	if e := r.state.epa(); e != nil {
 		return false, e
 	}

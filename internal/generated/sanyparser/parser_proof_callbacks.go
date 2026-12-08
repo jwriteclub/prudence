@@ -6,17 +6,17 @@ package generated
 
 const errProofBindingToken supportError = "sany: nil proof predicate token"
 
-func sanyRegion104093(r *recognizer, f *FrameStepStartToken) error { return nil }
-func sanyRegion104270(r *recognizer, f *FrameStepStartToken) (bool, error) {
+func sanyStepStartTokenDecl_9745cc54(r *recognizer, f *FrameStepStartToken) error { return nil }
+func sanyStepStartTokenAction_a1b09d17(r *recognizer, f *FrameStepStartToken) (bool, error) {
 	f.Result = f.T
 	return true, nil
 }
-func sanyRegion109229(r *recognizer, f *FrameDefStep) error {
+func sanyDefStepDecl_0d8f624f(r *recognizer, f *FrameDefStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("DefStep"))
 }
-func sanyRegion109696(r *recognizer, f *FrameDefStep) (bool, error) {
+func sanyDefStepAction_943246b3(r *recognizer, f *FrameDefStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -26,13 +26,13 @@ func sanyRegion109696(r *recognizer, f *FrameDefStep) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion109799(r *recognizer, f *FrameDefStep) (bool, error) {
+func sanyDefStepAction_752bb3b6(r *recognizer, f *FrameDefStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion109826(r *recognizer, f *FrameDefStep) (bool, error) {
+func sanyDefStepAction_7a68ab60(r *recognizer, f *FrameDefStep) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -47,12 +47,12 @@ func sanyRegion109826(r *recognizer, f *FrameDefStep) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion109966(r *recognizer, f *FrameHaveStep) error {
+func sanyHaveStepDecl_68515cda(r *recognizer, f *FrameHaveStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("HaveStep"))
 }
-func sanyRegion110354(r *recognizer, f *FrameHaveStep) (bool, error) {
+func sanyHaveStepAction_cd1dd2ee(r *recognizer, f *FrameHaveStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -63,7 +63,7 @@ func sanyRegion110354(r *recognizer, f *FrameHaveStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("expression")
 	return false, nil
 }
-func sanyRegion110465(r *recognizer, f *FrameHaveStep) (bool, error) {
+func sanyHaveStepAction_8196fad8(r *recognizer, f *FrameHaveStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
@@ -81,12 +81,12 @@ func sanyRegion110465(r *recognizer, f *FrameHaveStep) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion110633(r *recognizer, f *FrameTakeStep) error {
+func sanyTakeStepDecl_e7b47af8(r *recognizer, f *FrameTakeStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("TakeStep"))
 }
-func sanyRegion111097(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_423cc99c(r *recognizer, f *FrameTakeStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -97,14 +97,14 @@ func sanyRegion111097(r *recognizer, f *FrameTakeStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion111279(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_28aafb72(r *recognizer, f *FrameTakeStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or step")
 	return false, nil
 }
-func sanyRegion111371(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_9b9a795e(r *recognizer, f *FrameTakeStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -115,21 +115,21 @@ func sanyRegion111371(r *recognizer, f *FrameTakeStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier or tuple of identifiers")
 	return false, nil
 }
-func sanyRegion111509(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_b3e12e44(r *recognizer, f *FrameTakeStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or proof step")
 	return false, nil
 }
-func sanyRegion111628(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_1bb44749(r *recognizer, f *FrameTakeStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or proof step")
 	return false, nil
 }
-func sanyRegion111725(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_007b4fbf(r *recognizer, f *FrameTakeStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -140,14 +140,14 @@ func sanyRegion111725(r *recognizer, f *FrameTakeStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion111839(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_b3e12e44_2(r *recognizer, f *FrameTakeStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or proof step")
 	return false, nil
 }
-func sanyRegion111937(r *recognizer, f *FrameTakeStep) (bool, error) {
+func sanyTakeStepAction_aaf453eb(r *recognizer, f *FrameTakeStep) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -162,12 +162,12 @@ func sanyRegion111937(r *recognizer, f *FrameTakeStep) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion112084(r *recognizer, f *FrameWitnessStep) error {
+func sanyWitnessStepDecl_12d2ff61(r *recognizer, f *FrameWitnessStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("WitnessStep"))
 }
-func sanyRegion112632(r *recognizer, f *FrameWitnessStep) (bool, error) {
+func sanyWitnessStepAction_f5cea7d5(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -178,13 +178,13 @@ func sanyRegion112632(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("expression")
 	return false, nil
 }
-func sanyRegion112739(r *recognizer, f *FrameWitnessStep) (bool, error) {
+func sanyWitnessStepAction_752bb3b6(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion113085(r *recognizer, f *FrameWitnessStep) (bool, error) {
+func sanyWitnessStepAction_8aafbe12(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -195,14 +195,14 @@ func sanyRegion113085(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("expression")
 	return false, nil
 }
-func sanyRegion113203(r *recognizer, f *FrameWitnessStep) (bool, error) {
+func sanyWitnessStepAction_bd8c5f6a(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or colon")
 	return false, nil
 }
-func sanyRegion113293(r *recognizer, f *FrameWitnessStep) (bool, error) {
+func sanyWitnessStepAction_9f5a2808(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -217,12 +217,12 @@ func sanyRegion113293(r *recognizer, f *FrameWitnessStep) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion113440(r *recognizer, f *FramePickStep) error {
+func sanyPickStepDecl_458d4a72(r *recognizer, f *FramePickStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("PickStep"))
 }
-func sanyRegion113828(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_77fb7e75(r *recognizer, f *FramePickStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -233,14 +233,14 @@ func sanyRegion113828(r *recognizer, f *FramePickStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion114056(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_c36bdb7f(r *recognizer, f *FramePickStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma, or colon")
 	return false, nil
 }
-func sanyRegion114151(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_908aaec9(r *recognizer, f *FramePickStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -251,21 +251,21 @@ func sanyRegion114151(r *recognizer, f *FramePickStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion114267(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_bd8c5f6a(r *recognizer, f *FramePickStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or colon")
 	return false, nil
 }
-func sanyRegion114385(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_57b21ec9(r *recognizer, f *FramePickStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or colon")
 	return false, nil
 }
-func sanyRegion114480(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_7ccd6043(r *recognizer, f *FramePickStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -276,14 +276,14 @@ func sanyRegion114480(r *recognizer, f *FramePickStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier or tuple of identifiers")
 	return false, nil
 }
-func sanyRegion114620(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_bd8c5f6a_2(r *recognizer, f *FramePickStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	r.state.expecting = r.state.UniqueStringOf("comma or colon")
 	return false, nil
 }
-func sanyRegion114728(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_0457115e(r *recognizer, f *FramePickStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -294,13 +294,13 @@ func sanyRegion114728(r *recognizer, f *FramePickStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("expression")
 	return false, nil
 }
-func sanyRegion114837(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_752bb3b6(r *recognizer, f *FramePickStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion114859(r *recognizer, f *FramePickStep) (bool, error) {
+func sanyPickStepAction_b2ddc719(r *recognizer, f *FramePickStep) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e
@@ -315,12 +315,12 @@ func sanyRegion114859(r *recognizer, f *FramePickStep) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion115003(r *recognizer, f *FrameCaseStep) error {
+func sanyCaseStepDecl_7fedaac4(r *recognizer, f *FrameCaseStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("CaseStep"))
 }
-func sanyRegion115390(r *recognizer, f *FrameCaseStep) (bool, error) {
+func sanyCaseStepAction_cd1dd2ee(r *recognizer, f *FrameCaseStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -331,7 +331,7 @@ func sanyRegion115390(r *recognizer, f *FrameCaseStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("expression")
 	return false, nil
 }
-func sanyRegion115503(r *recognizer, f *FrameCaseStep) (bool, error) {
+func sanyCaseStepAction_8744683a(r *recognizer, f *FrameCaseStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
@@ -349,12 +349,12 @@ func sanyRegion115503(r *recognizer, f *FrameCaseStep) (bool, error) {
 	f.Result = n
 	return true, nil
 }
-func sanyRegion115673(r *recognizer, f *FrameAssertStep) error {
+func sanyAssertStepDecl_6637fcf0(r *recognizer, f *FrameAssertStep) error {
 	f.T = nil
 	f.Tn = nil
 	return r.state.bpa(r, r.state.UniqueStringOf("AssertStep"))
 }
-func sanyRegion116067(r *recognizer, f *FrameAssertStep) (bool, error) {
+func sanyAssertStepAction_2a579987(r *recognizer, f *FrameAssertStep) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -365,7 +365,7 @@ func sanyRegion116067(r *recognizer, f *FrameAssertStep) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("expression or ASSUME/PROVE")
 	return false, nil
 }
-func sanyRegion116229(r *recognizer) (bool, error) {
+func sanyAssertStepPred_111830c7(r *recognizer) (bool, error) {
 	t, e := r.Token(1)
 	if e != nil {
 		return false, e
@@ -385,7 +385,7 @@ func sanyRegion116229(r *recognizer) (bool, error) {
 	}
 	return t.Kind == sanyTok_BOXASSUME, nil
 }
-func sanyRegion116329(r *recognizer, f *FrameAssertStep) (bool, error) {
+func sanyAssertStepAction_2f691df6(r *recognizer, f *FrameAssertStep) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}

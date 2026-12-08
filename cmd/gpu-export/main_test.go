@@ -146,7 +146,7 @@ func TestLaterModulesOfTheRootFile(t *testing.T) {
 }
 
 // testdata/graphs: the finite overrides of the graph path operators (community.Overrides) are applied to the bundled
-// Graphs and UndirectedGraphs, listed in claros_overrides with the digest of the text as found; a vendored Graphs with
+// Graphs and UndirectedGraphs, listed in the claros_overrides field with the digest of the text as found; a vendored Graphs with
 // LF line ends and a modified SimplePath gets the overrides of its other two release definitions only.
 func TestGraphOverridesListed(t *testing.T) {
 	type src struct {

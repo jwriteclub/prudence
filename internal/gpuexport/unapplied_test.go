@@ -14,7 +14,7 @@ import (
 )
 
 // With KeepOverridesUnapplied the graph is the parsed modules: every override
-// travels only as a cfg_overrides record (claros $Wire.ConfigUnapplied).
+// travels only as a cfg_overrides record.
 func TestOverridesUnapplied(t *testing.T) {
 	input := modulegraph.Input{Path: "Root.tla", FileName: "Root", Text: []byte(overrideSource)}
 	cfg := []byte("CONSTANTS C <- MCC K = 1 F <- MCF\nBound <- MCBound\nInv <- MCInv\nINIT Init NEXT Next INVARIANT Inv")

@@ -8,7 +8,7 @@ import (
 	"sort"
 )
 
-// An Override is a finite TLA+ definition that the claros front end sends in place of a CommunityModules operator
+// An Override is a finite TLA+ definition that gpu-export sends in place of a CommunityModules operator
 // whose release text quantifies over an infinite set, as TLC replaces it with Java (tlc2/overrides/Graphs.java,
 // UndirectedGraphs.java). It applies to a module of that name, bundled or a workspace copy, only where the module
 // holds the operator's release definition byte for byte; a definition that differs travels as written. The release

@@ -34,9 +34,10 @@ type InputIdentity struct {
 	Origin string `json:"origin"`
 	// SHA256 is the digest of the module's text as found (before any override).
 	SHA256 string `json:"sha256"`
-	// ClarosOverrides names the operators ("Module!Name") whose release definition was replaced by its finite
-	// equivalent (community.Overrides) in the text parsed. Additive within version 1.
-	ClarosOverrides []string `json:"claros_overrides,omitempty"`
+	// FiniteOverrides names the operators ("Module!Name") whose release definition was replaced by its finite
+	// equivalent (community.Overrides) in the text parsed. Additive within version 1; the JSON name is kept
+	// for existing consumers.
+	FiniteOverrides []string `json:"claros_overrides,omitempty"`
 }
 type Document struct {
 	Schema  string `json:"schema"`
@@ -66,12 +67,12 @@ type Document struct {
 type Options struct {
 	// KeepOverridesUnapplied leaves the graph as parsed and sends each
 	// `<-` override only as a cfg_overrides record, for a consumer that
-	// applies overrides itself (the claros front end, $Wire.ConfigUnapplied).
+	// applies overrides itself.
 	KeepOverridesUnapplied bool
 	// CommunityModules resolves a module that is neither a caller-provided
 	// (workspace) module nor a standard module from the bundled
-	// CommunityModules release, with source origin "community" (claros
-	// $Wire.CommunityResolution). A module found nowhere is refused by name.
+	// CommunityModules release, with source origin "community". A module
+	// found nowhere is refused by name.
 	CommunityModules bool
 }
 
@@ -203,7 +204,7 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		id := InputIdentity{Module: d.Name, Path: d.Input.Path, Origin: origin, SHA256: digest(d.Input.Text)}
 		if applied, ok := overridden[d.Name]; ok {
 			id.SHA256 = foundDigest[d.Name]
-			id.ClarosOverrides = applied
+			id.FiniteOverrides = applied
 		}
 		doc.Sources = append(doc.Sources, id)
 	}

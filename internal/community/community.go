@@ -1,8 +1,8 @@
 // Copyright 2026 Christopher O'Connell
 // SPDX-License-Identifier: Apache-2.0
 
-// Package community provides the bundled CommunityModules release that the
-// claros front end resolves modules from by default.
+// Package community provides the bundled CommunityModules release that
+// gpu-export resolves modules from when a spec does not supply them.
 package community
 
 import (

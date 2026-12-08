@@ -10,7 +10,7 @@ revision `1805e9d5e1cef05d74806309fb87788e69b48f26`, under the MIT license in
 bundled.
 
 gpu-export resolves a module that is neither a workspace module nor a standard
-module from this release (claros wire.spec.md `Wire.CommunityResolution`),
+module from this release,
 so a workspace copy of one of these modules, beside the spec or in a `-lib`
 directory, takes precedence, as on TLC's lookup path. A standard module of the
 same name (`Json`) shadows the copy here, as tla2tools.jar does. Its sources

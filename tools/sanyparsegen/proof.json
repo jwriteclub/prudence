@@ -1,0 +1,3366 @@
+{
+  "productions": [
+    {
+      "name": "StepStartToken",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*lexer.Token",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "DefStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "HaveStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "TakeStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "WitnessStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "PickStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "CaseStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "AssertStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "Assumption",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Zn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "Theorem",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "UseOrHideOrBy",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Kind",
+          "type": "int32",
+          "role": "local",
+          "java_name": "kind"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "MaybeBound",
+      "fields": [
+        {
+          "name": "Zn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "zn"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "Proof",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "T0",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t0"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "AssumeProve",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Sn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "sn"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "QEDStep",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "Sn",
+          "type": "[]*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "sn"
+        },
+        {
+          "name": "Level",
+          "type": "int32",
+          "role": "local",
+          "java_name": "level"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "Step",
+      "fields": [
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "MayHaveProof",
+          "type": "bool",
+          "role": "local",
+          "java_name": "mayHaveProof"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "name": "NewSymb",
+      "fields": [
+        {
+          "name": "Tn",
+          "type": "*SyntaxTreeNode",
+          "role": "local",
+          "java_name": "tn"
+        },
+        {
+          "name": "T",
+          "type": "*lexer.Token",
+          "role": "local",
+          "java_name": "t"
+        },
+        {
+          "name": "HasArgs",
+          "type": "bool",
+          "role": "local",
+          "java_name": "hasArgs"
+        },
+        {
+          "name": "Result",
+          "type": "*SyntaxTreeNode",
+          "role": "result"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "region": {
+        "role": "signature",
+        "production": "StepStartToken",
+        "sha256": "61c0aed7ccda3a810a956502dad576d6a2f600ff6338df1cdb2a35a59c9b5d7a"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "StepStartToken",
+        "sha256": "9745cc5447982ca1915cf6219440a577fecb32542da4e99fb9ea043d74557aac"
+      },
+      "callback": "sanyStepStartTokenDecl_9745cc54"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "StepStartToken",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "StepStartToken",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "StepStartToken",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "StepStartToken",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "StepStartToken",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "StepStartToken",
+        "sha256": "a1b09d177babeaa06308992a964494488d6d8857b28d2ceb748c4e61a6e29476"
+      },
+      "callback": "sanyStepStartTokenAction_a1b09d17"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "DefStep",
+        "sha256": "cdc56c9d083be8ad7a3715643c35984e8dc5e2858f0c0f92f1543a6a36e5f19d"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "DefStep",
+        "sha256": "0d8f624f943d5e59a6a87862a2c5fb4474867e49b52c9387f281140436771983"
+      },
+      "callback": "sanyDefStepDecl_0d8f624f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "DefStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "DefStep",
+        "sha256": "943246b3d90a6af8c62e42e89c0d9e628f92ce9a64c564895e793c8cde36e990"
+      },
+      "callback": "sanyDefStepAction_943246b3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "DefStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "DefStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "DefStep",
+        "sha256": "752bb3b6ad876e08346568f49895f15bb3b0b6da496cfc8d938d965a47a920fd"
+      },
+      "callback": "sanyDefStepAction_752bb3b6"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "DefStep",
+        "sha256": "7a68ab606c736139c89cfa94d3465d0a2445d2b38cb39d762c3f6ef14f7fd38a"
+      },
+      "callback": "sanyDefStepAction_7a68ab60"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "HaveStep",
+        "sha256": "921ec50308cc9ed3dc282fe9af189ef2ba8225012505233ad60696021dd176cf"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "HaveStep",
+        "sha256": "68515cda340630f6a6d65547d2bd6def0110e6841e85715a9e060d1f4bbcfa71"
+      },
+      "callback": "sanyHaveStepDecl_68515cda"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "HaveStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "HaveStep",
+        "sha256": "cd1dd2eee31d585d046e4f84d23199cf35867a038367b68127f01adc71591c9d"
+      },
+      "callback": "sanyHaveStepAction_cd1dd2ee"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "HaveStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "HaveStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "HaveStep",
+        "sha256": "8196fad84bc11ac1831b3ba3a3ea79a515483a87ea478cdf06212dfc93c0855b"
+      },
+      "callback": "sanyHaveStepAction_8196fad8"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "TakeStep",
+        "sha256": "0cd1bb5ce049cf8e020eb92dc5bfb82577c2389359d0f2ead7caec451c18b6ed"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "TakeStep",
+        "sha256": "e7b47af8986159afb278214eed491d1cd865ef86815b3f7c915234b667b2e751"
+      },
+      "callback": "sanyTakeStepDecl_e7b47af8"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "423cc99c9f49b0138c0ecf6d871442b620a839d06f4ca56740896e0b2728ceba"
+      },
+      "callback": "sanyTakeStepAction_423cc99c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TakeStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "28aafb72aff1fc7e7bdf117a10389cc3a67eef2117a15dfb2cea5a45eaaa1d77"
+      },
+      "callback": "sanyTakeStepAction_28aafb72"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "9b9a795e3018aacdaa84696f63ccd51392e0d6d7b4315acb730063425b32f8e9"
+      },
+      "callback": "sanyTakeStepAction_9b9a795e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TakeStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "b3e12e4463b659d8bef7997a82d441f46c1dac6e5c4ca03633577bb5608c6466"
+      },
+      "callback": "sanyTakeStepAction_b3e12e44"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TakeStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "1bb44749cfba8fb658ca7a9da8a26dd5cb1ea56eacc84c6fcf54336c37da9219"
+      },
+      "callback": "sanyTakeStepAction_1bb44749"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "007b4fbfc8353be2f77f083c118c2312d825a038656d6b35f39b0823ffb844a8"
+      },
+      "callback": "sanyTakeStepAction_007b4fbf"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "TakeStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "TakeStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "b3e12e4463b659d8bef7997a82d441f46c1dac6e5c4ca03633577bb5608c6466",
+        "occurrence": 1
+      },
+      "callback": "sanyTakeStepAction_b3e12e44_2"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "TakeStep",
+        "sha256": "aaf453eb960b2bb1ad2afc504fe85c7a76210ebd93498c459615e450035b83f3"
+      },
+      "callback": "sanyTakeStepAction_aaf453eb"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "WitnessStep",
+        "sha256": "d1fb4e2c8951991d5cddb5027631e8778f73107eebddd851eb97ddc1799d4d86"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "WitnessStep",
+        "sha256": "12d2ff619d05d2dba336c54cb0f65d6c1c268405b32ac66301dbfd62cc4fbb78"
+      },
+      "callback": "sanyWitnessStepDecl_12d2ff61"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "WitnessStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "WitnessStep",
+        "sha256": "f5cea7d516d76fa80cebb25ccfabdfbafaabb059afcd759ec668c558dcbc526e"
+      },
+      "callback": "sanyWitnessStepAction_f5cea7d5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "WitnessStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "WitnessStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "WitnessStep",
+        "sha256": "752bb3b6ad876e08346568f49895f15bb3b0b6da496cfc8d938d965a47a920fd"
+      },
+      "callback": "sanyWitnessStepAction_752bb3b6"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "WitnessStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "WitnessStep",
+        "sha256": "8aafbe12d14fd02d95fc4a864dc4538102dc73f51eadae0a6107011fdae0ffe5"
+      },
+      "callback": "sanyWitnessStepAction_8aafbe12"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "WitnessStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "WitnessStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "WitnessStep",
+        "sha256": "bd8c5f6a3563b5c94579ab66c4b8ce41789cfdc940ed977d6c77be44aff2549e"
+      },
+      "callback": "sanyWitnessStepAction_bd8c5f6a"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "WitnessStep",
+        "sha256": "9f5a28081932ebeabcbab8521ca70e64055d302bfe8c8106f07f2e06de43e55f"
+      },
+      "callback": "sanyWitnessStepAction_9f5a2808"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "PickStep",
+        "sha256": "508baa6a0b020b7959d1777450d69ea22c3413c047ef0c98a63b0614167c0ef7"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "PickStep",
+        "sha256": "458d4a72651ba6c80fc67e1d2903d97bfe8172a5919b2aa54bbda77797e539c9"
+      },
+      "callback": "sanyPickStepDecl_458d4a72"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "77fb7e75abe06dc4633f4c6fa9b1f776d20e5f44ed35ae6d3b8dad82f85c8081"
+      },
+      "callback": "sanyPickStepAction_77fb7e75"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "PickStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "c36bdb7f4c068c37045923f9fb1e0aba01611f1140915c66217d7488601e4ac6"
+      },
+      "callback": "sanyPickStepAction_c36bdb7f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "908aaec998768f94e711af95f9d17a90a178cc291f5f6d5df37beb59905e0a8f"
+      },
+      "callback": "sanyPickStepAction_908aaec9"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "PickStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "bd8c5f6a3563b5c94579ab66c4b8ce41789cfdc940ed977d6c77be44aff2549e"
+      },
+      "callback": "sanyPickStepAction_bd8c5f6a"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "PickStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "57b21ec99cfeb32e7c745709e11b1af4b080cde2e2c7a7d3337e7aefcea7bdf9"
+      },
+      "callback": "sanyPickStepAction_57b21ec9"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "7ccd6043e419a37f117b1ace7d5f9a06aa056d06bf8611cfe936e04b3d58d6c2"
+      },
+      "callback": "sanyPickStepAction_7ccd6043"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "PickStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "bd8c5f6a3563b5c94579ab66c4b8ce41789cfdc940ed977d6c77be44aff2549e",
+        "occurrence": 1
+      },
+      "callback": "sanyPickStepAction_bd8c5f6a_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "0457115e173ebc195cc308dc30862d060c5c0720154b0379221482b19f087975"
+      },
+      "callback": "sanyPickStepAction_0457115e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "PickStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "PickStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "752bb3b6ad876e08346568f49895f15bb3b0b6da496cfc8d938d965a47a920fd"
+      },
+      "callback": "sanyPickStepAction_752bb3b6"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "PickStep",
+        "sha256": "b2ddc7193f5c1557ad784c4866314c15ad217d1db2696cd950efa43b6fb2a23a"
+      },
+      "callback": "sanyPickStepAction_b2ddc719"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "CaseStep",
+        "sha256": "ad89422f587b56a18c46c3112e0f213581faddc37d98f04298fd4855a44422e3"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "CaseStep",
+        "sha256": "7fedaac4f7dd664e1aec2216a0283be393a93b6031762edc13faa2def4b3319d"
+      },
+      "callback": "sanyCaseStepDecl_7fedaac4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "CaseStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "CaseStep",
+        "sha256": "cd1dd2eee31d585d046e4f84d23199cf35867a038367b68127f01adc71591c9d"
+      },
+      "callback": "sanyCaseStepAction_cd1dd2ee"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "CaseStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "CaseStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "CaseStep",
+        "sha256": "8744683ad5c5bf421ba1af8d4cfc952350b66c42f579bb406a6ef14ffe27e158"
+      },
+      "callback": "sanyCaseStepAction_8744683a"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "AssertStep",
+        "sha256": "673c5080c7d537e7e1058ee92bc3879c489b32d31c502c7fd414d4aabf5e65fb"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "AssertStep",
+        "sha256": "6637fcf03e5a58e8b281aa7357bbb6c5b817bb2b29817ac2700cba3b6e0e8ca1"
+      },
+      "callback": "sanyAssertStepDecl_6637fcf0"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssertStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssertStep",
+        "sha256": "2a579987ed76dc05b606dace513b8406d7494c7b980eeac098321293c8ca009a"
+      },
+      "callback": "sanyAssertStepAction_2a579987"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssertStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssertStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "AssertStep",
+        "sha256": "111830c7a043ddbafd6e2f65685a1fc01930ff071dc14ed3c2f06231fc694f5a"
+      },
+      "callback": "sanyAssertStepPred_111830c7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssertStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssertStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssertStep",
+        "sha256": "2f691df6ef1087b507c6e6ff201ef680205ad08d6b240a0446204e46a7a82419"
+      },
+      "callback": "sanyAssertStepAction_2f691df6"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "Assumption",
+        "sha256": "6aaba5405671470c31ed036f91cfc2489c21d73549467c849a2c52f3e2def3cf"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "Assumption",
+        "sha256": "a2ab7aefd9b95f14c080c8e67acabf64789e7499ec414e88f503480ca9303f9e"
+      },
+      "callback": "sanyAssumptionDecl_a2ab7aef"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Assumption",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Assumption",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Assumption",
+        "sha256": "1a96508eef05d6a669a800ce5d2d518e0a7b2fe877c0b43b0612dde61d3a605a"
+      },
+      "callback": "sanyAssumptionAction_1a96508e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Assumption",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Assumption",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Assumption",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Assumption",
+        "sha256": "8a25b1b1ca2a675b9a657ce0f6cb3af2d0b9368fd8600ef15e20e9f95b713b2a"
+      },
+      "callback": "sanyAssumptionAction_8a25b1b1"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Assumption",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Assumption",
+        "sha256": "ebf51e06d90b7eed33ce11e3ea932fbb30a1b03bf538d13759807c855d670294"
+      },
+      "callback": "sanyAssumptionAction_ebf51e06"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Assumption",
+        "sha256": "378e5ef0cb74125d4748f2e03aa524dfe9c6df6d7a8e0fed7c18b005f3ddf800"
+      },
+      "callback": "sanyAssumptionAction_378e5ef0"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Assumption",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Assumption",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Assumption",
+        "sha256": "068bd727773631ec98d8d0d8d106b2d967d5f8d7c61c389bf342cc4cfd02c320"
+      },
+      "callback": "sanyAssumptionAction_068bd727"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Assumption",
+        "sha256": "eafe27a92b46b1d850b6e5d99ecb32b4355b7bc5d84ff0620d9c392f05dedc05"
+      },
+      "callback": "sanyAssumptionAction_eafe27a9"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "Theorem",
+        "sha256": "c1c1a50dbe6c8a5e3e5a3e82b86eace6246b1dedfad2e2afac05801212d75038"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "Theorem",
+        "sha256": "0cb5c52ef6237307890ebf5e34fadfd759162f85264e430eea4c9a94debfcfe0"
+      },
+      "callback": "sanyTheoremDecl_0cb5c52e"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "03324ef275cd128e42aca6d18b54ea276aa3ef2af86bb266144824ffb50f2f3c"
+      },
+      "callback": "sanyTheoremAction_03324ef2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Theorem",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "8a25b1b1ca2a675b9a657ce0f6cb3af2d0b9368fd8600ef15e20e9f95b713b2a"
+      },
+      "callback": "sanyTheoremAction_8a25b1b1"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "ebf51e06d90b7eed33ce11e3ea932fbb30a1b03bf538d13759807c855d670294"
+      },
+      "callback": "sanyTheoremAction_ebf51e06"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "ae765678942fd3618a1784563f8d42b08df54856195c236f2c66e8a8b1426033"
+      },
+      "callback": "sanyTheoremAction_ae765678"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Theorem",
+        "sha256": "111830c7a043ddbafd6e2f65685a1fc01930ff071dc14ed3c2f06231fc694f5a"
+      },
+      "callback": "sanyTheoremPred_111830c7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Theorem",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Theorem",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "068bd727773631ec98d8d0d8d106b2d967d5f8d7c61c389bf342cc4cfd02c320"
+      },
+      "callback": "sanyTheoremAction_068bd727"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Theorem",
+        "sha256": "a2a3c6e4f04b429c1662679426138b86953d3b32d9b1960d021526de05cbae80"
+      },
+      "callback": "sanyTheoremPred_a2a3c6e4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Theorem",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Theorem",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "752bb3b6ad876e08346568f49895f15bb3b0b6da496cfc8d938d965a47a920fd"
+      },
+      "callback": "sanyTheoremAction_752bb3b6"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Theorem",
+        "sha256": "3b21752fdd381a34c0ec83ac500482c24c5c0779a34955f26d3958a40f75d9ef"
+      },
+      "callback": "sanyTheoremAction_3b21752f"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "UseOrHideOrBy",
+        "sha256": "90369d1f420764478e5006a4145a46b039a71f9d5028901063968acb62e27c5b"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "UseOrHideOrBy",
+        "sha256": "006e09e7e3d0051a3365575da419cf921714d76428436351916edd727ccb4078"
+      },
+      "callback": "sanyUseOrHideOrByDecl_006e09e7"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "0d1906edff0e110a902fb350faddc59cd66742064c74ff5545d25655cd8a1b55"
+      },
+      "callback": "sanyUseOrHideOrByAction_0d1906ed"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "75e57e8d8a5c496eb160ebe35c30b751441ab65491836cac11c0290c39ecc8f6"
+      },
+      "callback": "sanyUseOrHideOrByAction_75e57e8d"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "587fdd5cae909265f2c99da8b228c8bd0248f092c94857bc6b660c118a5533df"
+      },
+      "callback": "sanyUseOrHideOrByAction_587fdd5c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "0d1906edff0e110a902fb350faddc59cd66742064c74ff5545d25655cd8a1b55",
+        "occurrence": 1
+      },
+      "callback": "sanyUseOrHideOrByAction_0d1906ed_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "587fdd5cae909265f2c99da8b228c8bd0248f092c94857bc6b660c118a5533df",
+        "occurrence": 1
+      },
+      "callback": "sanyUseOrHideOrByAction_587fdd5c_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "0d1906edff0e110a902fb350faddc59cd66742064c74ff5545d25655cd8a1b55",
+        "occurrence": 2
+      },
+      "callback": "sanyUseOrHideOrByAction_0d1906ed_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 5
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "587fdd5cae909265f2c99da8b228c8bd0248f092c94857bc6b660c118a5533df",
+        "occurrence": 2
+      },
+      "callback": "sanyUseOrHideOrByAction_587fdd5c_3"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "b8bd63165307f230d33e6e45a5676441263fd39df017c158abbdc8c861324554"
+      },
+      "callback": "sanyUseOrHideOrByAction_b8bd6316"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 6
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "3dc4960f7f9e53c8aa136a5e20ac03cfc5da6927ee82f6fa3c9b7b5d49ee442f"
+      },
+      "callback": "sanyUseOrHideOrByAction_3dc4960f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "068bd727773631ec98d8d0d8d106b2d967d5f8d7c61c389bf342cc4cfd02c320"
+      },
+      "callback": "sanyUseOrHideOrByAction_068bd727"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f"
+      },
+      "callback": "sanyUseOrHideOrByAction_b8dc14e5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 7
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "565808f0ea923cf6714fe16e0e04dbb40f639f4c60cdce5054e7035baf592cc1"
+      },
+      "callback": "sanyUseOrHideOrByAction_565808f0"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 8
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "3351f8aa1ebd34f2fcc602dddbae4e7f5abf374288978ad77dc4fd1930d3b96d"
+      },
+      "callback": "sanyUseOrHideOrByAction_3351f8aa"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "068bd727773631ec98d8d0d8d106b2d967d5f8d7c61c389bf342cc4cfd02c320",
+        "occurrence": 1
+      },
+      "callback": "sanyUseOrHideOrByAction_068bd727_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f",
+        "occurrence": 1
+      },
+      "callback": "sanyUseOrHideOrByAction_b8dc14e5_2"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "0b8347d5f12bcf922bc11c5a7a8f170ba10773d175e96faa364ee63f50857b9d"
+      },
+      "callback": "sanyUseOrHideOrByAction_0b8347d5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 9
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "88316b10c7795128299c669fe0f1194449bea9f7d03afbf9a97e186663d774bc"
+      },
+      "callback": "sanyUseOrHideOrByAction_88316b10"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 10
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "2d20baad90ebfa8de7eb8feddcca8d81d860863d3e89178b9816d8c388401335"
+      },
+      "callback": "sanyUseOrHideOrByAction_2d20baad"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "068bd727773631ec98d8d0d8d106b2d967d5f8d7c61c389bf342cc4cfd02c320",
+        "occurrence": 2
+      },
+      "callback": "sanyUseOrHideOrByAction_068bd727_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f",
+        "occurrence": 2
+      },
+      "callback": "sanyUseOrHideOrByAction_b8dc14e5_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 11
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "73dc147308b8afc071ba71355ca718f4e05968d82f07e1686857ab01c5ce8aea"
+      },
+      "callback": "sanyUseOrHideOrByAction_73dc1473"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 12
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "3351f8aa1ebd34f2fcc602dddbae4e7f5abf374288978ad77dc4fd1930d3b96d",
+        "occurrence": 1
+      },
+      "callback": "sanyUseOrHideOrByAction_3351f8aa_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 6
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 6
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "068bd727773631ec98d8d0d8d106b2d967d5f8d7c61c389bf342cc4cfd02c320",
+        "occurrence": 3
+      },
+      "callback": "sanyUseOrHideOrByAction_068bd727_4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "UseOrHideOrBy",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 7
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "UseOrHideOrBy",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 7
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f",
+        "occurrence": 3
+      },
+      "callback": "sanyUseOrHideOrByAction_b8dc14e5_4"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "8553f48d45e3aed140bd7e38d18ca270c18fc25b243a7035ecc91958b1065025"
+      },
+      "callback": "sanyUseOrHideOrByAction_8553f48d"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "181e9a291dc7e2211757c36d40fffc2e1159d630842a3958305082455e7bc89f"
+      },
+      "callback": "sanyUseOrHideOrByAction_181e9a29"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "UseOrHideOrBy",
+        "sha256": "d1a2f1dbab57a4cfb0bdd7742354377858aa1e0f5ea0ff9cbc12ec9c0a42d444"
+      },
+      "callback": "sanyUseOrHideOrByAction_d1a2f1db"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "MaybeBound",
+        "sha256": "641c333d1c4beef8471723aa9e0788374eee09767e48347422c519076cf43bbb"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "MaybeBound",
+        "sha256": "986d9892bda609b3b1de5ffbc1980ff33174696b1c83b254ceb835425094d5f0"
+      },
+      "callback": "sanyMaybeBoundDecl_986d9892"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "MaybeBound",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "MaybeBound",
+        "sha256": "7778128c055dc44f6463b8ec9ea243cc6106f0770612cdd545fefd5558669e83"
+      },
+      "callback": "sanyMaybeBoundAction_7778128c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "MaybeBound",
+        "sha256": "da335817e2ae3e4eada59e9a511c61f979c0a78f3079fe870043e0c6c870083d"
+      },
+      "callback": "sanyMaybeBoundAssign_da335817"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "MaybeBound",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "MaybeBound",
+        "sha256": "0b561e4e4ee2610c9cd519768b8c4c4d112a3c49ba32d9dacb3a79e9a378ce9d"
+      },
+      "callback": "sanyMaybeBoundAction_0b561e4e"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "Proof",
+        "sha256": "812469853138653c9ad2bd24bf33a895ee990a96e939827150216d60c19f8071"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "Proof",
+        "sha256": "315fd04ac4947ada8dc0969618fe7983d12d803167860ac636917047c4237a1d"
+      },
+      "callback": "sanyProofDecl_315fd04a"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Proof",
+        "sha256": "7aee9bd4074dfdac2b697d13075db86def845209b593e5804e1f88a7238ba1fc"
+      },
+      "callback": "sanyProofPred_7aee9bd4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Proof",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "512f26ada3c3d634ac3c6b12b7b33cb50bb0963c3f6d9924241619c84ec78ff2"
+      },
+      "target": "T0"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Proof",
+        "sha256": "5f2b039f688fb4437206a8b3eb5e9a544f49ffa5b1ec8fba571a1cf70366a47b"
+      },
+      "callback": "sanyProofAction_5f2b039f"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Proof",
+        "sha256": "587fdd5cae909265f2c99da8b228c8bd0248f092c94857bc6b660c118a5533df"
+      },
+      "callback": "sanyProofAction_587fdd5c"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Proof",
+        "sha256": "10bd9865a369ff4978d83133b71f213e0ace584f3ec80e55912476ddff6c1d6d"
+      },
+      "callback": "sanyProofPred_10bd9865"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Proof",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Proof",
+        "sha256": "f96ea6689a81740452df82a6b366723af3ed60012ee6f8546e84548c83bcd230"
+      },
+      "callback": "sanyProofAction_f96ea668"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Proof",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Proof",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Proof",
+        "sha256": "766845fc6dc4f7be20aebcb15c22a2b0605ff9ed462eee2b8c50a6d7d8f3018b"
+      },
+      "callback": "sanyProofAction_766845fc"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Proof",
+        "sha256": "790abdb8932f2948d44e19984e7253be3adb1d79749148776e18fe1932d5eb7a"
+      },
+      "callback": "sanyProofAction_790abdb8"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "AssumeProve",
+        "sha256": "f1a5e8e0410815a95cd36126e749a4dae77abe22472494b1e6b69603569b932a"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "AssumeProve",
+        "sha256": "9756b1f23fac90ef5ec97c59155054e30d26d593238021ff3cd342cb37d83e7b"
+      },
+      "callback": "sanyAssumeProveDecl_9756b1f2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "c336d77b4240bd7cf47618d20190a21e5fc884e1833dc824a3da27dbb1b6bd19"
+      },
+      "callback": "sanyAssumeProveAction_c336d77b"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "e06f3eda77f3f6bf547c760a6b84d23e7868effc30229190a2bb2a3a8da80993"
+      },
+      "callback": "sanyAssumeProveAction_e06f3eda"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f"
+      },
+      "callback": "sanyAssumeProveAction_b8dc14e5"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "fa9c1ddd3f3037b0bffd0ab6da69502366a04e67cd6d2a06fa1f42ba690ce659"
+      },
+      "callback": "sanyAssumeProveAction_fa9c1ddd"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "a6d08d1a209dbc38cc3d74265352e635a1bcbff29dfe239e0ecad865a02b31f5"
+      },
+      "callback": "sanyAssumeProveAction_a6d08d1a"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "AssumeProve",
+        "sha256": "971a1d882cd232443833e04b09378cd3f19f9cae1bb7c5e74a2e1767152641f7"
+      },
+      "callback": "sanyAssumeProvePred_971a1d88"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "257c1be96ae69f4b01c2c69bdb6d78605f59175819fb007d0bf245bf48444c4a"
+      },
+      "callback": "sanyAssumeProveAction_257c1be9"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "18597ea632d68c6dd791265c1102323464fcdf436622512a625f74f409cb2860"
+      },
+      "callback": "sanyAssumeProveAction_18597ea6"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "a6d08d1a209dbc38cc3d74265352e635a1bcbff29dfe239e0ecad865a02b31f5",
+        "occurrence": 1
+      },
+      "callback": "sanyAssumeProveAction_a6d08d1a_2"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "AssumeProve",
+        "sha256": "e857ba8a89a0129df5b3d2b87d19a5a0ba67ec39add52ea66354d939ecdd8b6b"
+      },
+      "callback": "sanyAssumeProvePred_e857ba8a"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 6
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 6
+      }
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 7
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 7
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "18597ea632d68c6dd791265c1102323464fcdf436622512a625f74f409cb2860",
+        "occurrence": 1
+      },
+      "callback": "sanyAssumeProveAction_18597ea6_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 5
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "e7d06a146fece67c02ecebc9d8c8b188c6b753180c03f61c94c260d1493390e9"
+      },
+      "callback": "sanyAssumeProveAction_e7d06a14"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "AssumeProve",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 8
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "AssumeProve",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 8
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "3f75ef2347f5790b7f781396bf250f659ccc22166924a84504b35913e9b3bcdc"
+      },
+      "callback": "sanyAssumeProveAction_3f75ef23"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "AssumeProve",
+        "sha256": "86ddb86ff56d3711748f66c7ffc830bff6df9609ab5241a534bd35ce31c087f5"
+      },
+      "callback": "sanyAssumeProveAction_86ddb86f"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "QEDStep",
+        "sha256": "bf755c56ac7c829a41cec703757d3ffa054ca51693a763f9978d5ffe015a1e7b"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "QEDStep",
+        "sha256": "5218fa1495f3a22ef173fe43170af7916f3524868a76287533be25bfa432a2b5"
+      },
+      "callback": "sanyQEDStepDecl_5218fa14"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QEDStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "QEDStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QEDStep",
+        "sha256": "81459c5dba991225a9472a276bfaba58c8915db5b1976007c9759847eacb47ae"
+      },
+      "callback": "sanyQEDStepAction_81459c5d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QEDStep",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QEDStep",
+        "sha256": "824619976982356fb4d71b5a9dec8e728b11a019e253f71e74cf07ab52c7f118"
+      },
+      "callback": "sanyQEDStepAction_82461997"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "QEDStep",
+        "sha256": "a2a3c6e4f04b429c1662679426138b86953d3b32d9b1960d021526de05cbae80"
+      },
+      "callback": "sanyQEDStepPred_a2a3c6e4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "QEDStep",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "QEDStep",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QEDStep",
+        "sha256": "752bb3b6ad876e08346568f49895f15bb3b0b6da496cfc8d938d965a47a920fd"
+      },
+      "callback": "sanyQEDStepAction_752bb3b6"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "QEDStep",
+        "sha256": "8b994dc03622308a60017cc35ba3e6c2c229ebda3f9f76807afc1c440b1697a7"
+      },
+      "callback": "sanyQEDStepAction_8b994dc0"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "Step",
+        "sha256": "98bd05b07d9ea3c0e7cc50c3733e66b612d6dd9d95c82994087f763c830545c2"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "Step",
+        "sha256": "02087b1d09aa62a67887f50162cb3f48ab98aa155183bb0fc7faefd4245d7669"
+      },
+      "callback": "sanyStepDecl_02087b1d"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "6533590db46cef1f20989706ed5c2f84d8e011de2a50a9ce37ba4ce555a1b349"
+      },
+      "callback": "sanyStepAction_6533590d"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Step",
+        "sha256": "65861a2cb1d21f1d11b858cfa00faa1dd45a4f973f56ae9744770841c2ce67d1"
+      },
+      "callback": "sanyStepPred_65861a2c"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d6d7e522eceb1f6d80b4c27edbd3bd32864eeaeddfebfe8822c70de53d46388b"
+      },
+      "callback": "sanyStepAction_d6d7e522"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Step",
+        "sha256": "d412d0fba495de170dd4c5ba1e5b225be8965b5c6eff1f9bcf485455f3b1d236"
+      },
+      "callback": "sanyStepPred_d412d0fb"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d6d7e522eceb1f6d80b4c27edbd3bd32864eeaeddfebfe8822c70de53d46388b",
+        "occurrence": 1
+      },
+      "callback": "sanyStepAction_d6d7e522_2"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Step",
+        "sha256": "fe7def294790b8c99dc20bef3d77ab5dbc903aa038fa69fb6fe897a28bbd18b1"
+      },
+      "callback": "sanyStepPred_fe7def29"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d6d7e522eceb1f6d80b4c27edbd3bd32864eeaeddfebfe8822c70de53d46388b",
+        "occurrence": 2
+      },
+      "callback": "sanyStepAction_d6d7e522_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d6d7e522eceb1f6d80b4c27edbd3bd32864eeaeddfebfe8822c70de53d46388b",
+        "occurrence": 3
+      },
+      "callback": "sanyStepAction_d6d7e522_4"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d6d7e522eceb1f6d80b4c27edbd3bd32864eeaeddfebfe8822c70de53d46388b",
+        "occurrence": 4
+      },
+      "callback": "sanyStepAction_d6d7e522_5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 6
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d6d7e522eceb1f6d80b4c27edbd3bd32864eeaeddfebfe8822c70de53d46388b",
+        "occurrence": 5
+      },
+      "callback": "sanyStepAction_d6d7e522_6"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 6
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 7
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "8c4ea6029406d24598f3ce5ffc1e17ed975d55a4a194186ea334633869fe7b89"
+      },
+      "callback": "sanyStepAction_8c4ea602"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 7
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 8
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "8c4ea6029406d24598f3ce5ffc1e17ed975d55a4a194186ea334633869fe7b89",
+        "occurrence": 1
+      },
+      "callback": "sanyStepAction_8c4ea602_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 8
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 9
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "d83fb21fbd0abec27d8cf20df81c6d1c4fea49cc1ab484ad6f7205b58b82a3de"
+      },
+      "callback": "sanyStepAction_d83fb21f"
+    },
+    {
+      "region": {
+        "role": "predicate",
+        "production": "Step",
+        "sha256": "a2a3c6e4f04b429c1662679426138b86953d3b32d9b1960d021526de05cbae80"
+      },
+      "callback": "sanyStepPred_a2a3c6e4"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "7d6f15112a2fe7ba6eceec51839a4b0016e53998e71570fe76fe137b0a39b03b"
+      },
+      "callback": "sanyStepAction_7d6f1511"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "Step",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 9
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "Step",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 10
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "752bb3b6ad876e08346568f49895f15bb3b0b6da496cfc8d938d965a47a920fd"
+      },
+      "callback": "sanyStepAction_752bb3b6"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "Step",
+        "sha256": "0caa0830382a7ff77d30a00a1062ff5afcffcf7d3b7fb2287a76abbdda62c418"
+      },
+      "callback": "sanyStepAction_0caa0830"
+    },
+    {
+      "region": {
+        "role": "signature",
+        "production": "NewSymb",
+        "sha256": "b1ec634851a94c89a11fbd1729d7d0b2b805d23f58e7af1b688b31888cd673b8"
+      }
+    },
+    {
+      "region": {
+        "role": "declarations",
+        "production": "NewSymb",
+        "sha256": "ae20c5ea897f5a9a6ca7dbdf2383b8a5100ccb0646802de6969316cf49dd2222"
+      },
+      "callback": "sanyNewSymbDecl_ae20c5ea"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "e06f3eda77f3f6bf547c760a6b84d23e7868effc30229190a2bb2a3a8da80993"
+      },
+      "callback": "sanyNewSymbAction_e06f3eda"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 1
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "e06f3eda77f3f6bf547c760a6b84d23e7868effc30229190a2bb2a3a8da80993",
+        "occurrence": 1
+      },
+      "callback": "sanyNewSymbAction_e06f3eda_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 2
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "e06f3eda77f3f6bf547c760a6b84d23e7868effc30229190a2bb2a3a8da80993",
+        "occurrence": 2
+      },
+      "callback": "sanyNewSymbAction_e06f3eda_3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 3
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "e06f3eda77f3f6bf547c760a6b84d23e7868effc30229190a2bb2a3a8da80993",
+        "occurrence": 3
+      },
+      "callback": "sanyNewSymbAction_e06f3eda_4"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "c50d7453e687bcdf19d1856e8e4ebdd0215613c5e5996aaeecacdfb934a6eb2d"
+      },
+      "callback": "sanyNewSymbAction_c50d7453"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2"
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NewSymb",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d"
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "f1bda00b19e73d71b105196b38e5ae74124072ef8d5cb9960f521024413c0058"
+      },
+      "callback": "sanyNewSymbAction_f1bda00b"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 4
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "7a35e3e991ee52bceb741989e60b874750643c775c8b396f124e54a1bfacd0ec"
+      },
+      "callback": "sanyNewSymbAction_7a35e3e9"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 1
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NewSymb",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 1
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "c7efbcfe11044cd396d02723b9db312d663f6fdd4409064405de58fa50cec64b"
+      },
+      "callback": "sanyNewSymbAction_c7efbcfe"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 2
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NewSymb",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 2
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "c7efbcfe11044cd396d02723b9db312d663f6fdd4409064405de58fa50cec64b",
+        "occurrence": 1
+      },
+      "callback": "sanyNewSymbAction_c7efbcfe_2"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 5
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "58951fa3770304bb4636a286a552858ad2d3fe486796b95903bafaacce2d197c"
+      },
+      "callback": "sanyNewSymbAction_58951fa3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 6
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "ffa72405995e2bae3878dbe9d58b905cf884410081f6a94ced8c2fea154f6cdc"
+      },
+      "callback": "sanyNewSymbAction_ffa72405"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 3
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NewSymb",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 3
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "7c987f79152c2c41102527778df764035c744aaa39be4910273234693b1d6467"
+      },
+      "callback": "sanyNewSymbAction_7c987f79"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 7
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "943246b3d90a6af8c62e42e89c0d9e628f92ce9a64c564895e793c8cde36e990"
+      },
+      "callback": "sanyNewSymbAction_943246b3"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 8
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 9
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+        "occurrence": 10
+      },
+      "target": "T"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "2d7964b193e969192c71d989391450099333c38e1ff064280e3c1fc275f98bf5"
+      },
+      "callback": "sanyNewSymbAction_2d7964b1"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 4
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NewSymb",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 4
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f"
+      },
+      "callback": "sanyNewSymbAction_b8dc14e5"
+    },
+    {
+      "region": {
+        "role": "assignment",
+        "production": "NewSymb",
+        "sha256": "193d984cc43c234ce581f221496f1965ff3be1a7f416f8ea6ed83e7b96a132a2",
+        "occurrence": 5
+      },
+      "target": "Tn"
+    },
+    {
+      "region": {
+        "role": "arguments",
+        "production": "NewSymb",
+        "sha256": "2e38e77b22c314a449e91fafed92a43826ac6aa403ae6a8acb6cf58239fbaf5d",
+        "occurrence": 5
+      }
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "b8dc14e5b4d1c88e399e28eb3e6da481f4cb242f08dbd180c5a46f512443f22f",
+        "occurrence": 1
+      },
+      "callback": "sanyNewSymbAction_b8dc14e5_2"
+    },
+    {
+      "region": {
+        "role": "action",
+        "production": "NewSymb",
+        "sha256": "ccc306db68b47788b25cd6a566104fe33022898a16239603a03adebef697b4ab"
+      },
+      "callback": "sanyNewSymbAction_ccc306db"
+    }
+  ]
+}

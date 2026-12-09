@@ -1,0 +1,3298 @@
+{
+  "grammar_sha256": "5d283fb6b1f4b94e52ae5e291dbb923c2b52dd67accdad4aa00343607140040a",
+  "parser_source_sha256": "4efaf6aebafe635854c3be6d1a2237d656daeeb250c2dcd507259e4c0c7e185e",
+  "productions": [
+    {
+      "production": {
+        "name": "PrefixOpToken",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*lexer.Token",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PrefixOpToken",
+        "sha256": "d50ff3b4dbd57116238ce44d795d34995d4d90b5476fe5770af7a166fadd2354"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PrefixOpToken",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "NEPrefixOpToken",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*lexer.Token",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "NEPrefixOpToken",
+        "sha256": "97570c173fa36b61ef59c7ad28a41bd8cc6fd1d5f986bbc666c00f0a562ef5af"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "NEPrefixOpToken",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "InfixOpToken",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*lexer.Token",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "InfixOpToken",
+        "sha256": "e2c30b87691c6069411d7d223543f202557fb227d3b83ac97c2666996c0ec7d9"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "InfixOpToken",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "PostfixOpToken",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*lexer.Token",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PostfixOpToken",
+        "sha256": "7e793ff95dc2e9f947ae46d0f071088d653a838ea30d57062be08b285d20d7f7"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PostfixOpToken",
+        "sha256": "e7ca9a7a79ebf1d2a450ea5789f2bde9c211ddeb63fc29dfc3d4995332db6c93"
+      }
+    },
+    {
+      "production": {
+        "name": "CompilationUnit",
+        "fields": [
+          {
+            "name": "TempASTN",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tempASTN"
+          },
+          {
+            "name": "State",
+            "type": "*SANYState",
+            "role": "local"
+          },
+          {
+            "name": "Logger",
+            "type": "SANYLogger",
+            "role": "local"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "CompilationUnit",
+        "sha256": "1835aaff909bf9ef8e2f79d14da281b0b79f7d5c21e91a77b03024a3b0419299"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "CompilationUnit",
+        "sha256": "562ce8253a7a389b1d813b0573b8716bfd2da3fecb5c638c97281e7f0f92f2f3"
+      }
+    },
+    {
+      "production": {
+        "name": "Prelude",
+        "fields": []
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Prelude",
+        "sha256": "6b8ac1f3d56d98e4ae2752995e37a9bbf18c3c4864a7e02de23bfecc0e2baf7b"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Prelude",
+        "sha256": "257c1be96ae69f4b01c2c69bdb6d78605f59175819fb007d0bf245bf48444c4a"
+      }
+    },
+    {
+      "production": {
+        "name": "Module",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "LSTN",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "lSTN"
+          },
+          {
+            "name": "StackLevel",
+            "type": "int32",
+            "role": "local",
+            "java_name": "stackLevel"
+          },
+          {
+            "name": "Pop",
+            "type": "any",
+            "role": "local",
+            "java_name": "pop"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Module",
+        "sha256": "ec29ba0d4c4f07575a7f49f4f7271aa147e012fb7f594df3d7f73cfcd0b5b1ca"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Module",
+        "sha256": "2dfa9a83b8d2a49c3d4de688d8215737d43203392365bf9adfae94b074bfe81f"
+      }
+    },
+    {
+      "production": {
+        "name": "BeginModule",
+        "fields": [
+          {
+            "name": "LSTN",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "lSTN"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "BeginModule",
+        "sha256": "c739af0f71e608993aba7f50188e2693588a6851c700641e00862504a646c523"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "BeginModule",
+        "sha256": "b37271e940902c350cd29f427289246f5601dc1b4a9a6d2f1086d5b0f2af7d71"
+      }
+    },
+    {
+      "production": {
+        "name": "EndModule",
+        "fields": [
+          {
+            "name": "LSTN",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "lSTN"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "EndModule",
+        "sha256": "bba725ed77644d1a70d54860d4db0fbe59e274b7ec18f2d8851860e633b87da7"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "EndModule",
+        "sha256": "753cb6d1358efc353c7e8e123e10e84dd8921fc391c351ee4f72c959085fa95c"
+      }
+    },
+    {
+      "production": {
+        "name": "Extends",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Extends",
+        "sha256": "985860a6e0a3eaa86839e44512f2555193842fc02278ad065bdcb8359f2f60c0"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Extends",
+        "sha256": "332e1a8871c2ece127e0443b25fd7118b5ba9955868285a6bc8be81d8fff6ca3"
+      }
+    },
+    {
+      "production": {
+        "name": "Body",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Body",
+        "sha256": "f22baa8a41a4fafa57c67a44758c867c9f81c4101678fd729a3cfa5561ce5e5f"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Body",
+        "sha256": "9f6a74a47d38d2f84e71ad2c031ea4599aef9332b24aa47f30125261b645ac57"
+      }
+    },
+    {
+      "production": {
+        "name": "VariableDeclaration",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "LSTN",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "lSTN"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "VariableDeclaration",
+        "sha256": "b08f48efafeef7604e787e824849926eb7adb0167e009603c18b1527769ffcbf"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "VariableDeclaration",
+        "sha256": "8ee3ab288f31ab90db580ae8268bdcbb97a33f532832b5281407fbb164f2a56d"
+      }
+    },
+    {
+      "production": {
+        "name": "ParamDeclaration",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ParamDeclaration",
+        "sha256": "5a99c633228b939512ffa216508b8330185cfc0082ff221d2ef97bc54436568b"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ParamDeclaration",
+        "sha256": "96cd77f0c337d09331cd864ceeee0abe3fbaa72a93d60c0361cb10cc7fd7ca5d"
+      }
+    },
+    {
+      "production": {
+        "name": "ParamSubDecl",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "U",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "u"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ParamSubDecl",
+        "sha256": "27c18f92a1540686965d3c7950f7d601bdda438c40310a936694c91f95ca8235"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ParamSubDecl",
+        "sha256": "76667004a3407edb3d80cc42252a6a555dcb67e29a5f6d4c9084aeda733728e0"
+      }
+    },
+    {
+      "production": {
+        "name": "Recursive",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Recursive",
+        "sha256": "5458b020a62e07653614b5a861b4ca2a025e5b2efc3ca169b1dea7defec39c1c"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Recursive",
+        "sha256": "8bf657262536714b82ed49ea15c61807537c2096ab6b91e3a4467d300584d2df"
+      }
+    },
+    {
+      "production": {
+        "name": "ConstantDeclarationItems",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ConstantDeclarationItems",
+        "sha256": "3dee92d8059739e90c2b5d54c404ed85579a05d93cb472e1f5a8913c1e0edaab"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ConstantDeclarationItems",
+        "sha256": "1a38be4f419f02ebc82805f673361dbb410892d7d9af490529becba8acfe5de2"
+      }
+    },
+    {
+      "production": {
+        "name": "OperatorOrFunctionDefinition",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Zn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "N",
+            "type": "*UniqueString",
+            "role": "local",
+            "java_name": "n"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OperatorOrFunctionDefinition",
+        "sha256": "435ebe40986370ba3a5fdf5b27ed5516bad905e72245dee2fa83adb2f404017e"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OperatorOrFunctionDefinition",
+        "sha256": "7a760abcb1f2794aa2b8a0cbcff370d4e0d2c0b689bbd59914e6990ee5459471"
+      }
+    },
+    {
+      "production": {
+        "name": "IdentifierTuple",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Hn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "hn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "IdentifierTuple",
+        "sha256": "a675be4367c2aac4435a00f1531291334eaa590c918d75851d04f940053dd2a9"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "IdentifierTuple",
+        "sha256": "b8006f1393d66fdd5997a8ba818d76790b7b19ab30f339bd26145f6d0e798f1c"
+      }
+    },
+    {
+      "production": {
+        "name": "IdentLHS",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "IdentLHS",
+        "sha256": "b5698e5399eee015e081a7fb9238b3536e497f897d9efd01fa627eccfc6f6a73"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "IdentLHS",
+        "sha256": "cc4367f3c6807cc64596cc729a66c75d5c9de88e7d13418de98dcd091f370797"
+      }
+    },
+    {
+      "production": {
+        "name": "PrefixLHS",
+        "fields": [
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PrefixLHS",
+        "sha256": "a0bbb26bd98feff77a948a85d476a0904b96a62a30a0be9fc693998cdccfbecb"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PrefixLHS",
+        "sha256": "7f36593fcd116db9ab168f75529ea0d88796db32849b8af6dec288f1c4af1a19"
+      }
+    },
+    {
+      "production": {
+        "name": "InfixLHS",
+        "fields": [
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "InfixLHS",
+        "sha256": "2d72ea6c3cbb46f3172293d744829935a93786d55a96d41fe632f81347c17c53"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "InfixLHS",
+        "sha256": "3561a34635fa94d94cab110dc9f5777130ea166660a68adb97a4a00bd9fb21c2"
+      }
+    },
+    {
+      "production": {
+        "name": "PostfixLHS",
+        "fields": [
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PostfixLHS",
+        "sha256": "e89203dda15c06809c7663f3e4814ecc7f769982160b9d62e100109b499d69c7"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PostfixLHS",
+        "sha256": "e3961a94a2d5bb054586666d20bf09a669b32629714cab71be870dff8e404a30"
+      }
+    },
+    {
+      "production": {
+        "name": "IdentDecl",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "IdentDecl",
+        "sha256": "45a3e87dc2863a1cd1db583556231bae3f871679eee8c843376b090643cbe195"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "IdentDecl",
+        "sha256": "7967f3d2785f87171840f2cd3ef77e74a4f6cf16dcb6ff524b270b7abb6895f6"
+      }
+    },
+    {
+      "production": {
+        "name": "SomeFixDecl",
+        "fields": [
+          {
+            "name": "LocalASTN",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "localASTN"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "N",
+            "type": "*UniqueString",
+            "role": "local",
+            "java_name": "n"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "SomeFixDecl",
+        "sha256": "6fca46a5e4261149d8e9e75ae617923d2f81b976d963333f978756f386132fc7"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "SomeFixDecl",
+        "sha256": "a3228aa63afb59dfe70a3f4a65246d57c40f7a24049012237c5db3c02acee4d0"
+      }
+    },
+    {
+      "production": {
+        "name": "Instance",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Zn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Instance",
+        "sha256": "dbe9bdc1144662db01f12f1be613bfd6bf32dd642edab6c859a3d9a6befd6f25"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Instance",
+        "sha256": "ab58e5549a36d146b19dd422a2ac0976bb5c60605a1c488db55fff5e59bf33d4"
+      }
+    },
+    {
+      "production": {
+        "name": "Instantiation",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Instantiation",
+        "sha256": "827bb4f345a25fdfcbbdcb0d6431adbd1b9ef767613dcb2f7341223ce20b91d3"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Instantiation",
+        "sha256": "a2c2b14bb6c0b040dd993e16a4865bf8868cd9ff21c6dff8475d5246de23ee66"
+      }
+    },
+    {
+      "production": {
+        "name": "Substitution",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "N",
+            "type": "*UniqueString",
+            "role": "local",
+            "java_name": "n"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Substitution",
+        "sha256": "05f2852f3023894b65614c64cc65bc62b3758156556b43ca774c347334734eaa"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Substitution",
+        "sha256": "347232b0cc7f5a067b09cb91704089a4ef5d37922c710ff467a1a764ec6b2c27"
+      }
+    },
+    {
+      "production": {
+        "name": "PrefixOp",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PrefixOp",
+        "sha256": "fc8bc326463ea938b6d7d01e41ae3eb2a8e70f20e2c0e23eabfd7cb2d2d3a3bc"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PrefixOp",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "NonExpPrefixOp",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "NonExpPrefixOp",
+        "sha256": "77c0eab16f1808cc46dca89759724e242c2c307bee53d988c0c23d363c53cdf4"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "NonExpPrefixOp",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "InfixOp",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "InfixOp",
+        "sha256": "918e3be9951793d1300e58d05effd1d74494000df09c58abed319f707a12b539"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "InfixOp",
+        "sha256": "667e6431a79f20a13ac7b73fcece72308e5a5763ecde832e31d5b770f48c49d6"
+      }
+    },
+    {
+      "production": {
+        "name": "PostfixOp",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PostfixOp",
+        "sha256": "c672e9fcc4b966d785ca695b0dbb8880ba44c7fe6ba6f7aa85e912e9604e719f"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PostfixOp",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "Identifier",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Identifier",
+        "sha256": "b86eb4115517e6befb0e4d1c231bd81b3f810aaa76ce1330c1f1e497f8ac2dfd"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Identifier",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "ExprIdentifier",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ExprIdentifier",
+        "sha256": "69aeb04577f17950b62c0f04484140b0dff3214c23565857d19bdc3c42ec9f28"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ExprIdentifier",
+        "sha256": "50e308dd82a2af80a01e3e17367acd143c7ce3a108de1d5372e7de7d31939698"
+      }
+    },
+    {
+      "production": {
+        "name": "Assumption",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Zn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Assumption",
+        "sha256": "6aaba5405671470c31ed036f91cfc2489c21d73549467c849a2c52f3e2def3cf"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Assumption",
+        "sha256": "a2ab7aefd9b95f14c080c8e67acabf64789e7499ec414e88f503480ca9303f9e"
+      }
+    },
+    {
+      "production": {
+        "name": "AssumeProve",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "AssumeProve",
+        "sha256": "f1a5e8e0410815a95cd36126e749a4dae77abe22472494b1e6b69603569b932a"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "AssumeProve",
+        "sha256": "9756b1f23fac90ef5ec97c59155054e30d26d593238021ff3cd342cb37d83e7b"
+      }
+    },
+    {
+      "production": {
+        "name": "NewSymb",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "HasArgs",
+            "type": "bool",
+            "role": "local",
+            "java_name": "hasArgs"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "NewSymb",
+        "sha256": "b1ec634851a94c89a11fbd1729d7d0b2b805d23f58e7af1b688b31888cd673b8"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "NewSymb",
+        "sha256": "ae20c5ea897f5a9a6ca7dbdf2383b8a5100ccb0646802de6969316cf49dd2222"
+      }
+    },
+    {
+      "production": {
+        "name": "MaybeBound",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "MaybeBound",
+        "sha256": "641c333d1c4beef8471723aa9e0788374eee09767e48347422c519076cf43bbb"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "MaybeBound",
+        "sha256": "986d9892bda609b3b1de5ffbc1980ff33174696b1c83b254ceb835425094d5f0"
+      }
+    },
+    {
+      "production": {
+        "name": "Theorem",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Theorem",
+        "sha256": "c1c1a50dbe6c8a5e3e5a3e82b86eace6246b1dedfad2e2afac05801212d75038"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Theorem",
+        "sha256": "0cb5c52ef6237307890ebf5e34fadfd759162f85264e430eea4c9a94debfcfe0"
+      }
+    },
+    {
+      "production": {
+        "name": "Proof",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "T0",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t0"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Proof",
+        "sha256": "812469853138653c9ad2bd24bf33a895ee990a96e939827150216d60c19f8071"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Proof",
+        "sha256": "315fd04ac4947ada8dc0969618fe7983d12d803167860ac636917047c4237a1d"
+      }
+    },
+    {
+      "production": {
+        "name": "UseOrHideOrBy",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "UseOrHideOrBy",
+        "sha256": "90369d1f420764478e5006a4145a46b039a71f9d5028901063968acb62e27c5b"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "UseOrHideOrBy",
+        "sha256": "006e09e7e3d0051a3365575da419cf921714d76428436351916edd727ccb4078"
+      }
+    },
+    {
+      "production": {
+        "name": "StepStartToken",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*lexer.Token",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "StepStartToken",
+        "sha256": "61c0aed7ccda3a810a956502dad576d6a2f600ff6338df1cdb2a35a59c9b5d7a"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "StepStartToken",
+        "sha256": "9745cc5447982ca1915cf6219440a577fecb32542da4e99fb9ea043d74557aac"
+      }
+    },
+    {
+      "production": {
+        "name": "QEDStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "Level",
+            "type": "int32",
+            "role": "local",
+            "java_name": "level"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "QEDStep",
+        "sha256": "bf755c56ac7c829a41cec703757d3ffa054ca51693a763f9978d5ffe015a1e7b"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "QEDStep",
+        "sha256": "5218fa1495f3a22ef173fe43170af7916f3524868a76287533be25bfa432a2b5"
+      }
+    },
+    {
+      "production": {
+        "name": "Step",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "MayHaveProof",
+            "type": "bool",
+            "role": "local",
+            "java_name": "mayHaveProof"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Step",
+        "sha256": "98bd05b07d9ea3c0e7cc50c3733e66b612d6dd9d95c82994087f763c830545c2"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Step",
+        "sha256": "02087b1d09aa62a67887f50162cb3f48ab98aa155183bb0fc7faefd4245d7669"
+      }
+    },
+    {
+      "production": {
+        "name": "DefStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "DefStep",
+        "sha256": "cdc56c9d083be8ad7a3715643c35984e8dc5e2858f0c0f92f1543a6a36e5f19d"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "DefStep",
+        "sha256": "0d8f624f943d5e59a6a87862a2c5fb4474867e49b52c9387f281140436771983"
+      }
+    },
+    {
+      "production": {
+        "name": "HaveStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "HaveStep",
+        "sha256": "921ec50308cc9ed3dc282fe9af189ef2ba8225012505233ad60696021dd176cf"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "HaveStep",
+        "sha256": "68515cda340630f6a6d65547d2bd6def0110e6841e85715a9e060d1f4bbcfa71"
+      }
+    },
+    {
+      "production": {
+        "name": "TakeStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "TakeStep",
+        "sha256": "0cd1bb5ce049cf8e020eb92dc5bfb82577c2389359d0f2ead7caec451c18b6ed"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "TakeStep",
+        "sha256": "e7b47af8986159afb278214eed491d1cd865ef86815b3f7c915234b667b2e751"
+      }
+    },
+    {
+      "production": {
+        "name": "WitnessStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "WitnessStep",
+        "sha256": "d1fb4e2c8951991d5cddb5027631e8778f73107eebddd851eb97ddc1799d4d86"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "WitnessStep",
+        "sha256": "12d2ff619d05d2dba336c54cb0f65d6c1c268405b32ac66301dbfd62cc4fbb78"
+      }
+    },
+    {
+      "production": {
+        "name": "PickStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PickStep",
+        "sha256": "508baa6a0b020b7959d1777450d69ea22c3413c047ef0c98a63b0614167c0ef7"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PickStep",
+        "sha256": "458d4a72651ba6c80fc67e1d2903d97bfe8172a5919b2aa54bbda77797e539c9"
+      }
+    },
+    {
+      "production": {
+        "name": "CaseStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "CaseStep",
+        "sha256": "ad89422f587b56a18c46c3112e0f213581faddc37d98f04298fd4855a44422e3"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "CaseStep",
+        "sha256": "7fedaac4f7dd664e1aec2216a0283be393a93b6031762edc13faa2def4b3319d"
+      }
+    },
+    {
+      "production": {
+        "name": "AssertStep",
+        "fields": [
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "AssertStep",
+        "sha256": "673c5080c7d537e7e1058ee92bc3879c489b32d31c502c7fd414d4aabf5e65fb"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "AssertStep",
+        "sha256": "6637fcf03e5a58e8b281aa7357bbb6c5b817bb2b29817ac2700cba3b6e0e8ca1"
+      }
+    },
+    {
+      "production": {
+        "name": "ParenthesesExpression",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ParenthesesExpression",
+        "sha256": "a96ce01232483bd8a39a41a608ab06ad6142f32a39e5926c60441c4bdddd4dad"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ParenthesesExpression",
+        "sha256": "2a1cf356774ebef9ac5237ee1b9701ee15551cb926618727878474ab68f1c01c"
+      }
+    },
+    {
+      "production": {
+        "name": "OpenExpression",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OpenExpression",
+        "sha256": "9b7fe7a4b32ad0e683f9def61a741134b71387ea4605ebdcb73866682e80649d"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OpenExpression",
+        "sha256": "2a1cf356774ebef9ac5237ee1b9701ee15551cb926618727878474ab68f1c01c"
+      }
+    },
+    {
+      "production": {
+        "name": "String",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "String",
+        "sha256": "68d609fc2295f3a98a7cef75f00a3c77657bc2a362badf8039db8f5b070fa0d4"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "String",
+        "sha256": "8a6188f3925c272968d265167e61b4a68f41dada1bbfbfb72dc7c930e796e8fe"
+      }
+    },
+    {
+      "production": {
+        "name": "Number",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Sn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "sn"
+          },
+          {
+            "name": "T1",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t1"
+          },
+          {
+            "name": "T2",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t2"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Number",
+        "sha256": "80317fe6ed8cf0be393eb9845871f17888da93f52940cd284e3f666c2f0116eb"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Number",
+        "sha256": "f836460ed7b3e63b1e4b82db9d17c2e963a61ecd30efb9731b0eaa57ccaa3140"
+      }
+    },
+    {
+      "production": {
+        "name": "OpArgs",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OpArgs",
+        "sha256": "f671c8709c6ab0296fc6eebb51b0a7bd525ef115173419e939a041458d4d1412"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OpArgs",
+        "sha256": "93075f4c8463da058232601a56c98082beb15e4c4bae47c5e374c969b1326294"
+      }
+    },
+    {
+      "production": {
+        "name": "OpOrExpr",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OpOrExpr",
+        "sha256": "c754c1df7498c70d548eda49cf41581a5969805c737d0a5cdb91b7d60202ccfd"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OpOrExpr",
+        "sha256": "fdf8e5e4fce82d0af477d540a604d0992c57160bf0b16cd6762a7897c44cbeb2"
+      }
+    },
+    {
+      "production": {
+        "name": "OpSuite",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OpSuite",
+        "sha256": "d32446055fbab22e9a627191c5ff83bc0eb5db569a0eb227dc8c6f20f19509b6"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OpSuite",
+        "sha256": "391c103c3ef2add37943db5b45d8db358ca46bec814e6daddee4e8a2aa9b3bc1"
+      }
+    },
+    {
+      "production": {
+        "name": "ParenExpr",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ParenExpr",
+        "sha256": "31c2e8d8ce333eb122512ec2fe9e2bdd0c62bcb332a864d34c8c4ca511846882"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ParenExpr",
+        "sha256": "87b7c0cc720c41ca99adaa6ffbc67cb9d5142d44e104a9b7bc40aa6ae3f062cd"
+      }
+    },
+    {
+      "production": {
+        "name": "SomeQuant",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "SomeQuant",
+        "sha256": "c445c9e705acf4b38bf99ec0c30aa1d8ca1948da12c798bfd8143aeac135a36d"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "SomeQuant",
+        "sha256": "dc5e7afbdbdad108cea7176d5fb2182eae330b52bc1a9481c46611cac586cf10"
+      }
+    },
+    {
+      "production": {
+        "name": "SomeTQuant",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "SomeTQuant",
+        "sha256": "43f00b00e41254c6456a3f86118bb6d87e134ed234f070c63a46737876747046"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "SomeTQuant",
+        "sha256": "efea30eb3e48b94d940c5bba53869a30b9d762af90a4f3328da67550ac0a6731"
+      }
+    },
+    {
+      "production": {
+        "name": "QuantBound",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "QuantBound",
+        "sha256": "268280ef4aa51780462f9ec3e5591ed57678f8864e6ab6879c438f36998a6e51"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "QuantBound",
+        "sha256": "2e578f8f5f07a2ac5b7a1806ff79889724257b6d88c8dea75b5111825d5dde75"
+      }
+    },
+    {
+      "production": {
+        "name": "BraceCases",
+        "fields": [
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Tn_0",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn_0"
+          },
+          {
+            "name": "Tn_1",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn_1"
+          },
+          {
+            "name": "Tn_2",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn_2"
+          },
+          {
+            "name": "Htn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "htn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Te",
+            "type": "bool",
+            "role": "local",
+            "java_name": "te"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "BraceCases",
+        "sha256": "ce98d232fdd018a40990257cb783d80ff0b09ad36ff84bb5dc5e0db5f2395efe"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "BraceCases",
+        "sha256": "7d3af777fd014dd0df366ba1157b20f2da02187fa5843521f87855b6eb6be69f"
+      }
+    },
+    {
+      "production": {
+        "name": "SBracketCases",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "SBracketCases",
+        "sha256": "22a6cbfc35eb8f4d8f8482749f058cf73f0b440b73f4169870b77950bff2a97d"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "SBracketCases",
+        "sha256": "6207e1fccbcda562a89db513ac14307742018bd1cfbc210f277329bf46031f57"
+      }
+    },
+    {
+      "production": {
+        "name": "FieldVal",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "FieldVal",
+        "sha256": "ccd205373947fbede2f6b131872a28c5e4ed8f41ba03f90319365f4b00d0e666"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "FieldVal",
+        "sha256": "f946fd7e2caf62e7ad492b3c4f76ef9f9ce72e4e85ddd930ad4e72236375f207"
+      }
+    },
+    {
+      "production": {
+        "name": "FieldSet",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "FieldSet",
+        "sha256": "5243841230c17c31790e0b819c3a702add0ca8455b0d07b3b79899bf8e1a982a"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "FieldSet",
+        "sha256": "13333d7b808b2a576ef2df4f1a746723d0713d07ca0d1912c85f0d4b0fdb4102"
+      }
+    },
+    {
+      "production": {
+        "name": "ExceptSpec",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ExceptSpec",
+        "sha256": "c9cffd1b749bb6d7216ab197f8760a29b05b8303b1a615c92ac380b4bb8d342b"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ExceptSpec",
+        "sha256": "ac1e302122cd9a637eb06297c4568e06b6591830f4f070547eef79cf6087195a"
+      }
+    },
+    {
+      "production": {
+        "name": "ExceptComponent",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ExceptComponent",
+        "sha256": "83d1f56c313fd63b5c3934e9a1628a17134189413da1d6f6b9d5f6fae4c2087d"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ExceptComponent",
+        "sha256": "aaae514025767aa1cd15263374a8e69eca58b2a8e4e7c2645c36ea6fccbfbebe"
+      }
+    },
+    {
+      "production": {
+        "name": "TupleOrAction",
+        "fields": [
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "TupleOrAction",
+        "sha256": "477aae78de0909ddc40cc78f3e7a3e3b2ba342639a2527cde4c45f81d3aa0b67"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "TupleOrAction",
+        "sha256": "ab30f1d501d62f75b89851abf0dc74ec44930e31b549d5ce7812f4ae2c99a48a"
+      }
+    },
+    {
+      "production": {
+        "name": "NoOpExtension",
+        "fields": [
+          {
+            "name": "Tid",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tid"
+          },
+          {
+            "name": "Top",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "top"
+          },
+          {
+            "name": "Last",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "last"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "NoOpExtension",
+        "sha256": "2b994b668e0b9b5d1248c6d3363fa1146594b435059afccd739fd0dec7a85653"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "NoOpExtension",
+        "sha256": "12be6c3cc51f3c5c7bcdba102c9a62d1069c462adfd84f8c0ac462233c53f808"
+      }
+    },
+    {
+      "production": {
+        "name": "ReducedExpression",
+        "fields": [
+          {
+            "name": "Expr",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "expr"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ReducedExpression",
+        "sha256": "5995dfa7fd0fff9fa7be996fb036aa800798f46faacac2aec48a2927263d376c"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ReducedExpression",
+        "sha256": "3b6df0b99f8f2d32eadd3cbfdef70f721ada3f8b65358e93b3777a6cb2f80068"
+      }
+    },
+    {
+      "production": {
+        "name": "FairnessExpr",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Expr",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "expr"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "FairnessExpr",
+        "sha256": "942457a26f12e75051c9c72aa133959299fb31c1ca825bad9adb10c7724c8a29"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "FairnessExpr",
+        "sha256": "79b79e4fbfc9baa9d23893d5fe1d2971c3e94282ca83b1e19d1149d330657767"
+      }
+    },
+    {
+      "production": {
+        "name": "IfThenElse",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "IfThenElse",
+        "sha256": "ef0e068a5fbe323997df8d78ba81dffc2c1b90f707e85ca0327a0a85c7551d65"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "IfThenElse",
+        "sha256": "c5c2aa243107e7d5c4c9d3bd65e2e7fa9f0b04cccd862ed680e76620d79ed012"
+      }
+    },
+    {
+      "production": {
+        "name": "Case",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Case",
+        "sha256": "983cb8ae05733974433952d4a1ebfd133c2cca45160d877a06e62a21671c9de5"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Case",
+        "sha256": "3a5850665f1869d27b1c19201eeb564146dd5e8606bd124ab969b425d6a18080"
+      }
+    },
+    {
+      "production": {
+        "name": "CaseArm",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "CaseArm",
+        "sha256": "4fed7865b5b8c4a4095e3a60a77d23df6657f14ba243f5bda9f516a3aae62732"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "CaseArm",
+        "sha256": "2ad3b6f525a754d39e5bb08bf52bba93d6465e10448be6eeab6dac928cc2cec0"
+      }
+    },
+    {
+      "production": {
+        "name": "OtherArm",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OtherArm",
+        "sha256": "18778b4c280b6e8b56da162cff67c0d7578fc838ca752922e2fa55404789c8c4"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OtherArm",
+        "sha256": "b4932864ccec11598ec855f5cc060dce9a86fb4b1579235f51e8a704f1be2edd"
+      }
+    },
+    {
+      "production": {
+        "name": "LetIn",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "LetIn",
+        "sha256": "2edb45c9265fe695e0f93069db6343a4f19c6a1ee4c7c80355a6c489a9ecf216"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "LetIn",
+        "sha256": "8a4ae5ed1fb64dd42441e452c98d7fa338afc30ccd3f202a4d86a49070b3c0d3"
+      }
+    },
+    {
+      "production": {
+        "name": "LetDefinitions",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "LetDefinitions",
+        "sha256": "61c50c5d1f53dcd33076e981856a8e72d872bd1a8abb7267a476e91501acc736"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "LetDefinitions",
+        "sha256": "e1fb5ea1931d537e66e7aceddc52c629e1f5f05a669cf5925926bd1063cbb3c1"
+      }
+    },
+    {
+      "production": {
+        "name": "Junctions",
+        "fields": [
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Junctions",
+        "sha256": "dd1d8793152cbab4646101a9c4f7b03302b7179bf574048bf1f11affb21aefd1"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Junctions",
+        "sha256": "26b1681e325b376f77d00ab99cdc403a9908f81088f57c900b2b64433c8c494c"
+      }
+    },
+    {
+      "production": {
+        "name": "DisjList",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "DisjList",
+        "sha256": "a8bd6fa3d9b65cee4a4f06af8dc8f0ce404304697b5caf706d8a04fae5b7c278"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "DisjList",
+        "sha256": "2a1cf356774ebef9ac5237ee1b9701ee15551cb926618727878474ab68f1c01c"
+      }
+    },
+    {
+      "production": {
+        "name": "ConjList",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ConjList",
+        "sha256": "2817e09bf8fabbf4b5ae080bef7882303ba98ee55478b75bea2b980e67b9ea2d"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ConjList",
+        "sha256": "2a1cf356774ebef9ac5237ee1b9701ee15551cb926618727878474ab68f1c01c"
+      }
+    },
+    {
+      "production": {
+        "name": "JuncItem",
+        "fields": [
+          {
+            "name": "ItemKind",
+            "type": "int32",
+            "role": "parameter",
+            "java_name": "itemKind"
+          },
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "JuncItem",
+        "sha256": "d0793d491e53c3298b9c34c32501013f21d6ee1bc3a7557a33ba847eb51f4d19"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "JuncItem",
+        "sha256": "012a8485bb6289bec173150d732d5fe34361026f3f33f77d71e84965934a51ed"
+      }
+    },
+    {
+      "production": {
+        "name": "UnboundOrBoundChoose",
+        "fields": [
+          {
+            "name": "Zn",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "zn"
+          },
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "UnboundOrBoundChoose",
+        "sha256": "1243e0c79c8cf4f2391453ab40a7db17bea2530790e0bbccddef0bca9afacc72"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "UnboundOrBoundChoose",
+        "sha256": "b1c4e6c20efd5bf3eae3043b3eb00b38df3cb7023b81aba32009ca4383475813"
+      }
+    },
+    {
+      "production": {
+        "name": "Lambda",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Lambda",
+        "sha256": "35b6985b2a06c28e125d0f5b850b04337bb5b4be5b0664f153c9d0644363b19b"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Lambda",
+        "sha256": "cbbec37cdad589a06b052393b8b0fefde5f5709cb5531d1412c03e7bcfde8763"
+      }
+    },
+    {
+      "production": {
+        "name": "Expression",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Tn0",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn0"
+          },
+          {
+            "name": "Tn1",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn1"
+          },
+          {
+            "name": "Tn2",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn2"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "Expression",
+        "sha256": "d01a541c67a54e255478eee6ea5838c3bea62d95f790d8585dbaee465efa204e"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "Expression",
+        "sha256": "a2e92dd07638d62650d53ca1007cd2c3f71a5036273789f95d2b86b8fb7b28f5"
+      }
+    },
+    {
+      "production": {
+        "name": "ExtendableExpr",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Tn0",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn0"
+          },
+          {
+            "name": "Tn1",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn1"
+          },
+          {
+            "name": "Tn2",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn2"
+          },
+          {
+            "name": "Heirs",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "heirs"
+          },
+          {
+            "name": "Kind",
+            "type": "int32",
+            "role": "local",
+            "java_name": "kind"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "ExtendableExpr",
+        "sha256": "43e6a8cc84e3c8bc787feca17cc3050071d0d8d7858852db41a4b7a2d8c0ecad"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "ExtendableExpr",
+        "sha256": "fe1fe79676397087f0ded768cc87863fef114d8449705c5a4ea48ce52bc3de54"
+      }
+    },
+    {
+      "production": {
+        "name": "PrimitiveExp",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "Tn0",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn0"
+          },
+          {
+            "name": "Tn1",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn1"
+          },
+          {
+            "name": "Tn2",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn2"
+          },
+          {
+            "name": "TnOpArgs",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tnOpArgs"
+          },
+          {
+            "name": "TnBangs",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tnBangs"
+          },
+          {
+            "name": "Heirs",
+            "type": "[]*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "heirs"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "PrimitiveExp",
+        "sha256": "3f3f7b17a7635a629715fba3e617e143cfc076dd3fe079883bcce4c6f3ecb581"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "PrimitiveExp",
+        "sha256": "8d8eaed3c51c2c65272d35d86dbe07b6da0d209a86fb2c4ca7247673126f7a96"
+      }
+    },
+    {
+      "production": {
+        "name": "BangExt",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "BangExt",
+        "sha256": "23840449563da17ab18e54f078c5cf4a31ea15e4d42abdff145ee0b58dffffc8"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "BangExt",
+        "sha256": "4e28a5fddab1a4e40ce14752daa1ba7316b081f61904620cbe8f86f092d40cbc"
+      }
+    },
+    {
+      "production": {
+        "name": "StructOp",
+        "fields": [
+          {
+            "name": "Tn",
+            "type": "*SyntaxTreeNode",
+            "role": "local",
+            "java_name": "tn"
+          },
+          {
+            "name": "T",
+            "type": "*lexer.Token",
+            "role": "local",
+            "java_name": "t"
+          },
+          {
+            "name": "Result",
+            "type": "*SyntaxTreeNode",
+            "role": "result"
+          }
+        ]
+      },
+      "signature": {
+        "role": "signature",
+        "production": "StructOp",
+        "sha256": "16214f627a53a10a74a03e314addb4a6d118c9a79624336572599cc38a7c9be8"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "StructOp",
+        "sha256": "952421efb562de32e49f3b659909310ebff4855d8bc0ccbaa3812160aec4b47a"
+      }
+    },
+    {
+      "production": {
+        "name": "OpenStart",
+        "fields": []
+      },
+      "signature": {
+        "role": "signature",
+        "production": "OpenStart",
+        "sha256": "e38d4ca737f68bf5d94e574ec14aae20b5cade2472079a9701ee1b85b011a0ae"
+      },
+      "declarations": {
+        "role": "declarations",
+        "production": "OpenStart",
+        "sha256": "8eb95bcbc154530931e15fc418c8b1fe991095671409552099ea1aa596999ede"
+      }
+    }
+  ]
+}

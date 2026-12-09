@@ -1,0 +1,5 @@
+// Copyright 2026 Christopher O'Connell
+// SPDX-License-Identifier: Apache-2.0
+
+// Derived from tla+.jj, Copyright (c) 2003 Compaq Corporation,
+// distributed under the MIT license. See NOTICE.

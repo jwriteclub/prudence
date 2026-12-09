@@ -66,8 +66,10 @@ See [Module resolution](docs/api.md#module-resolution).
 
 `Result.Completion` says whether the analysis finished, not whether the spec
 is valid: a complete result can contain errors, and an incomplete one means
-the answer is unknown. `Parse` runs syntax analysis only, and `Tokens` runs
-the lexer only. Neither loads other modules.
+the answer is unknown. `Result.Aborted` says that SANY would have thrown out
+of semantic analysis ("Fatal errors in semantic processing") at the last
+error. `Parse` runs syntax analysis only, and `Tokens` runs the lexer only.
+Neither loads other modules.
 
 ## Documentation
 

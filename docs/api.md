@@ -40,6 +40,18 @@ say whether the spec is valid.
 `Result.Level` is the furthest phase examined. It is `LevelComplete` once any
 module has been level-checked.
 
+`Result.Aborted` reports that semantic analysis stopped at an error SANY
+throws (its `Generator`'s `throw errors.addMessage`), such as "Could not find
+module C". SANY then prints "Fatal errors in semantic processing", and its
+`-error-codes` exit status is 255. It is false for every other result: no
+errors, errors SANY records and continues past (exit 4 under
+`-error-codes`), errors before semantic analysis, and incomplete results. The
+diagnostics are the same either way; the thrown error is the last one.
+
+A diagnostic in a module that SANY extracted from a multi-module root file
+also carries `Diagnostic.Unit`, the module and position SANY prints for it;
+see [diagnostics.md](diagnostics.md).
+
 ## Module resolution
 
 `Request.Path` is only a label for diagnostics; `Check` never opens it. The

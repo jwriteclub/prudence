@@ -35,13 +35,17 @@ SANY's checksum warnings (4803 to 4805) are not reported. A diagnostic that
 SANY prints with no source position, such as one "In module --TLA+
 BUILTINS--", gets an empty span at the start of the root path.
 
-When one file holds several modules, SANY extracts each one and analyses it as
-a unit of its own (its `MonolithSpecExtractor`). A semantic or level diagnostic
-inside such an extracted module keeps the root's `Path` and `Span`, so editors
-can place it. It also sets `Diagnostic.Unit` to the module name and the
-one-based line and column that SANY prints in its message. Those are counted
-in the extracted text, in UTF-16 units with tab stops of 8. `Unit` is nil for
-every other diagnostic.
+When one file holds several modules, SANY extracts each one and parses and
+analyses it as a unit of its own (its `MonolithSpecExtractor`). A lexical,
+syntax, semantic or level diagnostic inside such an extracted module keeps the
+root's `Path` and `Span`, so editors can place it. It also sets
+`Diagnostic.Unit` to the module name and the one-based line and column that
+SANY prints: "Lexical error at line L, column C" or "Encountered ... at line
+L, column C" followed by "In module N" for a parse error, "line L, col C ...
+of module N" for a semantic or level error. Those are counted in the extracted
+text, in UTF-16 units with tab stops of 8. `Unit` is nil for every other
+diagnostic, including a parse error in the root's own copy of a nested
+module.
 
 ## Positions
 

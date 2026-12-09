@@ -18,7 +18,7 @@ import (
 	sanyparser "github.com/jwriteclub/prudence/internal/generated/sanyparser"
 )
 
-const Version = "0.2.0"
+const Version = "0.2.1"
 
 // DefaultMaxAcquisitionVisits is the per-pass visit limit for module loading
 // that Check uses when Options.MaxAcquisitionVisits is zero.
@@ -84,21 +84,30 @@ type Diagnostic struct {
 
 // DiagnosticUnit names the SANY parse unit that reported a diagnostic, and
 // where in that unit's own text the diagnostic starts. Check sets it for a
-// semantic or level diagnostic located in a module that no resolver supplied
-// and that SANY's MonolithSpecExtractor took from the root text. SANY
-// analyses such a module as a unit of its own and prints its locations as
-// "line L, col C ... of module Module", counted in the extracted text. The
-// root's own copy of the same nested module reports in the root's numbering,
-// with Unit nil. Unit is also nil for diagnostics in an ordinary document
-// (the root or a resolver source) and for diagnostics with no source
-// position.
+// lexical, syntax, semantic or level diagnostic located in a module that no
+// resolver supplied and that SANY's MonolithSpecExtractor took from the root
+// text. SANY parses and analyses such a module as a unit of its own. It
+// prints a lexical or syntax error's position ("Lexical error at line L,
+// column C", "Encountered ... at line L, column C") counted in the extracted
+// text, then "In module Module"; it prints a semantic or level location as
+// "line L, col C ... of module Module", counted the same way. The root's own
+// copy of the same nested module reports in the root's numbering, with Unit
+// nil; a lexical or syntax error there stops Check before any module is
+// extracted. Unit is also nil for diagnostics in an ordinary document (the
+// root or a resolver source), for diagnostics with no source position, and
+// for a depth-limit stop.
 //
-// Module is the name SANY prints after "of module". Line and Column are
-// SANY's one-based start in the extracted text, which begins at the first
-// line of the root that matches the module's header. Column counts UTF-16
-// code units, and a tab advances to the next multiple of 8 plus one, as
-// JavaCC's SimpleCharStream does. These are not Position coordinates and do
-// not follow Path's numbering; Span stays authoritative for editors.
+// Module is the name SANY prints after "In module" or "of module". Line and
+// Column are SANY's one-based start in the extracted text, which begins at
+// the first line of the root that matches the module's header. For a parse
+// error they are the line and column the parser's message prints, or the
+// start of the first location it cites. Where the message prints only a
+// line, they are the start of what that line refers to: the open comment, or
+// the rejected token. Where it prints no position, they are the diagnostic's
+// start in the extracted text. Column counts UTF-16 code units, and a tab
+// advances to the next multiple of 8 plus one, as JavaCC's SimpleCharStream
+// does. These are not Position coordinates and do not follow Path's
+// numbering; Span stays authoritative for editors.
 type DiagnosticUnit struct {
 	Module       string
 	Line, Column int
@@ -217,6 +226,13 @@ type Result struct {
 	Level       AnalysisLevel // Highest analysis phase examined, independently of validity.
 	Completion  Completion
 	Outline     Outline
+	// Aborted reports that semantic analysis stopped at an error SANY
+	// throws (Generator's `throw errors.addMessage`). SANY then prints
+	// "Fatal errors in semantic processing", and its -error-codes exit
+	// status is 255. Aborted is false otherwise, including for semantic
+	// errors SANY records and continues past, for errors before semantic
+	// analysis, and for incomplete results.
+	Aborted bool
 }
 
 type Source struct {

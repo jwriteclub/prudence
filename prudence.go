@@ -7,7 +7,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -643,7 +645,11 @@ func Check(ctx context.Context, req Request) (Result, error) {
 	if !mapped {
 		return incomplete(LevelSemantic, "some semantic diagnostic locations could not be mapped to their owning documents")
 	}
-	return complete()
+	result, err = complete()
+	if err == nil {
+		result.Aborted = outcome.Aborted
+	}
+	return result, err
 }
 
 // acquisitionLimitMessage explains an acquisition budget stop and names the
@@ -665,6 +671,14 @@ func acquisitionOrigin(origin SourceOrigin) uint8 {
 	}
 }
 
+// failedParseDiagnostics reports the parse failure of a dependency. For a
+// unit MonolithSpecExtractor took from the root text (Input.View set), each
+// lexical or syntax diagnostic also carries Unit: the name the unit was
+// requested and extracted under, which SANY prints as "In module N"
+// (ParseUnit.java:338-345, Location.moduleLocation(nis.getModuleName())), and
+// the start that the parser's message prints, counted in the extracted text
+// the parser read. Span moves to the root's bytes; Unit keeps the unit's own
+// coordinates.
 func failedParseDiagnostics(ctx context.Context, d *modulegraph.Document) ([]Diagnostic, error) {
 	_, lex, coords, err := scan(ctx, d.Input.Path, d.Input.Text)
 	if err != nil {
@@ -700,14 +714,19 @@ func failedParseDiagnostics(ctx context.Context, d *modulegraph.Document) ([]Dia
 		if code == CodeLexical && len(lex) > 0 {
 			sp = lex[0].Span
 		}
+		message := e.ReportedError().String()
+		var unit *DiagnosticUnit
 		if d.Input.View != nil {
+			if pos, ok := parseErrorStart(e.Position(), d.Parse.Failure, message, coords, sp.Start.ByteOffset); ok {
+				unit = &DiagnosticUnit{Module: d.Name, Line: pos.Line, Column: pos.Column}
+			}
 			a, b, ok := d.Input.View.MapSpan(sp.Start.ByteOffset, sp.End.ByteOffset)
 			if !ok {
 				continue
 			}
 			sp = span(ownerPositions, a, b)
 		}
-		out = append(out, Diagnostic{Phase: phase, Severity: SeverityError, Code: code, Message: e.ReportedError().String(), Path: d.Input.Path, Span: sp})
+		out = append(out, Diagnostic{Phase: phase, Severity: SeverityError, Code: code, Message: message, Path: d.Input.Path, Span: sp, Unit: unit})
 	}
 	if len(out) == 0 {
 		if d.Input.View == nil {
@@ -724,6 +743,67 @@ func failedParseDiagnostics(ctx context.Context, d *modulegraph.Document) ([]Dia
 	}
 	return out, nil
 }
+
+// parseErrorStart is the one-based Java start that SANY prints for a parse
+// failure: the lexical error's position ("Lexical error at line L, column
+// C"), or the comment start of an EOF inside a comment ("possibly open
+// comment starting around line L"); else the reported error's own position
+// ("Error in fairness expression at L: C"), the token the parser met
+// ("Encountered ... at line L, column C") or the rejected binding's
+// position; else the start of the first location a rejection's message
+// cites ("line L, col C to line L2, col C2 of module N"). When none of these
+// gives a positive line and column, it is the diagnostic's own start, at
+// byte offset at of the parsed text, if that is a character's start. Columns
+// are JavaCC's: UTF-16 units, with tabs to the next multiple of 8.
+func parseErrorStart(reported lexer.Position, failure error, message string, coords coordIndex, at int) (lexer.Position, bool) {
+	positive := func(p lexer.Position) bool { return p.Line > 0 && p.Column > 0 }
+	var le *lexer.LexicalError
+	if errors.As(failure, &le) {
+		// sanyLexicalMessage (sanyparser/facade.go) prints the stream start
+		// of an EOF that ends a multi-line token.
+		if strings.Contains(le.Error(), "EOF") && le.HasStreamSpan && le.StreamStart.Line != le.PostFailureEnd.Line && positive(le.StreamStart) {
+			return le.StreamStart, true
+		}
+		if positive(le.Position) {
+			return le.Position, true
+		}
+	} else {
+		if positive(reported) {
+			return reported, true
+		}
+		var pe *parserrt.ParseError
+		if errors.As(failure, &pe) && pe.Diagnostic != nil && positive(pe.Diagnostic.ErrorToken.Begin) {
+			return pe.Diagnostic.ErrorToken.Begin, true
+		}
+		var br *parserrt.BindingRejection
+		if errors.As(failure, &br) && positive(br.Position) {
+			return br.Position, true
+		}
+		if m := citedLocation.FindStringSubmatch(message); m != nil {
+			line, lineErr := strconv.Atoi(m[1])
+			column, columnErr := strconv.Atoi(m[2])
+			if lineErr == nil && columnErr == nil && positive(lexer.Position{Line: line, Column: column}) {
+				return lexer.Position{Line: line, Column: column}, true
+			}
+		}
+	}
+	found := lexer.Position{}
+	for c, r := range coords {
+		if r[0] != at || c.line <= 0 || c.column <= 0 {
+			continue
+		}
+		if found.Line == 0 || c.line < found.Line || c.line == found.Line && c.column < found.Column {
+			found = lexer.Position{Line: c.line, Column: c.column}
+		}
+	}
+	return found, found.Line > 0
+}
+
+// citedLocation matches the first Location.toString in a parse error
+// message, which SANY's position-less rejections print to locate the error
+// (Location.java:31). The residual stack's "starting at line L, column C"
+// lines have another form.
+var citedLocation = regexp.MustCompile(`line (\d+), col (\d+) to line \d+, col \d+ of module `)
 
 // documentSemanticDiagnostics maps generation and level details to their
 // owning documents. Stages parallels details; level details carry Phase

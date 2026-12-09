@@ -260,7 +260,7 @@ func (g *generator) frameSegment(tree *generated.SyntaxTreeNode, f selectorFrame
 // are pushed (1015-1026). A nil frame with a nil error means the source
 // diagnostic was recorded and selectorToNode returns nullOAN.
 func (g *generator) enterLetOperator(tree *generated.SyntaxTreeNode, f selectorFrame, local *userOpDefNode, named, syntaxArgs *generated.SyntaxTreeNode, params []*formalParamNode, args []exprOrOpArg, depth int) (*selectorFrame, error) {
-	if local.kind != 5 || !local.defined || len(local.params) != local.arity {
+	if local.kind != 5 || !local.defined || !selectedParamsPorted(local) {
 		// A LET-local INSTANCE or an operator used inside its own
 		// definition (962-969) stays outside this transition.
 		return nil, g.unported("generator.construct.simple-label-selector-mode")
@@ -285,7 +285,7 @@ func (g *generator) enterLetOperator(tree *generated.SyntaxTreeNode, f selectorF
 	localArgs := make([]exprOrOpArg, len(trees))
 	for i, arg := range trees {
 		var e error
-		localArgs[i], e = g.expressionOrOperatorArgument(arg, local.params[i].arity, i, local, named, depth+1)
+		localArgs[i], e = g.localOperatorArgument(arg, i, local, named, depth+1)
 		if e != nil {
 			return nil, e
 		}

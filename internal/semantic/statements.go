@@ -925,7 +925,7 @@ func (g *generator) definitionLevelSelector(tree *generated.SyntaxTreeNode, pref
 					return nil
 				})
 			}
-			if !ok || len(local.params) != local.arity {
+			if !ok || !selectedParamsPorted(local) {
 				return nil, g.unported("generator.construct.definition-level-selector")
 			}
 			if local.kind == 6 {
@@ -948,7 +948,7 @@ func (g *generator) definitionLevelSelector(tree *generated.SyntaxTreeNode, pref
 					return g.badArity(name, local.arity, sel.node)
 				}
 				for j, t := range trees {
-					if _, e := g.expressionOrOperatorArgument(t, local.params[j].arity, j, local, sel.node, depth+i+1); e != nil {
+					if _, e := g.localOperatorArgument(t, j, local, sel.node, depth+i+1); e != nil {
 						return nil, e
 					}
 				}
@@ -970,11 +970,15 @@ func (g *generator) definitionLevelSelector(tree *generated.SyntaxTreeNode, pref
 					localArgs = append(localArgs, parts[j])
 				}
 			}
-			if expected == 0 && len(localArgs) != len(local.params) {
-				return g.badArity(name, len(local.params), sel.node)
+			// FindingOpName checks the arguments against the declared
+			// arity, generates each with generateExprOrOpArg (nullOAN past
+			// the params), then descends with the definition's params
+			// (Generator.java:878-923, 982-995).
+			if expected == 0 && len(localArgs) != local.arity {
+				return g.badArity(name, local.arity, sel.node)
 			}
 			for j, t := range localArgs {
-				arg, e := g.expressionOrOperatorArgument(t, local.params[j].arity, j, local, sel.node, depth+i+1)
+				arg, e := g.localOperatorArgument(t, j, local, sel.node, depth+i+1)
 				if e != nil {
 					return nil, e
 				}

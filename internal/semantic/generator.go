@@ -377,7 +377,11 @@ func (g *generator) expression(tree *generated.SyntaxTreeNode, depth int) (exprN
 		} else if user, ok := op.(*userOpDefNode); ok {
 			for i, param := range user.params {
 				if param.arity > 0 {
-					if !matchingOpArgOperand(args[i], param.arity) {
+					matched, e := g.matchingOpArgOperand(args[i], param.arity)
+					if e != nil {
+						return nil, e
+					}
+					if !matched {
 						loc, e := g.diagnosticLocation(tree)
 						if e != nil {
 							return nil, e
@@ -2017,24 +2021,34 @@ func (g *generator) expressionOrOperatorArgument(tree *generated.SyntaxTreeNode,
 	return result, err
 }
 
-// matchingOpArgOperand follows OpDefNode.match: an operator argument may
-// have the required arity but may not itself require an operator argument.
-func matchingOpArgOperand(value exprOrOpArg, arity int) bool {
+// matchingOpArgOperand follows OpDefNode.matchingOpArgOperand
+// (OpDefNode.java:709-733): an operator argument may have the required arity
+// but may not itself require an operator argument.
+//
+// The Java loop reads opdefArg.getParams()[j] for every j below
+// opdefArg.getArity() without stopping at the first mismatch (725-729). A
+// RECURSIVE operator whose definition has fewer formals than its declaration
+// keeps the declared arity and the definition's params (Generator.java:
+// 2599-2617), so the loop throws ArrayIndexOutOfBounds there. That Java
+// exception is not modeled and the port stays incomplete.
+func (g *generator) matchingOpArgOperand(value exprOrOpArg, arity int) (bool, error) {
 	arg, ok := value.(*opArgNode)
 	if !ok || arg == nil || arg.arity != arity {
-		return false
+		return false, nil
 	}
-	if def, ok := arg.operator.(*userOpDefNode); ok {
-		if len(def.params) < def.arity {
-			return false
-		}
-		for _, param := range def.params[:def.arity] {
-			if param.arity > 0 {
-				return false
-			}
+	def, ok := arg.operator.(*userOpDefNode)
+	if !ok {
+		return true, nil
+	}
+	if len(def.params) < def.arity {
+		return false, g.unported("generator.construct.match-operator-argument-params")
+	}
+	for _, param := range def.params[:def.arity] {
+		if param.arity > 0 {
+			return false, nil
 		}
 	}
-	return true
+	return true, nil
 }
 
 // selectorBody retains substitution wrappers while descending through an instance.
@@ -2442,7 +2456,7 @@ func (g *generator) letLocalTarget(let *letInNode, last *generated.SyntaxTreeNod
 	if ok && local.kind == 6 { // ModuleInstanceKind, Generator.java:870
 		return nil, &letInstanceFound{let: let, marker: local}
 	}
-	if !ok || (!local.defined && !allowUndefined) || len(local.params) != local.arity {
+	if !ok || (!local.defined && !allowUndefined) || !selectedParamsPorted(local) {
 		return nil, g.unported("generator.construct.structural-let-from-allow-undefined")
 	}
 	return local, nil
@@ -2549,7 +2563,7 @@ func (g *generator) directLetChain(root *userOpDefNode, rootBody exprNode, prefi
 			return nil, nil, nil
 		}
 		local, ok := symbol.(*userOpDefNode)
-		if !ok || !local.defined || len(local.params) != local.arity {
+		if !ok || !local.defined || !selectedParamsPorted(local) {
 			return nil, nil, g.unported("generator.construct.direct-let-chain")
 		}
 		if i+1 < len(prefix) {
@@ -2973,7 +2987,7 @@ func (g *generator) labelOperatorArgument(tree *generated.SyntaxTreeNode, id []*
 				return g.nullOAN, nil
 			}
 			local, ok := selectedSymbol.(*userOpDefNode)
-			if !ok || !local.defined || len(local.params) != local.arity {
+			if !ok || !local.defined || !selectedParamsPorted(local) {
 				return nil, g.unported("generator.construct.label-operator-argument")
 			}
 			return g.selectedLocalArgument(tree, local, root.params, expected)
@@ -4561,7 +4575,11 @@ func (g *generator) selectorWrapper(tree *generated.SyntaxTreeNode, root leafNod
 	}
 	for i, param := range params {
 		if param.arity > 0 {
-			if !matchingOpArgOperand(args[i], param.arity) {
+			matched, e := g.matchingOpArgOperand(args[i], param.arity)
+			if e != nil {
+				return nil, e
+			}
+			if !matched {
 				loc, e := g.diagnosticLocation(tree)
 				if e != nil {
 					return nil, e
@@ -4666,7 +4684,7 @@ func (g *generator) nestedLetExpression(tree *generated.SyntaxTreeNode, root *us
 			return g.nullOAN, nil
 		}
 		local, ok := symbol.(*userOpDefNode)
-		if !ok || !local.defined || len(local.params) != local.arity {
+		if !ok || !local.defined || !selectedParamsPorted(local) {
 			return nil, g.unported("generator.construct.nested-let-expression")
 		}
 		var trees []*generated.SyntaxTreeNode
@@ -4685,7 +4703,7 @@ func (g *generator) nestedLetExpression(tree *generated.SyntaxTreeNode, root *us
 		}
 		localArgs := make([]exprOrOpArg, len(trees))
 		for j, argTree := range trees {
-			localArgs[j], e = g.expressionOrOperatorArgument(argTree, local.params[j].arity, j, local, named, depth+i+1)
+			localArgs[j], e = g.localOperatorArgument(argTree, j, local, named, depth+i+1)
 			if e != nil {
 				return nil, e
 			}
@@ -4708,16 +4726,53 @@ func (g *generator) nestedLetExpression(tree *generated.SyntaxTreeNode, root *us
 	return nil, g.unported("generator.construct.nested-let-expression")
 }
 
+// selectedParamsPorted reports whether the selector paths follow a selected
+// LET-local definition: its params agree with its arity, or it is a
+// RECURSIVE declaration whose definition has another number of formals, which
+// keeps the declared arity and takes the definition's params
+// (Generator.java:2599-2617). selectorToNode checks the declared arity
+// (1684-1700, 897-904) and clones, generates and counts the params
+// (1719-1779, 2004-2046, 4313-4333), and so do these paths.
+func selectedParamsPorted(local *userOpDefNode) bool {
+	return len(local.params) == local.arity || local.kind == 5 && local.inRecursive
+}
+
+// localOperatorArgument is generateExprOrOpArg for argument position of a
+// selected LET-local operator (Generator.java:4313-4333): the expected arity
+// is the position's formal, and a position past the formals of a RECURSIVE
+// operator defined with fewer formals than it declared yields nullOAN.
+func (g *generator) localOperatorArgument(tree *generated.SyntaxTreeNode, position int, local *userOpDefNode, named *generated.SyntaxTreeNode, depth int) (exprOrOpArg, error) {
+	if position >= len(local.params) {
+		return g.nullOAN, nil
+	}
+	return g.expressionOrOperatorArgument(tree, local.params[position].arity, position, local, named, depth)
+}
+
 // applySelectedOperator performs the source OpAppl constructor's
 // higher-order argument checks for a directly selected operator.
 func (g *generator) applySelectedOperator(tree *generated.SyntaxTreeNode, root leafNode, local *userOpDefNode, args []exprOrOpArg) (exprNode, error) {
 	ticket := g.pool.history.event("OpApplNode", 9)
-	if len(local.params) != len(args) {
-		return nil, g.unported("generator.construct.apply-selected-operator")
+	params := local.params
+	if len(params) != len(args) {
+		// The arguments matched the declared arity of a RECURSIVE
+		// operator whose definition has another number of formals
+		// (OpDefNode.java:808-819); the node is still built.
+		loc, e := g.diagnosticLocation(tree)
+		if e != nil {
+			return nil, e
+		}
+		if e = addError(g.table.errors, 4004, loc, "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments.", Parameter{Kind: IntParameter, Integer: int64(len(args))}, nameParam(local.name), Parameter{Kind: IntParameter, Integer: int64(len(local.params))}); e != nil {
+			return nil, e
+		}
+		params = nil // match checks no operand after a count mismatch
 	}
-	for i, param := range local.params {
+	for i, param := range params {
 		if param.arity > 0 {
-			if !matchingOpArgOperand(args[i], param.arity) {
+			matched, e := g.matchingOpArgOperand(args[i], param.arity)
+			if e != nil {
+				return nil, e
+			}
+			if !matched {
 				loc, e := g.diagnosticLocation(tree)
 				if e != nil {
 					return nil, e
@@ -4759,7 +4814,7 @@ func (g *generator) selectedLocalExpression(tree, named, syntaxArgs *generated.S
 	localArgs := make([]exprOrOpArg, len(trees))
 	for i, arg := range trees {
 		var e error
-		localArgs[i], e = g.expressionOrOperatorArgument(arg, local.params[i].arity, i, local, named, depth+1)
+		localArgs[i], e = g.localOperatorArgument(arg, i, local, named, depth+1)
 		if e != nil {
 			return nil, e
 		}
@@ -4884,6 +4939,20 @@ func (g *generator) selectedLocalArgument(tree *generated.SyntaxTreeNode, local 
 	}
 	if e != nil {
 		return nil, e
+	}
+	// The arity check above uses the selected operator's declared arity
+	// and the LAMBDA takes its params; the two differ only for a RECURSIVE
+	// declaration whose definition has another number of formals
+	// (Generator.java:2004-2034).
+	if len(allParams) != expected {
+		loc, e := g.diagnosticLocation(tree)
+		if e != nil {
+			return nil, e
+		}
+		if e = addError(g.table.errors, 4004, loc, "Expected operator argument with arity %s but found one of arity %s.", Parameter{Kind: IntParameter, Integer: int64(expected)}, Parameter{Kind: IntParameter, Integer: int64(len(allParams))}); e != nil {
+			return nil, e
+		}
+		return g.nullOAN, nil
 	}
 	ticket = g.pool.history.event("OpArgNode", 8)
 	result, e := newOpArg(g.pool, lambda, tree, g.table.module)
@@ -6304,7 +6373,7 @@ func (g *generator) simpleLabelSelectorMode(tree *generated.SyntaxTreeNode, chil
 				frame := selectorFrame{subExpr: root, labels: root.labels, body: rootBody, params: append([]*formalParamNode{}, root.params...), args: append([]exprOrOpArg{}, args...)}
 				return g.letInstanceSelection(tree, frame, let, local, []labelSelection{{node: children[1], args: finalArgs}}, fact, depth)
 			}
-			if !ok || !local.defined || len(local.params) != local.arity {
+			if !ok || !local.defined || !selectedParamsPorted(local) {
 				return nil, g.unported("generator.construct.simple-label-selector-mode")
 			}
 			var localTrees []*generated.SyntaxTreeNode
@@ -6323,10 +6392,7 @@ func (g *generator) simpleLabelSelectorMode(tree *generated.SyntaxTreeNode, chil
 			}
 			localArgs := make([]exprOrOpArg, len(localTrees))
 			for i, argTree := range localTrees {
-				if i >= len(local.params) {
-					return nil, g.unported("generator.construct.simple-label-selector-mode")
-				}
-				localArgs[i], e = g.expressionOrOperatorArgument(argTree, local.params[i].arity, i, local, children[1], depth+1)
+				localArgs[i], e = g.localOperatorArgument(argTree, i, local, children[1], depth+1)
 				if e != nil {
 					return nil, e
 				}

@@ -377,6 +377,12 @@ func (c *levelChecker) checkNode(n any, iter int) (bool, error) {
 			return s.correct, nil
 		}
 		if v.kind == 6 {
+			// A ModuleInstanceKind marker has no body, so Java throws a
+			// NullPointerException at OpDefNode.java:1071 (reachable through an
+			// OpArgNode, e.g. an implicit substitution c <- c for a CONSTANT
+			// c(_) and a module instance c(x)). OpApplNode uses report an error
+			// in OpDefNode.match first (OpDefNode.java:766), so level checking
+			// never starts. Java crashes stay port-incomplete.
 			return false, c.unported("level.operation.instance-marker-definition")
 		}
 		if v.body == nil {

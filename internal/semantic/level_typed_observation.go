@@ -317,6 +317,7 @@ var generationSourceSignatures = []struct {
 	{4003, "Unsupported expression type `%s'.", []ParameterKind{StringParameter}},                                                     // Generator.java:3499, String getImage()
 	// SUSPECTED_UNREACHABLE_CHECK.
 	{4004, "Operator used with the wrong number of arguments.", nil},                                   // OpDeclNode.java:84
+	{4004, "Module instance identifier where operator should be.", nil},                                // OpDefNode.java:771
 	{4004, "Substitution error, probably due to error in module being instantiated.", nil},             // APSubstInNode.java:74
 	{4004, "DEF clause entry refers to a non-definition step.", nil},                                   // Generator.java:1663
 	{4004, "Labeled ASSUME/PROVE used where an expression is required.", nil},                          // Generator.java:3488

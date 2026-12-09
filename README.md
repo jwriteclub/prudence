@@ -14,9 +14,8 @@ reads the filesystem.
 I wrote it for tools like [spec](https://github.com/jwriteclub/spec) that want SANY's exact behavior inside a Go binary, without also needing to ship a JVM.
 
 On a selection of 9,543 TLA+ modules, SANY v1.8.0 reaches a verdict on 9,514.
-Prudence agrees with it on 9,506 of them and disagrees on none; on the other 8
-it reports that it cannot decide. For the 4,103 cases that SANY accepts,
-prudence accepts 4,102 and cannot decide 1. On the 5,404 rejections it decides,
+Prudence agrees with it on all 9,514 and disagrees on none. For the 4,103
+cases that SANY accepts, prudence accepts all 4,103. On the 5,411 rejections,
 the error count, line and column number, module and message text are the same
 (for one case, after sorting a list that SANY prints in hash-set order).
 There are 29 cases on which SANY crashes, and prudence accepts none of them.

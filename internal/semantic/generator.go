@@ -29,6 +29,7 @@ type generator struct {
 	javaLabel                       *generated.SyntaxTreeNode
 	javaFormals                     map[*formalParamNode]bool
 	nullLabel                       *labelNode
+	nullODN                         *userOpDefNode
 	nullOAN                         *opApplNode
 	nullOpArg                       *opArgNode
 	apDepth                         int
@@ -47,6 +48,13 @@ type generator struct {
 	// non-separator unit of an outermost module. Nothing generated after it
 	// can observe the contexts an aborted proof leaves pushed in Java.
 	finalOuterUnit bool
+	// externalComplete is set by the flat driver, whose external table holds
+	// every module the module analyzer resolved outside the unit, published
+	// in dependency order (SANY.java:420-457). A module name found neither
+	// in scope nor there is then one the analyzer treated as internal, as
+	// in SANY. Single-tree analysis starts from an empty table, where a
+	// missing name is a dependency that was never loaded.
+	externalComplete bool
 }
 
 type labelFrame struct {
@@ -107,7 +115,7 @@ func newOwnedGenerator(ctx stdcontext.Context, maxDepth int, p *namePool, extern
 	if maxDepth == 0 {
 		maxDepth = recursion.DefaultMaxDepth
 	}
-	return &generator{ctx: ctx, pool: p, table: t, maxDepth: maxDepth, nullOAN: nullOAN, nullOpArg: nullOpArg, nullLabel: nullLabel}, nil
+	return &generator{ctx: ctx, pool: p, table: t, maxDepth: maxDepth, nullODN: nullDef, nullOAN: nullOAN, nullOpArg: nullOpArg, nullLabel: nullLabel}, nil
 }
 func (g *generator) check(depth int) error {
 	// Propagating errors never re-enter a check, so a recorded origin here
@@ -1199,6 +1207,28 @@ func (g *generator) moduleInScope(tree *generated.SyntaxTreeNode, parent *module
 			if err != nil {
 				return m, err
 			}
+			if v == nil && !g.externalComplete {
+				return m, g.unported("generator.construct.module-in-scope")
+			}
+			if v == nil {
+				// Generator.java:2341-2352: neither symbolTable.resolveModule
+				// (which already falls back to the module table) nor
+				// moduleTable.getModuleNode finds it, as for an inner module of
+				// a peer that is not in scope here.
+				loc, err := g.diagnosticLocation(extends[i])
+				if err != nil {
+					return m, err
+				}
+				code, ok := CodeFromValue(4003)
+				if !ok {
+					return m, g.unported("generator.construct.module-in-scope")
+				}
+				abort, err := g.table.errors.Add(code, &loc, "Could not find module %s", nameParam(n))
+				if err != nil {
+					return m, err
+				}
+				return m, abort
+			}
 			var ok bool
 			extendee, ok = v.(*moduleNode)
 			if !ok || extendee == nil {
@@ -1807,6 +1837,9 @@ func (g *generator) letIn(tree *generated.SyntaxTreeNode, children []*generated.
 			var out moduleDefinitionOutput
 			if e := g.moduleDefinition(syntax, g.table.module, &out, depth+1); e != nil {
 				return nil, e
+			}
+			if out.nullODN {
+				continue
 			}
 			if out.instance == nil {
 				return nil, g.unported("generator.construct.let-in")

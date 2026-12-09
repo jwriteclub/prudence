@@ -971,7 +971,11 @@ func (g *generator) proofDefStep(tree *generated.SyntaxTreeNode, number *name, m
 		case generated.N_ModuleDefinition:
 			var capture moduleDefinitionOutput
 			err = g.moduleDefinition(syntax, module, &capture, depth+1)
-			if err == nil {
+			if err == nil && capture.nullODN {
+				// Generator.java:5976, 5992: the returned nullODN becomes
+				// the step's definition and no InstanceNode joins iVec.
+				definition = g.nullODN
+			} else if err == nil {
 				if capture.marker == nil || capture.instance == nil || instances == nil {
 					return nil, g.unported("generator.construct.proof-def-step")
 				}

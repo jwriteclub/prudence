@@ -375,6 +375,9 @@ type moduleDefinitionOutput struct {
 	defs     []leafNode
 	marker   *userOpDefNode
 	instance *instanceNode
+	// nullODN reports processModuleDefinition's early nullODN return
+	// (Generator.java:4805-4820): nothing was appended to defs or insts.
+	nullODN bool
 }
 
 // localInstance generates an unnamed top-level INSTANCE.
@@ -671,9 +674,34 @@ func (g *generator) moduleDefinition(tree *generated.SyntaxTreeNode, current *mo
 	if e != nil {
 		return e
 	}
+	// Generator.java:4802-4803: getContext tries symbolTable.resolveModule
+	// and then moduleTable.getContext; resolveModule itself falls back to
+	// moduleTable.getModuleNode. Every ExternalModuleTable entry carries both
+	// a context and a module node (SANY.java:455-457), so the two lookups
+	// fail together, when the instancee is neither in scope nor external.
 	v, e := g.table.resolve(targetName, true)
 	if e != nil {
 		return e
+	}
+	if v == nil && !g.externalComplete {
+		return g.unported("generator.construct.module-definition")
+	}
+	if v == nil {
+		// Generator.java:4805-4812: the error is recorded and nullODN is
+		// returned without popping parmCtxt, so a parameter context pushed
+		// above stays on the symbol table stack, as in Java.
+		scopeOpen = false
+		loc, e := g.diagnosticLocation(children[1])
+		if e != nil {
+			return e
+		}
+		if e = addError(g.table.errors, 4003, loc, "Module %s does not have a context.", nameStringParam(targetName)); e != nil {
+			return e
+		}
+		if out != nil {
+			out.nullODN = true
+		}
+		return nil
 	}
 	target, ok := v.(*moduleNode)
 	if !ok {

@@ -233,6 +233,7 @@ func analyzeFlatExternalProfile(ctx stdcontext.Context, acquisition *modulegraph
 		if err != nil {
 			return
 		}
+		g.externalComplete = true
 		step = "generation"
 		var m *moduleNode
 		m, err = g.moduleExtending(d.Parse.Tree, nil)

@@ -314,7 +314,7 @@ var generationSourceSignatures = []struct {
 	{4003, "Internal error: No context available for module `%s'.", []ParameterKind{StringParameter}},                                 // Generator.java:5374, String moduleId.toString()
 	{4003, "Internal error: Unexpected SyntaxTreeNode kind: %s", []ParameterKind{IntParameter}},                                       // Generator.java:6361, int getKind()
 	{4003, "Internal error: Unknown node kind.", nil},                                                                                 // Generator.java:1536
-	{4003, "Internal Error: Found unexpected node kind after FindingOpName", nil},                                                     // Generator.java:1729 at 5073dc5
+	{4003, "Internal Error: Found unexpected node kind after FindingOpName", nil},                                                     // Generator.java:1729-1733 at 5073dc5
 	{4003, "Unsupported expression type `%s'.", []ParameterKind{StringParameter}},                                                     // Generator.java:3499, String getImage()
 	// SUSPECTED_UNREACHABLE_CHECK.
 	{4004, "Operator used with the wrong number of arguments.", nil},                                   // OpDeclNode.java:84
@@ -369,7 +369,6 @@ var generationSourceSignatures = []struct {
 	{4357, "The only expression allowed as a fact in a HIDE is \nthe name of a theorem, assumption, or step.", nil}, // UseOrHideNode.java:100
 	// OpDefNode.match, run by the OpApplNode constructor.
 	{4003, "Internal error: Operator '%s' indicates that it requires \na negative number of arguments.", []ParameterKind{ObjectIdentityParameter}}, // OpDefNode.java:869, UniqueString getName()
-	{4004, "Module instance identifier where operator should be.", nil},                                                                            // OpDefNode.java:771
 	{4004, "Operator used in argument number %s has incorrect number of arguments.", []ParameterKind{IntParameter}},                                // OpDefNode.java:849, int i+1
 }
 

@@ -376,7 +376,7 @@ type moduleDefinitionOutput struct {
 	marker   *userOpDefNode
 	instance *instanceNode
 	// nullODN reports processModuleDefinition's early nullODN return
-	// (Generator.java:4805-4820): nothing was appended to defs or insts.
+	// (Generator.java:4805-4811): nothing was appended to defs or insts.
 	nullODN bool
 }
 

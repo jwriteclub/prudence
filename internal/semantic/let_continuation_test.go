@@ -467,9 +467,10 @@ func TestLetContinuationControlsStayIncomplete(t *testing.T) {
 		{"unknown compound", lcU + "ASSUME U!1!Nope!lab = 1", "generator.construct.simple-label-selector-mode"},
 		// Fact mode keeps the non-final guard.
 		{"fact mode", lcU + "THEOREM TRUE BY U!1!Op(42)!:", "generator.construct.simple-label-selector-mode"},
-		// A LET-local INSTANCE generates; a selector continuing through its
-		// marker (I!k after V!:) is not ported.
-		{"LET instance", "---- MODULE Inner ----\nk == 1\n====\nV == LET I == INSTANCE Inner IN 1\nASSUME V!:!I!k = 1", "generator.construct.structural-let-from-allow-undefined"},
+		// A LET-local INSTANCE generates; its marker named as a fact
+		// after V!:, which SANY returns as the fact itself
+		// (Generator.java:1946-1948), is not ported.
+		{"LET instance", "---- MODULE Inner ----\nk == 1\n====\nV == LET I == INSTANCE Inner IN 1\nTHEOREM TRUE BY V!:!I", "generator.construct.let-instance-fact"},
 	}
 	for _, c := range cases {
 		t.Run(c.label, func(t *testing.T) {

@@ -23,7 +23,7 @@ type labelSelection struct{ node, args *generated.SyntaxTreeNode }
 // selectorFrame is selectorToNode's state at a FindingOpName exit.
 type selectorFrame struct {
 	subExpr leafNode           // subExprOf (975-978); LET steps never change it
-	op      *userOpDefNode     // curSymbolNode; its labels serve FollowingLabels (1064)
+	labels  *labelSet          // curSymbolNode's labels, which serve FollowingLabels (1064)
 	body    exprNode           // getBody() after selectorBody pushed SubstIn prefixes (1015-1026)
 	params  []*formalParamNode // Java params; every frame owns a fresh slice
 	args    []exprOrOpArg      // Java allArgs; every frame owns a fresh slice
@@ -199,7 +199,22 @@ func (g *generator) frameSegment(tree *generated.SyntaxTreeNode, f selectorFrame
 		}
 		local, e = g.colonLetTarget(from, selectors[0], named.node, depth)
 	} else {
-		local, e = g.structuralLetFrom(start, selectors, named.node, &bound, &boundArgs, depth, false)
+		local, e = g.structuralLetSearch(start, selectors, named.node, &bound, &boundArgs, depth, false, false)
+	}
+	if found, ok := e.(*letInstanceFound); ok {
+		generatedArgs, e := g.boundSelectorArguments(boundArgs, depth)
+		if e != nil {
+			return nil, e
+		}
+		next := selectorFrame{
+			subExpr: f.subExpr,
+			labels:  f.labels,
+			body:    f.body,
+			params:  append(append([]*formalParamNode{}, f.params...), bound...),
+			args:    append(append([]exprOrOpArg{}, f.args...), generatedArgs...),
+			let:     f.let,
+		}
+		return g.letInstanceSelection(tree, next, found.let, found.marker, rest[k:], fact, depth+k)
 	}
 	if e != nil {
 		if e == ErrPortIncomplete && final {
@@ -245,7 +260,7 @@ func (g *generator) frameSegment(tree *generated.SyntaxTreeNode, f selectorFrame
 // are pushed (1015-1026). A nil frame with a nil error means the source
 // diagnostic was recorded and selectorToNode returns nullOAN.
 func (g *generator) enterLetOperator(tree *generated.SyntaxTreeNode, f selectorFrame, local *userOpDefNode, named, syntaxArgs *generated.SyntaxTreeNode, params []*formalParamNode, args []exprOrOpArg, depth int) (*selectorFrame, error) {
-	if local.kind != 5 || !local.defined || len(local.params) != local.arity {
+	if local.kind != 5 || !local.defined || !selectedParamsPorted(local) {
 		// A LET-local INSTANCE or an operator used inside its own
 		// definition (962-969) stays outside this transition.
 		return nil, g.unported("generator.construct.simple-label-selector-mode")
@@ -270,7 +285,7 @@ func (g *generator) enterLetOperator(tree *generated.SyntaxTreeNode, f selectorF
 	localArgs := make([]exprOrOpArg, len(trees))
 	for i, arg := range trees {
 		var e error
-		localArgs[i], e = g.expressionOrOperatorArgument(arg, local.params[i].arity, i, local, named, depth+1)
+		localArgs[i], e = g.localOperatorArgument(arg, i, local, named, depth+1)
 		if e != nil {
 			return nil, e
 		}
@@ -281,7 +296,7 @@ func (g *generator) enterLetOperator(tree *generated.SyntaxTreeNode, f selectorF
 	}
 	return &selectorFrame{
 		subExpr: f.subExpr,
-		op:      local,
+		labels:  local.labels,
 		body:    body,
 		params:  append(append([]*formalParamNode{}, params...), local.params...),
 		args:    append(append([]exprOrOpArg{}, args...), localArgs...),

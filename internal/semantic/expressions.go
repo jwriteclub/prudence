@@ -229,8 +229,24 @@ type opApplNode struct {
 	ranges      []exprNode
 }
 
+// matchedParamCount is the parameter count the source OpApplNode constructor
+// matches the operands against: OpDefNode.match compares a user-defined
+// operator's params, not its arity (OpDefNode.java:808-810). They differ only
+// for a RECURSIVE declaration whose definition has another number of formals
+// (Generator.java:2599-2617). newOpAppl accepts operands matching either: a
+// caller that applies such an operator to its declared arity has already
+// reported match's "Wrong number of arguments" error, after which the source
+// still builds the node, and selectorToNode's FindingOpName clones one
+// operand per param (Generator.java:1719-1779).
+func matchedParamCount(op leafNode) int {
+	if v, ok := op.(*userOpDefNode); ok && v.kind == 5 {
+		return len(v.params)
+	}
+	return nodeArity(op)
+}
+
 func newOpAppl(pool *namePool, op leafNode, args []exprOrOpArg, tree *generated.SyntaxTreeNode) (*opApplNode, error) {
-	if op == nil || op.header().owner != pool || args == nil || nodeArity(op) != len(args) {
+	if op == nil || op.header().owner != pool || args == nil || nodeArity(op) != len(args) && matchedParamCount(op) != len(args) {
 		return nil, ErrPortIncomplete
 	}
 	switch v := op.(type) {

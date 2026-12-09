@@ -176,7 +176,7 @@ func TestCheckAcquisitionBudgetUnrelatedIncomplete(t *testing.T) {
 		if r.Completion != CompletionIncomplete || len(r.Diagnostics) != 1 || r.Diagnostics[0].Code != CodeIncomplete {
 			t.Fatalf("%+v", r)
 		}
-		r = checkVisits(t, "Root.tla", "---- MODULE Root ----\n---- MODULE Inner ----\nk == 1\n====\nV == LET I == INSTANCE Inner IN 1\nASSUME V!:!I!k = 1\n====\n", visits, nil)
+		r = checkVisits(t, "Root.tla", "---- MODULE Root ----\n---- MODULE Inner ----\nk == 1\n====\nV == LET I == INSTANCE Inner IN 1\nTHEOREM TRUE BY V!:!I\n====\n", visits, nil)
 		if r.Completion != CompletionIncomplete || r.Diagnostics[len(r.Diagnostics)-1].Code != CodeIncomplete {
 			t.Fatalf("%+v", r)
 		}

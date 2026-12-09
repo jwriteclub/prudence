@@ -313,9 +313,12 @@ var generationSourceSignatures = []struct {
 	{4003, "An unexpected null node specified by '%s'.\nThis is probably due to a previous error.", []ParameterKind{StringParameter}}, // Generator.java:2130, String selectorItemToString
 	{4003, "Internal error: No context available for module `%s'.", []ParameterKind{StringParameter}},                                 // Generator.java:5374, String moduleId.toString()
 	{4003, "Internal error: Unexpected SyntaxTreeNode kind: %s", []ParameterKind{IntParameter}},                                       // Generator.java:6361, int getKind()
+	{4003, "Internal error: Unknown node kind.", nil},                                                                                 // Generator.java:1536
+	{4003, "Internal Error: Found unexpected node kind after FindingOpName", nil},                                                     // Generator.java:1729-1733 at 5073dc5
 	{4003, "Unsupported expression type `%s'.", []ParameterKind{StringParameter}},                                                     // Generator.java:3499, String getImage()
 	// SUSPECTED_UNREACHABLE_CHECK.
 	{4004, "Operator used with the wrong number of arguments.", nil},                                   // OpDeclNode.java:84
+	{4004, "Module instance identifier where operator should be.", nil},                                // OpDefNode.java:771
 	{4004, "Substitution error, probably due to error in module being instantiated.", nil},             // APSubstInNode.java:74
 	{4004, "DEF clause entry refers to a non-definition step.", nil},                                   // Generator.java:1663
 	{4004, "Labeled ASSUME/PROVE used where an expression is required.", nil},                          // Generator.java:3488
@@ -364,6 +367,9 @@ var generationSourceSignatures = []struct {
 	{4350, "<*> and <+> cannot be used for a named step.", nil},                                                     // Generator.java:5898
 	{4351, "%s proof step selected instead of expression.", []ParameterKind{StringParameter}},                       // Generator.java:1889, String exprType
 	{4357, "The only expression allowed as a fact in a HIDE is \nthe name of a theorem, assumption, or step.", nil}, // UseOrHideNode.java:100
+	// OpDefNode.match, run by the OpApplNode constructor.
+	{4003, "Internal error: Operator '%s' indicates that it requires \na negative number of arguments.", []ParameterKind{ObjectIdentityParameter}}, // OpDefNode.java:869, UniqueString getName()
+	{4004, "Operator used in argument number %s has incorrect number of arguments.", []ParameterKind{IntParameter}},                                // OpDefNode.java:849, int i+1
 }
 
 func generationSourceSignature(code int, format string) ([]ParameterKind, bool) {

@@ -229,9 +229,9 @@ func TestPublicCheckHonestIncomplete(t *testing.T) {
 	if r.Completion != CompletionIncomplete || len(r.Diagnostics) != 1 || r.Diagnostics[0].Code != CodeIncomplete || r.Diagnostics[0].Severity != SeverityInfo {
 		t.Fatalf("%+v", r)
 	}
-	// An unported construct (a selector continuing through a LET-local
-	// INSTANCE marker) stays incomplete.
-	r = checkText(t, "", "Root.tla", "---- MODULE Root ----\n---- MODULE Inner ----\nk == 1\n====\nV == LET I == INSTANCE Inner IN 1\nASSUME V!:!I!k = 1\n====\n", nil)
+	// An unported construct (a LET-local INSTANCE marker named as a
+	// fact, which SANY returns as the fact itself) stays incomplete.
+	r = checkText(t, "", "Root.tla", "---- MODULE Root ----\n---- MODULE Inner ----\nk == 1\n====\nV == LET I == INSTANCE Inner IN 1\nTHEOREM TRUE BY V!:!I\n====\n", nil)
 	if r.Completion != CompletionIncomplete || r.Diagnostics[len(r.Diagnostics)-1].Code != CodeIncomplete {
 		t.Fatalf("%+v", r)
 	}

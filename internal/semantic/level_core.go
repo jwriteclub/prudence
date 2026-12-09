@@ -377,6 +377,12 @@ func (c *levelChecker) checkNode(n any, iter int) (bool, error) {
 			return s.correct, nil
 		}
 		if v.kind == 6 {
+			// A ModuleInstanceKind marker has no body, so Java throws a
+			// NullPointerException at OpDefNode.java:1071 (reachable through an
+			// OpArgNode, e.g. an implicit substitution c <- c for a CONSTANT
+			// c(_) and a module instance c(x)). OpApplNode uses report an error
+			// in OpDefNode.match first (OpDefNode.java:766), so level checking
+			// never starts. Java crashes stay port-incomplete.
 			return false, c.unported("level.operation.instance-marker-definition")
 		}
 		if v.body == nil {
@@ -1064,7 +1070,7 @@ func (c *levelChecker) checkRecursiveSections(defs []*userOpDefNode, errors *Err
 			if d.inRecursive {
 				for i, v := range s.maxLevels {
 					if v < 2 {
-						loc, e := levelTreeLocation(&d.semanticHeader)
+						loc, e := c.levelTreeLocation(&d.semanticHeader)
 						if e != nil {
 							return e
 						}
@@ -1180,11 +1186,11 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 				return c.unported("level.precondition.operator-argument-arity")
 			}
 			for j := 0; j < alen; j++ {
-				min, e := levelMin(op, i, j)
+				min, e := c.levelMin(op, i, j)
 				if e != nil {
 					return e
 				}
-				max, e := levelMax(ad, arg.operator, j)
+				max, e := c.levelMax(ad, arg.operator, j)
 				if e != nil {
 					return e
 				}
@@ -1198,7 +1204,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 							if n.operator.header().name == nil {
 								return c.unported("level.precondition.unnamed-operator")
 							}
-							loc, e := levelTreeLocation(&n.semanticHeader)
+							loc, e := c.levelTreeLocation(&n.semanticHeader)
 							if e != nil {
 								return e
 							}
@@ -1216,11 +1222,11 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 					return e
 				}
 				for k := 0; k < alen; k++ {
-					cond, e := levelCond(op, i, j, k)
+					cond, e := c.levelCond(op, i, j, k)
 					if e != nil {
 						return e
 					}
-					max, e := levelMax(ad, arg.operator, k)
+					max, e := c.levelMax(ad, arg.operator, k)
 					if e != nil {
 						return e
 					}
@@ -1234,7 +1240,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 							return e
 						}
 						if left && right {
-							loc, e := levelTreeLocation(&n.semanticHeader)
+							loc, e := c.levelTreeLocation(&n.semanticHeader)
 							if e != nil {
 								return e
 							}
@@ -1271,7 +1277,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 					return false, e
 				}
 				if ok {
-					loc, e := levelTreeLocation(&n.semanticHeader)
+					loc, e := c.levelTreeLocation(&n.semanticHeader)
 					if e != nil {
 						return false, e
 					}
@@ -1307,11 +1313,11 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 				if p.identity == 0 {
 					return false, c.unported("level.precondition.bound-parameter-shape")
 				}
-				loc, e := levelTreeLocation(&n.semanticHeader)
+				loc, e := c.levelTreeLocation(&n.semanticHeader)
 				if e != nil {
 					return false, e
 				}
-				ploc, e := levelTreeLocation(&p.semanticHeader)
+				ploc, e := c.levelTreeLocation(&p.semanticHeader)
 				if e != nil {
 					return false, e
 				}
@@ -1514,14 +1520,14 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 					return false, e
 				}
 				for k := 0; k < alen; k++ {
-					cond, e := levelCond(op, i, j, k)
+					cond, e := c.levelCond(op, i, j, k)
 					if e != nil {
 						return false, e
 					}
 					if !cond {
 						continue
 					}
-					max, e := levelMax(ad, arg.operator, k)
+					max, e := c.levelMax(ad, arg.operator, k)
 					if e != nil {
 						return false, e
 					}
@@ -1560,7 +1566,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 			if e != nil {
 				return e
 			}
-			max, e := levelMax(d, actual.operator, t.pos)
+			max, e := c.levelMax(d, actual.operator, t.pos)
 			if e != nil {
 				return e
 			}
@@ -1608,7 +1614,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 			return false, c.unported("level.precondition.operator-argument-arity")
 		}
 		for j := 0; j < alen; j++ {
-			min, e := levelMin(op, i, j)
+			min, e := c.levelMin(op, i, j)
 			if e != nil {
 				return false, e
 			}
@@ -1622,7 +1628,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 				return false, e
 			}
 			for k := 0; k < alen; k++ {
-				cond, e := levelCond(op, i, j, k)
+				cond, e := c.levelCond(op, i, j, k)
 				if e != nil {
 					return false, e
 				}
@@ -1741,7 +1747,7 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 				return false, e
 			}
 			for k := 0; k < alen; k++ {
-				cond, e := levelCond(op, i, j, k)
+				cond, e := c.levelCond(op, i, j, k)
 				if e != nil {
 					return false, e
 				}
@@ -1759,16 +1765,18 @@ func (c *levelChecker) checkDefinitionApplication(n *opApplNode, s *levelState, 
 	return c.specialTemporal(n, s)
 }
 
-func levelTreeLocation(h *semanticHeader) (Location, error) {
+// levelTreeLocation is the Location of a node's syntax tree, as the level
+// checker passes it to Errors. Each unmappable shape stops at a named site.
+func (c *levelChecker) levelTreeLocation(h *semanticHeader) (Location, error) {
 	if h == nil {
-		return Location{}, ErrPortIncomplete
+		return Location{}, c.unported("level.precondition.location-node")
 	}
 	if h.tree == nil {
 		return Location{Null: true, Name: "--unknown--", NamePresent: true}, nil
 	}
 	l := h.tree.Location()
 	if l == nil || h.owner == nil {
-		return Location{}, ErrPortIncomplete
+		return Location{}, c.unported("level.mapping.location-unavailable")
 	}
 	out := Location{SourceTree: h.tree, BeginLine: int(l.BeginLine()), BeginColumn: int(l.BeginColumn()), EndLine: int(l.EndLine()), EndColumn: int(l.EndColumn())}
 	if src := l.Source(); src != nil {
@@ -1776,11 +1784,11 @@ func levelTreeLocation(h *semanticHeader) (Location, error) {
 		out.Name = string(utf16.Decode(units))
 		round := utf16.Encode([]rune(out.Name))
 		if len(round) != len(units) {
-			return Location{}, ErrPortIncomplete
+			return Location{}, c.unported("level.mapping.location-source-name")
 		}
 		for i := range units {
 			if units[i] != round[i] {
-				return Location{}, ErrPortIncomplete
+				return Location{}, c.unported("level.mapping.location-source-name")
 			}
 		}
 		out.NamePresent = true
@@ -1828,7 +1836,7 @@ func (c *levelChecker) checkNew(n *newSymbNode, s *levelState, iter int) (bool, 
 		}
 		if s.level == 3 {
 			s.correct = false
-			loc, e := levelTreeLocation(&n.semanticHeader)
+			loc, e := c.levelTreeLocation(&n.semanticHeader)
 			if e != nil {
 				return false, e
 			}
@@ -1929,7 +1937,7 @@ func (c *levelChecker) checkAssume(n *assumeNode, s *levelState, iter int) (bool
 		return false, e
 	}
 	if body.level != 0 {
-		loc, e := levelTreeLocation(&n.semanticHeader)
+		loc, e := c.levelTreeLocation(&n.semanticHeader)
 		if e != nil {
 			return false, e
 		}
@@ -2034,7 +2042,7 @@ func (c *levelChecker) temporalProof(proof levelNode) error {
 				return err
 			}
 			if state.level != 0 {
-				loc, err := levelTreeLocation(&app.semanticHeader)
+				loc, err := c.levelTreeLocation(&app.semanticHeader)
 				if err != nil {
 					return err
 				}
@@ -2113,7 +2121,7 @@ func (c *levelChecker) checkTheorem(n *theoremNode, s *levelState, iter int) (bo
 					return false, e
 				}
 				if v.level != 0 {
-					loc, e := levelTreeLocation(r.levelHeader())
+					loc, e := c.levelTreeLocation(r.levelHeader())
 					if e != nil {
 						return false, e
 					}
@@ -2594,7 +2602,7 @@ func (c *levelChecker) checkModule(m *moduleNode, s *levelState, iter int) (bool
 }
 
 func (c *levelChecker) instanceError(n *instanceNode, code int, format string, params ...Parameter) error {
-	loc, e := levelTreeLocation(&n.semanticHeader)
+	loc, e := c.levelTreeLocation(&n.semanticHeader)
 	if e != nil {
 		return e
 	}
@@ -2903,7 +2911,7 @@ func (c *levelChecker) specialTemporal(n *opApplNode, s *levelState) (bool, erro
 		return c.data(n.operands[i])
 	}
 	issue := func(code int, msg string, params ...Parameter) error {
-		loc, e := levelTreeLocation(&n.semanticHeader)
+		loc, e := c.levelTreeLocation(&n.semanticHeader)
 		if e != nil {
 			return e
 		}
@@ -2982,7 +2990,7 @@ func (c *levelChecker) specialTemporal(n *opApplNode, s *levelState) (bool, erro
 				return false, e
 			}
 			if v.level == 2 {
-				loc, e := levelTreeLocation(r.levelHeader())
+				loc, e := c.levelTreeLocation(r.levelHeader())
 				if e != nil {
 					return false, e
 				}
@@ -2996,30 +3004,34 @@ func (c *levelChecker) specialTemporal(n *opApplNode, s *levelState) (bool, erro
 	return s.correct, nil
 }
 
-func levelMin(s *levelState, i, j int) (int, error) {
+// levelMin, levelCond and levelMax read an operator's minMaxLevel,
+// opLevelCond and maxLevels arrays. An index outside them is an
+// ArrayIndexOutOfBoundsException in Java (OpApplNode.java:551-571, 755-775),
+// which the port does not model; it stops as a named level precondition.
+func (c *levelChecker) levelMin(s *levelState, i, j int) (int, error) {
 	if s.minMax == nil {
 		return 0, nil
 	}
 	if i < 0 || i >= len(s.minMax) || j < 0 || j >= len(s.minMax[i]) {
-		return 0, ErrPortIncomplete
+		return 0, c.unported("level.precondition.min-max-level-index")
 	}
 	return s.minMax[i][j], nil
 }
-func levelCond(s *levelState, i, j, k int) (bool, error) {
+func (c *levelChecker) levelCond(s *levelState, i, j, k int) (bool, error) {
 	if s.conditions == nil {
 		return false, nil
 	}
 	if i < 0 || i >= len(s.conditions) || j < 0 || j >= len(s.conditions[i]) || k < 0 || k >= len(s.conditions[i][j]) {
-		return false, ErrPortIncomplete
+		return false, c.unported("level.precondition.op-level-cond-index")
 	}
 	return s.conditions[i][j][k], nil
 }
-func levelMax(s *levelState, n leafNode, i int) (int, error) {
+func (c *levelChecker) levelMax(s *levelState, n leafNode, i int) (int, error) {
 	if nodeArity(n) == -1 {
 		i = 0
 	}
 	if i < 0 || i >= len(s.maxLevels) {
-		return 0, ErrPortIncomplete
+		return 0, c.unported("level.precondition.max-level-index")
 	}
 	return s.maxLevels[i], nil
 }

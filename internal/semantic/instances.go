@@ -83,20 +83,10 @@ func (g *generator) processSubst(tree *generated.SyntaxTreeNode, children []*gen
 			}
 			expr = &opApplNode{exprHeader: eh, operator: rhs, operands: make([]exprOrOpArg, 0), ranges: make([]exprNode, 0)}
 			g.pool.history.attach(expr, ticket)
-			if nodeArity(rhs) != 0 {
-				loc, err := g.diagnosticLocation(tree)
-				if err != nil {
-					return nil, err
-				}
-				switch rhs.(type) {
-				case *opDeclNode:
-					err = addError(g.table.errors, 4004, loc, "Operator used with the wrong number of arguments.")
-				case *userOpDefNode, *builtinOpDefNode:
-					err = addError(g.table.errors, 4004, loc, "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments.", Parameter{Kind: IntParameter, Integer: 0}, nameParam(rhs.header().name), Parameter{Kind: IntParameter, Integer: int64(nodeArity(rhs))})
-				}
-				if err != nil {
-					return nil, err
-				}
+			// SubstInNode.java:191 builds the c <- c OpApplNode with
+			// constructor 2, which calls rhs.match (OpApplNode.java:163).
+			if err = g.matchImplicitSubstitution(rhs, tree); err != nil {
+				return nil, err
 			}
 		} else {
 			ticket := g.pool.history.event("OpArgNode", 8)
@@ -199,6 +189,51 @@ func (g *generator) processSubst(tree *generated.SyntaxTreeNode, children []*gen
 	}
 	return template, nil
 }
+
+// matchImplicitSubstitution ports SymbolNode.match for the zero-argument
+// OpApplNode of an implicit substitution c <- c (SubstInNode.java:191). The
+// error location is that of the OpApplNode's tree node, the INSTANCE syntax
+// (OpDefNode.java:759). FormalParamNode.match (FormalParamNode.java:55),
+// ThmOrAssumpDefNode.match (ThmOrAssumpDefNode.java:281) and ModuleNode.match
+// (ModuleNode.java:708) report nothing.
+func (g *generator) matchImplicitSubstitution(rhs leafNode, tree *generated.SyntaxTreeNode) error {
+	var format string
+	var params []Parameter
+	switch op := rhs.(type) {
+	case *opDeclNode:
+		// OpDeclNode.java:82
+		if op.arity == 0 {
+			return nil
+		}
+		format = "Operator used with the wrong number of arguments." // OpDeclNode.java:84
+	case *userOpDefNode:
+		if op.kind == 6 {
+			// OpDefNode.java:766: a module instance under an OpApplNode.
+			format = "Module instance identifier where operator should be." // OpDefNode.java:771
+		} else if op.arity == -1 || len(op.params) == 0 {
+			// OpDefNode.java:776 (no args to reject) and 810.
+			return nil
+		} else {
+			format = "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments." // OpDefNode.java:814
+			params = []Parameter{{Kind: IntParameter, Integer: 0}, nameParam(op.name), {Kind: IntParameter, Integer: int64(len(op.params))}}
+		}
+	case *builtinOpDefNode:
+		// OpDefNode.java:776 (no args to reject) and 810.
+		if op.arity == -1 || len(op.params) == 0 {
+			return nil
+		}
+		format = "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments." // OpDefNode.java:814
+		params = []Parameter{{Kind: IntParameter, Integer: 0}, nameParam(op.name), {Kind: IntParameter, Integer: int64(len(op.params))}}
+	default:
+		return nil
+	}
+	loc, err := g.diagnosticLocation(tree)
+	if err != nil {
+		return err
+	}
+	return addError(g.table.errors, 4004, loc, format, params...)
+}
+
 func (g *generator) checkSubstitutionArity(d *opDeclNode, rhs exprOrOpArg) error {
 	actual := 0
 	if a, ok := rhs.(*opArgNode); ok {
@@ -340,6 +375,9 @@ type moduleDefinitionOutput struct {
 	defs     []leafNode
 	marker   *userOpDefNode
 	instance *instanceNode
+	// nullODN reports processModuleDefinition's early nullODN return
+	// (Generator.java:4805-4811): nothing was appended to defs or insts.
+	nullODN bool
 }
 
 // localInstance generates an unnamed top-level INSTANCE.
@@ -636,9 +674,34 @@ func (g *generator) moduleDefinition(tree *generated.SyntaxTreeNode, current *mo
 	if e != nil {
 		return e
 	}
+	// Generator.java:4802-4803: getContext tries symbolTable.resolveModule
+	// and then moduleTable.getContext; resolveModule itself falls back to
+	// moduleTable.getModuleNode. Every ExternalModuleTable entry carries both
+	// a context and a module node (SANY.java:455-457), so the two lookups
+	// fail together, when the instancee is neither in scope nor external.
 	v, e := g.table.resolve(targetName, true)
 	if e != nil {
 		return e
+	}
+	if v == nil && !g.externalComplete {
+		return g.unported("generator.construct.module-definition")
+	}
+	if v == nil {
+		// Generator.java:4805-4812: the error is recorded and nullODN is
+		// returned without popping parmCtxt, so a parameter context pushed
+		// above stays on the symbol table stack, as in Java.
+		scopeOpen = false
+		loc, e := g.diagnosticLocation(children[1])
+		if e != nil {
+			return e
+		}
+		if e = addError(g.table.errors, 4003, loc, "Module %s does not have a context.", nameStringParam(targetName)); e != nil {
+			return e
+		}
+		if out != nil {
+			out.nullODN = true
+		}
+		return nil
 	}
 	target, ok := v.(*moduleNode)
 	if !ok {

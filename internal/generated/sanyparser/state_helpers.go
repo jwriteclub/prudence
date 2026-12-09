@@ -3,7 +3,7 @@
 
 // Derived from tla+.jj, Copyright (c) 2003 Compaq Corporation,
 // distributed under the MIT license. See NOTICE.
-// Source SHA-256: bfc981f31c205333f478b773ab108159b5e2d339b659d33b0f920d56ebf4253d
+// Source SHA-256: 5d283fb6b1f4b94e52ae5e291dbb923c2b52dd67accdad4aa00343607140040a
 package generated
 
 import (
@@ -301,6 +301,73 @@ func (s *SANYState) isLabel(n *SyntaxTreeNode, check func() error) (bool, error)
 	}
 	return true, nil
 }
+func (s *SANYState) rejectAtLabel(node *SyntaxTreeNode, check func() error) error {
+	if node == nil {
+		return errors.New("sany: nil label node")
+	}
+	genId := node
+	if node.IsKind(N_OpApplication) {
+		var err error
+		genId, err = childAt(node, 0)
+		if err != nil {
+			return err
+		}
+		opArgs, err := childAt(node, 1)
+		if err != nil {
+			return err
+		}
+		if opArgs == nil {
+			return errors.New("sany: nil op args")
+		}
+		heirs := opArgs.Heirs()
+		for i := 1; i < len(heirs); i += 2 {
+			if err := stateCheck(check); err != nil {
+				return err
+			}
+			arg := heirs[i]
+			if arg == nil {
+				return errors.New("sany: nil label argument")
+			}
+			if !arg.IsKind(N_GeneralId) {
+				continue
+			}
+			argId, err := childAt(arg, 1)
+			if err != nil {
+				return err
+			}
+			if argId == nil {
+				return errors.New("sany: nil label parameter")
+			}
+			if argId.image == s.At {
+				msg := "The @ symbol has special syntactic meaning and cannot be used as a label parameter at " + argId.Location().String() + "."
+				return parserrt.NewBindingRejection(msg, nodePosition(argId), nil)
+			}
+		}
+	}
+	id, err := childAt(genId, 1)
+	if err != nil {
+		return err
+	}
+	if id == nil {
+		return errors.New("sany: nil label name")
+	}
+	if id.image == s.At {
+		msg := "The @ symbol has special syntactic meaning and cannot be used as a label name at " + id.Location().String() + "."
+		return parserrt.NewBindingRejection(msg, nodePosition(id), nil)
+	}
+	return nil
+}
+
+func (s *SANYState) rejectAtField(id *SyntaxTreeNode) error {
+	if id == nil {
+		return errors.New("sany: nil record field selector")
+	}
+	if id.image == s.At {
+		msg := "The @ symbol has special syntactic meaning and cannot be used as a record field selector at " + id.Location().String() + "."
+		return parserrt.NewBindingRejection(msg, nodePosition(id), nil)
+	}
+	return nil
+}
 func (s *SANYState) labelDoesNotChangeParse(n *SyntaxTreeNode, op *Operator) (bool, error) {
 	if n == nil {
 		return false, errors.New("sany: nil labeled expression")
@@ -382,6 +449,7 @@ func matchFcnConst(v localTokenView, check func() error) (bool, error) {
 	}
 	if t.Kind == tokenLAB {
 		count := int32(1)
+		at := false
 		for count != 0 {
 			if e = stateCheck(check); e != nil {
 				return false, e
@@ -396,9 +464,15 @@ func matchFcnConst(v localTokenView, check func() error) (bool, error) {
 			if t.Kind == tokenRAB {
 				count--
 			}
+			if t.Kind == tokenIdentifier && t.Image == "@" {
+				at = true
+			}
 			if t.Kind == tokenEOF {
 				return false, nil
 			}
+		}
+		if at {
+			return false, nil
 		}
 		t, e = NextPreviewToken(v, t)
 		if e != nil {
@@ -407,6 +481,9 @@ func matchFcnConst(v localTokenView, check func() error) (bool, error) {
 		return t.Kind == tokenIN, nil
 	}
 	if t.Kind == tokenIdentifier {
+		if t.Image == "@" {
+			return false, nil
+		}
 		t, e = NextPreviewToken(v, t)
 		if e != nil {
 			return false, e
@@ -419,7 +496,7 @@ func matchFcnConst(v localTokenView, check func() error) (bool, error) {
 			if e != nil {
 				return false, e
 			}
-			if t.Kind != tokenIdentifier {
+			if t.Kind != tokenIdentifier || t.Image == "@" {
 				return false, nil
 			}
 			t, e = NextPreviewToken(v, t)

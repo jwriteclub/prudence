@@ -11,7 +11,7 @@ import (
 	"github.com/jwriteclub/prudence/internal/recursion"
 )
 
-const RecognizerAuditJSON = "{\"entry\":\"CompilationUnit\",\"parser_source_sha256\":\"bd70172f1562dd2f90412728eab3a43eba3a47dcda83d064fd1d980169ecf4b1\",\"role\":\"bound-parser-source\",\"reason\":\"One-shot parser class state and grammar-root helpers are bound to the SANY support implementation; action and helper conformance remains subject to validation.\",\"static_lifecycle\":\"STATIC=false one-shot invocation; constructor, ReInit and parse wrapper equivalence are not established.\",\"static\":false}"
+const RecognizerAuditJSON = "{\"entry\":\"CompilationUnit\",\"parser_source_sha256\":\"4efaf6aebafe635854c3be6d1a2237d656daeeb250c2dcd507259e4c0c7e185e\",\"role\":\"bound-parser-source\",\"reason\":\"One-shot parser class state and grammar-root helpers are bound to the SANY support implementation; action and helper conformance remains subject to validation.\",\"static_lifecycle\":\"STATIC=false one-shot invocation; constructor, ReInit and parse wrapper equivalence are not established.\",\"static\":false}"
 
 type recognizer struct {
 	c      *parserrt.Cursor
@@ -190,6 +190,10 @@ type FramePostfixOp struct {
 	Result *SyntaxTreeNode
 }
 type FrameIdentifier struct {
+	T      *lexer.Token
+	Result *SyntaxTreeNode
+}
+type FrameExprIdentifier struct {
 	T      *lexer.Token
 	Result *SyntaxTreeNode
 }
@@ -745,7 +749,7 @@ func (r *recognizer) production0(f *FramePrefixOpToken) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion59721(r, f); err != nil {
+	if err = sanyPrefixOpTokenDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -843,7 +847,7 @@ func (r *recognizer) production0(f *FramePrefixOpToken) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion59897(r, f)
+		returnNow, actionErr := sanyPrefixOpTokenAction_d768fc4a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -875,7 +879,7 @@ func (r *recognizer) production1(f *FrameNEPrefixOpToken) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion60248(r, f); err != nil {
+	if err = sanyNEPrefixOpTokenDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -981,7 +985,7 @@ func (r *recognizer) production1(f *FrameNEPrefixOpToken) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion60491(r, f)
+		returnNow, actionErr := sanyNEPrefixOpTokenAction_d768fc4a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -1013,7 +1017,7 @@ func (r *recognizer) production2(f *FrameInfixOpToken) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion60531(r, f); err != nil {
+	if err = sanyInfixOpTokenDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -2319,7 +2323,7 @@ func (r *recognizer) production2(f *FrameInfixOpToken) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion63838(r, f)
+		returnNow, actionErr := sanyInfixOpTokenAction_d768fc4a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2351,7 +2355,7 @@ func (r *recognizer) production3(f *FramePostfixOpToken) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion63880(r, f); err != nil {
+	if err = sanyPostfixOpTokenDecl_e7ca9a7a(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -2401,7 +2405,7 @@ func (r *recognizer) production3(f *FramePostfixOpToken) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion63957(r, f)
+		returnNow, actionErr := sanyPostfixOpTokenAction_d768fc4a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2433,7 +2437,7 @@ func (r *recognizer) production4(f *FrameCompilationUnit) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion64009(r, f); err != nil {
+	if err = sanyCompilationUnitDecl_562ce825(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -2470,7 +2474,7 @@ func (r *recognizer) production4(f *FrameCompilationUnit) (err error) {
 		f.TempASTN = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion64093(r, f)
+		returnNow, actionErr := sanyCompilationUnitAction_3c859364(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2482,7 +2486,7 @@ func (r *recognizer) production4(f *FrameCompilationUnit) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion64227(r, f)
+		returnNow, actionErr := sanyCompilationUnitAction_e265bbeb(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2514,7 +2518,7 @@ func (r *recognizer) production5(f *FramePrelude) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion64267(r, f); err != nil {
+	if err = sanyPreludeDecl_257c1be9(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -2581,14 +2585,14 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion64348(r, f); err != nil {
+	if err = sanyModuleDecl_2dfa9a83(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
 		return err
 	}
 	{
-		returnNow, actionErr := sanyRegion64510(r, f)
+		returnNow, actionErr := sanyModuleAction_60502efc(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2604,7 +2608,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion64543(r, f)
+		commit, err = sanyModuleAssign_b9c18f4b(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -2632,7 +2636,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion64568(r, f)
+		returnNow, actionErr := sanyModuleAction_9f336ddd(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2648,7 +2652,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion64619(r, f)
+		commit, err = sanyModuleAssign_82dfe249(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -2676,7 +2680,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion64640(r, f)
+		returnNow, actionErr := sanyModuleAction_b6a3a1c5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2692,7 +2696,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion64673(r, f)
+		commit, err = sanyModuleAssign_c0dd62ba(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -2720,7 +2724,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion64691(r, f)
+		returnNow, actionErr := sanyModuleAction_dd485347(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2736,7 +2740,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion64737(r, f)
+		commit, err = sanyModuleAssign_0fbbacf5(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -2764,7 +2768,7 @@ func (r *recognizer) production6(f *FrameModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion64760(r, f)
+		returnNow, actionErr := sanyModuleAction_67682c6f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2796,14 +2800,14 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion64968(r, f); err != nil {
+	if err = sanyBeginModuleDecl_b37271e9(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
 		return err
 	}
 	{
-		returnNow, actionErr := sanyRegion65057(r, f)
+		returnNow, actionErr := sanyBeginModuleAction_0b27054b(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2850,7 +2854,7 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion65153(r, f)
+		returnNow, actionErr := sanyBeginModuleAction_2b4dde99(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2862,7 +2866,7 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion65195(r, f)
+		returnNow, actionErr := sanyBeginModuleAction_82023bec(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2878,7 +2882,7 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion65296(r, f)
+		commit, err = sanyBeginModuleAssign_82dfe249(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -2906,7 +2910,7 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion65319(r, f)
+		returnNow, actionErr := sanyBeginModuleAction_1dc1ced7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2925,7 +2929,7 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion65410(r, f)
+		returnNow, actionErr := sanyBeginModuleAction_12cb50c8(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2937,7 +2941,7 @@ func (r *recognizer) production7(f *FrameBeginModule) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion65455(r, f)
+		returnNow, actionErr := sanyBeginModuleAction_aed95a6d(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -2969,7 +2973,7 @@ func (r *recognizer) production8(f *FrameEndModule) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion65552(r, f); err != nil {
+	if err = sanyEndModuleDecl_753cb6d1(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -2983,7 +2987,7 @@ func (r *recognizer) production8(f *FrameEndModule) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion65636(r, f)
+		returnNow, actionErr := sanyEndModuleAction_4692c9d9(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3015,7 +3019,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion65766(r, f); err != nil {
+	if err = sanyExtendsDecl_332e1a88(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -3036,7 +3040,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion65846(r, f)
+				returnNow, actionErr := sanyExtendsAction_c5da3af8(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -3048,7 +3052,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion65887(r, f)
+				returnNow, actionErr := sanyExtendsAction_82023bec(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -3070,7 +3074,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion66006(r, f)
+				returnNow, actionErr := sanyExtendsAction_c23ee18d(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -3082,7 +3086,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion66052(r, f)
+				returnNow, actionErr := sanyExtendsAction_1719ffa7(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -3113,7 +3117,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion66113(r, f)
+							returnNow, actionErr := sanyExtendsAction_1a96508e(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -3125,7 +3129,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 							}
 						}
 						{
-							returnNow, actionErr := sanyRegion66155(r, f)
+							returnNow, actionErr := sanyExtendsAction_3c2c0070(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -3147,7 +3151,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion66275(r, f)
+							returnNow, actionErr := sanyExtendsAction_c23ee18d_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -3169,7 +3173,7 @@ func (r *recognizer) production9(f *FrameExtends) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion66330(r, f)
+		returnNow, actionErr := sanyExtendsAction_9f4bf3c3(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3201,7 +3205,7 @@ func (r *recognizer) production10(f *FrameBody) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion66461(r, f); err != nil {
+	if err = sanyBodyDecl_9f6a74a4(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -3235,7 +3239,7 @@ loop3:
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion66668(r, f)
+							returnNow, actionErr := sanyBodyAction_4200aa2f(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -3340,7 +3344,7 @@ loop3:
 																return err
 															}
 															var childFrame FrameAssumption
-															if err = r.production32(&childFrame); err != nil {
+															if err = r.production33(&childFrame); err != nil {
 																return err
 															}
 															f.Tn = childFrame.Result
@@ -3359,7 +3363,7 @@ loop3:
 																		return err
 																	}
 																	var childFrame FrameTheorem
-																	if err = r.production36(&childFrame); err != nil {
+																	if err = r.production37(&childFrame); err != nil {
 																		return err
 																	}
 																	f.Tn = childFrame.Result
@@ -3383,7 +3387,7 @@ loop3:
 																			f.Tn = childFrame.Result
 																		}
 																		{
-																			returnNow, actionErr := sanyRegion67064(r, f)
+																			returnNow, actionErr := sanyBodyAction_ae765678(r, f)
 																			if actionErr != nil {
 																				return parserrt.BoundCallbackError(actionErr)
 																			}
@@ -3399,7 +3403,7 @@ loop3:
 																		{
 																			matched := true
 																			if matched {
-																				matched, err = r.evalPredicate(nil, sanyRegion67098)
+																				matched, err = r.evalPredicate(nil, sanyBodyPred_f4b02ec4)
 																				if err != nil {
 																					return err
 																				}
@@ -3410,7 +3414,7 @@ loop3:
 																						return err
 																					}
 																					var childFrame FrameUseOrHideOrBy
-																					if err = r.production38(&childFrame); err != nil {
+																					if err = r.production39(&childFrame); err != nil {
 																						return err
 																					}
 																					f.Tn = childFrame.Result
@@ -3434,7 +3438,7 @@ loop3:
 					}
 				}
 				{
-					returnNow, actionErr := sanyRegion67242(r, f)
+					returnNow, actionErr := sanyBodyAction_068bd727(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3451,7 +3455,7 @@ loop3:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion67264(r, f)
+		returnNow, actionErr := sanyBodyAction_8f961131(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3483,7 +3487,7 @@ func (r *recognizer) production11(f *FrameVariableDeclaration) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion67388(r, f); err != nil {
+	if err = sanyVariableDeclarationDecl_8ee3ab28(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -3497,7 +3501,7 @@ func (r *recognizer) production11(f *FrameVariableDeclaration) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion67534(r, f)
+		returnNow, actionErr := sanyVariableDeclarationAction_f2661b11(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3509,7 +3513,7 @@ func (r *recognizer) production11(f *FrameVariableDeclaration) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion67576(r, f)
+		returnNow, actionErr := sanyVariableDeclarationAction_97192e4f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3531,7 +3535,7 @@ func (r *recognizer) production11(f *FrameVariableDeclaration) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion67626(r, f)
+		returnNow, actionErr := sanyVariableDeclarationAction_3f75ef23(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3543,7 +3547,7 @@ func (r *recognizer) production11(f *FrameVariableDeclaration) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion67645(r, f)
+		returnNow, actionErr := sanyVariableDeclarationAction_1719ffa7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3574,7 +3578,7 @@ loop4:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion67706(r, f)
+					returnNow, actionErr := sanyVariableDeclarationAction_cb649d18(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3586,7 +3590,7 @@ loop4:
 					}
 				}
 				{
-					returnNow, actionErr := sanyRegion67750(r, f)
+					returnNow, actionErr := sanyVariableDeclarationAction_97192e4f_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3608,7 +3612,7 @@ loop4:
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion67802(r, f)
+					returnNow, actionErr := sanyVariableDeclarationAction_3f75ef23_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3626,7 +3630,7 @@ loop4:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion67828(r, f)
+		returnNow, actionErr := sanyVariableDeclarationAction_4b5ac35f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3658,7 +3662,7 @@ func (r *recognizer) production12(f *FrameParamDeclaration) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion67968(r, f); err != nil {
+	if err = sanyParamDeclarationDecl_96cd77f0(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -3675,7 +3679,7 @@ func (r *recognizer) production12(f *FrameParamDeclaration) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion68113(r, f)
+		returnNow, actionErr := sanyParamDeclarationAction_068bd727(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3687,7 +3691,7 @@ func (r *recognizer) production12(f *FrameParamDeclaration) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion68130(r, f)
+		returnNow, actionErr := sanyParamDeclarationAction_36a1f122(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3709,7 +3713,7 @@ func (r *recognizer) production12(f *FrameParamDeclaration) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion68207(r, f)
+		returnNow, actionErr := sanyParamDeclarationAction_068bd727_2(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3721,7 +3725,7 @@ func (r *recognizer) production12(f *FrameParamDeclaration) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion68224(r, f)
+		returnNow, actionErr := sanyParamDeclarationAction_2087a2a7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3752,7 +3756,7 @@ loop5:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion68264(r, f)
+					returnNow, actionErr := sanyParamDeclarationAction_a1d882ec(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3764,7 +3768,7 @@ loop5:
 					}
 				}
 				{
-					returnNow, actionErr := sanyRegion68307(r, f)
+					returnNow, actionErr := sanyParamDeclarationAction_36a1f122_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3786,7 +3790,7 @@ loop5:
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion68386(r, f)
+					returnNow, actionErr := sanyParamDeclarationAction_068bd727_3(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3804,7 +3808,7 @@ loop5:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion68410(r, f)
+		returnNow, actionErr := sanyParamDeclarationAction_caf49f78(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3836,7 +3840,7 @@ func (r *recognizer) production13(f *FrameParamSubDecl) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion68769(r, f); err != nil {
+	if err = sanyParamSubDeclDecl_76667004(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -3850,7 +3854,7 @@ func (r *recognizer) production13(f *FrameParamSubDecl) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion68873(r, f)
+		returnNow, actionErr := sanyParamSubDeclAction_c96f7383(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3862,7 +3866,7 @@ func (r *recognizer) production13(f *FrameParamSubDecl) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion68998(r, f)
+		returnNow, actionErr := sanyParamSubDeclAction_63f3b73e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3894,7 +3898,7 @@ func (r *recognizer) production14(f *FrameRecursive) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion69518(r, f); err != nil {
+	if err = sanyRecursiveDecl_8bf65726(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -3908,7 +3912,7 @@ func (r *recognizer) production14(f *FrameRecursive) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion69627(r, f)
+		returnNow, actionErr := sanyRecursiveAction_a2abedb8(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3930,7 +3934,7 @@ func (r *recognizer) production14(f *FrameRecursive) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion69762(r, f)
+		returnNow, actionErr := sanyRecursiveAction_c7bdba04(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -3961,7 +3965,7 @@ loop6:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion69853(r, f)
+					returnNow, actionErr := sanyRecursiveAction_00eead9e(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -3983,7 +3987,7 @@ loop6:
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion69996(r, f)
+					returnNow, actionErr := sanyRecursiveAction_20658179(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -4001,7 +4005,7 @@ loop6:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion70084(r, f)
+		returnNow, actionErr := sanyRecursiveAction_afeb7302(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -4033,7 +4037,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion70216(r, f); err != nil {
+	if err = sanyConstantDeclarationItemsDecl_1a38be4f(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -4057,7 +4061,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion70376(r, f)
+				returnNow, actionErr := sanyConstantDeclarationItemsAction_f20a1f8a(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4084,7 +4088,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion71338(r, f)
+						returnNow, actionErr := sanyConstantDeclarationItemsAction_4acf93b5(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4103,7 +4107,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion71415(r, f)
+						returnNow, actionErr := sanyConstantDeclarationItemsAction_6262d5e5(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4134,7 +4138,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion71505(r, f)
+									returnNow, actionErr := sanyConstantDeclarationItemsAction_4acf93b5_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -4153,7 +4157,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion71586(r, f)
+									returnNow, actionErr := sanyConstantDeclarationItemsAction_6262d5e5_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -4178,7 +4182,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion71681(r, f)
+						returnNow, actionErr := sanyConstantDeclarationItemsAction_cb649d18(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4204,7 +4208,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion71824(r, f)
+				returnNow, actionErr := sanyConstantDeclarationItemsAction_1cb70d22(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4223,7 +4227,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion71900(r, f)
+				returnNow, actionErr := sanyConstantDeclarationItemsAction_cb649d18_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4243,7 +4247,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion71957(r, f)
+				returnNow, actionErr := sanyConstantDeclarationItemsAction_75755fce(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4272,7 +4276,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion72089(r, f)
+						returnNow, actionErr := sanyConstantDeclarationItemsAction_e3954abe(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4291,7 +4295,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion72223(r, f)
+						returnNow, actionErr := sanyConstantDeclarationItemsAction_cb649d18_3(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4314,7 +4318,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion72292(r, f)
+						returnNow, actionErr := sanyConstantDeclarationItemsAction_7326b44e(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4336,7 +4340,7 @@ func (r *recognizer) production15(f *FrameConstantDeclarationItems) (err error) 
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion72404(r, f)
+		returnNow, actionErr := sanyConstantDeclarationItemsAction_580caf15(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -4368,14 +4372,14 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion73154(r, f); err != nil {
+	if err = sanyOperatorOrFunctionDefinitionDecl_7a760abc(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
 		return err
 	}
 	{
-		returnNow, actionErr := sanyRegion73269(r, f)
+		returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_f7830f40(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -4401,7 +4405,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion73341(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_a02f9067(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4424,7 +4428,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion73409(r, f)
+		returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_f7830f40_2(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -4454,7 +4458,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion73552(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_9b295335(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4473,7 +4477,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion73636(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_eddeb5c5(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4489,13 +4493,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 					return err
 				}
 				var childFrame FrameQuantBound
-				if err = r.production59(&childFrame); err != nil {
+				if err = r.production60(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion73748(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_a624cef8(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4526,7 +4530,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion73815(r, f)
+							returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_96b39b6c(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -4542,13 +4546,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 								return err
 							}
 							var childFrame FrameQuantBound
-							if err = r.production59(&childFrame); err != nil {
+							if err = r.production60(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion73911(r, f)
+							returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3f75ef23(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -4573,7 +4577,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion73980(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_66abbc3f(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4592,7 +4596,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion74069(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_0ff9dba0(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4608,13 +4612,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion74175(r, f)
+				returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3f75ef23_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -4645,7 +4649,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion74354(r, f)
+						returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_b245206b(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4664,7 +4668,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion74411(r, f)
+						returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3da04b16(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4680,13 +4684,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 							return err
 						}
 						var childFrame FrameExpression
-						if err = r.production82(&childFrame); err != nil {
+						if err = r.production83(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion74557(r, f)
+						returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3f75ef23_3(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -4717,7 +4721,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion74730(r, f)
+								returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_b245206b_2(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -4736,7 +4740,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion74787(r, f)
+								returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_7fd8ee2f(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -4752,13 +4756,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion74934(r, f)
+								returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3f75ef23_4(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -4789,7 +4793,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion75078(r, f)
+										returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_8a25b1b1(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -4808,7 +4812,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion75134(r, f)
+										returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_6bd63613(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -4832,13 +4836,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
 											}
 											{
-												returnNow, actionErr := sanyRegion75255(r, f)
+												returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_44152145(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -4868,7 +4872,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 														f.Tn = childFrame.Result
 													}
 													{
-														returnNow, actionErr := sanyRegion75321(r, f)
+														returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_399fc190(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -4887,7 +4891,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 										}
 									}
 									{
-										returnNow, actionErr := sanyRegion75362(r, f)
+										returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3f75ef23_5(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -4917,7 +4921,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 												f.Tn = childFrame.Result
 											}
 											{
-												returnNow, actionErr := sanyRegion75410(r, f)
+												returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_8a25b1b1_2(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -4936,7 +4940,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 												f.T = token
 											}
 											{
-												returnNow, actionErr := sanyRegion75464(r, f)
+												returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_8764348c(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -4952,13 +4956,13 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
 											}
 											{
-												returnNow, actionErr := sanyRegion75614(r, f)
+												returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_3f75ef23_6(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -4983,7 +4987,7 @@ func (r *recognizer) production16(f *FrameOperatorOrFunctionDefinition) (err err
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion75639(r, f)
+		returnNow, actionErr := sanyOperatorOrFunctionDefinitionAction_a00cefce(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5015,7 +5019,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion75777(r, f); err != nil {
+	if err = sanyIdentifierTupleDecl_b8006f13(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5029,7 +5033,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion75877(r, f)
+		returnNow, actionErr := sanyIdentifierTupleAction_84275838(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5058,7 +5062,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion75973(r, f)
+				returnNow, actionErr := sanyIdentifierTupleAction_2d78a7e5(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5089,7 +5093,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion76043(r, f)
+							returnNow, actionErr := sanyIdentifierTupleAction_8659eec5(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -5111,7 +5115,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion76136(r, f)
+							returnNow, actionErr := sanyIdentifierTupleAction_2d78a7e5_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -5140,7 +5144,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion76204(r, f)
+		returnNow, actionErr := sanyIdentifierTupleAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5152,7 +5156,7 @@ func (r *recognizer) production17(f *FrameIdentifierTuple) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion76248(r, f)
+		returnNow, actionErr := sanyIdentifierTupleAction_f77d1260(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5184,7 +5188,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion76389(r, f); err != nil {
+	if err = sanyIdentLHSDecl_cc4367f3(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5201,7 +5205,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion76472(r, f)
+		returnNow, actionErr := sanyIdentLHSAction_a1dfbceb(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5227,7 +5231,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion76530(r, f)
+				returnNow, actionErr := sanyIdentLHSAction_7d9c3bd1(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5272,7 +5276,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion76678(r, f)
+				returnNow, actionErr := sanyIdentLHSAction_a2aeb33a(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5303,7 +5307,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion76744(r, f)
+							returnNow, actionErr := sanyIdentLHSAction_a9813e7f(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -5348,7 +5352,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 							}
 						}
 						{
-							returnNow, actionErr := sanyRegion76891(r, f)
+							returnNow, actionErr := sanyIdentLHSAction_a2aeb33a_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -5373,7 +5377,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion76961(r, f)
+				returnNow, actionErr := sanyIdentLHSAction_1a96508e(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5389,7 +5393,7 @@ func (r *recognizer) production18(f *FrameIdentLHS) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion77015(r, f)
+		returnNow, actionErr := sanyIdentLHSAction_9dcd3b24(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5421,7 +5425,7 @@ func (r *recognizer) production19(f *FramePrefixLHS) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion77148(r, f); err != nil {
+	if err = sanyPrefixLHSDecl_7f36593f(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5438,7 +5442,7 @@ func (r *recognizer) production19(f *FramePrefixLHS) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77280(r, f)
+		returnNow, actionErr := sanyPrefixLHSAction_f8111751(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5460,7 +5464,7 @@ func (r *recognizer) production19(f *FramePrefixLHS) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77365(r, f)
+		returnNow, actionErr := sanyPrefixLHSAction_225da3ed(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5472,7 +5476,7 @@ func (r *recognizer) production19(f *FramePrefixLHS) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion77383(r, f)
+		returnNow, actionErr := sanyPrefixLHSAction_8c76e75d(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5504,7 +5508,7 @@ func (r *recognizer) production20(f *FrameInfixLHS) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion77476(r, f); err != nil {
+	if err = sanyInfixLHSDecl_3561a346(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5521,7 +5525,7 @@ func (r *recognizer) production20(f *FrameInfixLHS) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77601(r, f)
+		returnNow, actionErr := sanyInfixLHSAction_4d838c6f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5543,7 +5547,7 @@ func (r *recognizer) production20(f *FrameInfixLHS) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77640(r, f)
+		returnNow, actionErr := sanyInfixLHSAction_02b74299(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5565,7 +5569,7 @@ func (r *recognizer) production20(f *FrameInfixLHS) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77699(r, f)
+		returnNow, actionErr := sanyInfixLHSAction_1536684a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5577,7 +5581,7 @@ func (r *recognizer) production20(f *FrameInfixLHS) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion77717(r, f)
+		returnNow, actionErr := sanyInfixLHSAction_568e9005(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5609,7 +5613,7 @@ func (r *recognizer) production21(f *FramePostfixLHS) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion77811(r, f); err != nil {
+	if err = sanyPostfixLHSDecl_e3961a94(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5626,7 +5630,7 @@ func (r *recognizer) production21(f *FramePostfixLHS) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77938(r, f)
+		returnNow, actionErr := sanyPostfixLHSAction_4d838c6f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5648,7 +5652,7 @@ func (r *recognizer) production21(f *FramePostfixLHS) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion77979(r, f)
+		returnNow, actionErr := sanyPostfixLHSAction_02b74299(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5660,7 +5664,7 @@ func (r *recognizer) production21(f *FramePostfixLHS) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion78020(r, f)
+		returnNow, actionErr := sanyPostfixLHSAction_5cc9e7bd(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5692,7 +5696,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion78114(r, f); err != nil {
+	if err = sanyIdentDeclDecl_7967f3d2(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5709,7 +5713,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion78203(r, f)
+		returnNow, actionErr := sanyIdentDeclAction_ca229e14(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5735,7 +5739,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion78261(r, f)
+				returnNow, actionErr := sanyIdentDeclAction_2a2ccdeb(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5754,7 +5758,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion78334(r, f)
+				returnNow, actionErr := sanyIdentDeclAction_f351254f(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5785,7 +5789,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion78427(r, f)
+							returnNow, actionErr := sanyIdentDeclAction_2a2ccdeb_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -5804,7 +5808,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion78502(r, f)
+							returnNow, actionErr := sanyIdentDeclAction_f351254f_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -5829,7 +5833,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion78592(r, f)
+				returnNow, actionErr := sanyIdentDeclAction_1a96508e(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5845,7 +5849,7 @@ func (r *recognizer) production22(f *FrameIdentDecl) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion78640(r, f)
+		returnNow, actionErr := sanyIdentDeclAction_70f2d779(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -5877,7 +5881,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion78776(r, f); err != nil {
+	if err = sanySomeFixDeclDecl_a3228aa6(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -5901,7 +5905,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion79037(r, f)
+				returnNow, actionErr := sanySomeFixDeclAction_27f15be8(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5920,7 +5924,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion79179(r, f)
+				returnNow, actionErr := sanySomeFixDeclAction_02b74299(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5940,7 +5944,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion79240(r, f)
+				returnNow, actionErr := sanySomeFixDeclAction_1016d2c4(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -5969,7 +5973,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion79374(r, f)
+						returnNow, actionErr := sanySomeFixDeclAction_33b154dc(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -5988,7 +5992,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion79570(r, f)
+						returnNow, actionErr := sanySomeFixDeclAction_b38da942(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -6011,7 +6015,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion79633(r, f)
+						returnNow, actionErr := sanySomeFixDeclAction_1bd2fc1f(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -6033,7 +6037,7 @@ func (r *recognizer) production23(f *FrameSomeFixDecl) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion79813(r, f)
+		returnNow, actionErr := sanySomeFixDeclAction_dc0265cf(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6065,7 +6069,7 @@ func (r *recognizer) production24(f *FrameInstance) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion79897(r, f); err != nil {
+	if err = sanyInstanceDecl_ab58e554(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6086,7 +6090,7 @@ func (r *recognizer) production24(f *FrameInstance) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion80031(r, f)
+				returnNow, actionErr := sanyInstanceAction_4df63e6b(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6112,7 +6116,7 @@ func (r *recognizer) production24(f *FrameInstance) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion80097(r, f)
+		returnNow, actionErr := sanyInstanceAction_e34c8a86(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6124,7 +6128,7 @@ func (r *recognizer) production24(f *FrameInstance) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion80154(r, f)
+		returnNow, actionErr := sanyInstanceAction_945628d5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6156,7 +6160,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion80296(r, f); err != nil {
+	if err = sanyInstantiationDecl_a2c2b14b(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6170,7 +6174,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion80379(r, f)
+		returnNow, actionErr := sanyInstantiationAction_77fa0ab5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6192,7 +6196,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion80543(r, f)
+		returnNow, actionErr := sanyInstantiationAction_c2173ad7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6218,7 +6222,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion80648(r, f)
+				returnNow, actionErr := sanyInstantiationAction_ab177337(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6240,7 +6244,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion80739(r, f)
+				returnNow, actionErr := sanyInstantiationAction_76a90e81(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6272,7 +6276,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion80821(r, f)
+							returnNow, actionErr := sanyInstantiationAction_ab177337_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -6294,7 +6298,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion80914(r, f)
+							returnNow, actionErr := sanyInstantiationAction_76a90e81_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -6315,7 +6319,7 @@ func (r *recognizer) production25(f *FrameInstantiation) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion80971(r, f)
+		returnNow, actionErr := sanyInstantiationAction_8f7828df(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6347,7 +6351,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion81887(r, f); err != nil {
+	if err = sanySubstitutionDecl_347232b0(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6371,7 +6375,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion82036(r, f)
+				returnNow, actionErr := sanySubstitutionAction_1eea4363(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6394,7 +6398,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion82370(r, f)
+				returnNow, actionErr := sanySubstitutionAction_1eea4363_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6417,7 +6421,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion82405(r, f)
+				returnNow, actionErr := sanySubstitutionAction_1eea4363_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6440,7 +6444,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion82442(r, f)
+				returnNow, actionErr := sanySubstitutionAction_1eea4363_4(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6457,7 +6461,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion82462(r, f)
+		returnNow, actionErr := sanySubstitutionAction_bdc012d9(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6476,7 +6480,7 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion82503(r, f)
+		returnNow, actionErr := sanySubstitutionAction_c4365461(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6492,13 +6496,13 @@ func (r *recognizer) production26(f *FrameSubstitution) (err error) {
 			return err
 		}
 		var childFrame FrameOpOrExpr
-		if err = r.production54(&childFrame); err != nil {
+		if err = r.production55(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion82626(r, f)
+		returnNow, actionErr := sanySubstitutionAction_ca085a48(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6530,7 +6534,7 @@ func (r *recognizer) production27(f *FramePrefixOp) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion82732(r, f); err != nil {
+	if err = sanyPrefixOpDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6547,7 +6551,7 @@ func (r *recognizer) production27(f *FramePrefixOp) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion82770(r, f)
+		returnNow, actionErr := sanyPrefixOpAction_2a6c7f29(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6579,7 +6583,7 @@ func (r *recognizer) production28(f *FrameNonExpPrefixOp) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion82955(r, f); err != nil {
+	if err = sanyNonExpPrefixOpDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6596,7 +6600,7 @@ func (r *recognizer) production28(f *FrameNonExpPrefixOp) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion82995(r, f)
+		returnNow, actionErr := sanyNonExpPrefixOpAction_386187cd(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6628,7 +6632,7 @@ func (r *recognizer) production29(f *FrameInfixOp) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion83179(r, f); err != nil {
+	if err = sanyInfixOpDecl_667e6431(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6645,7 +6649,7 @@ func (r *recognizer) production29(f *FrameInfixOp) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion83234(r, f)
+		returnNow, actionErr := sanyInfixOpAction_921c3c2f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6677,7 +6681,7 @@ func (r *recognizer) production30(f *FramePostfixOp) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion83423(r, f); err != nil {
+	if err = sanyPostfixOpDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6694,7 +6698,7 @@ func (r *recognizer) production30(f *FramePostfixOp) (err error) {
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion83462(r, f)
+		returnNow, actionErr := sanyPostfixOpAction_bbdad862(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6726,7 +6730,7 @@ func (r *recognizer) production31(f *FrameIdentifier) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion83646(r, f); err != nil {
+	if err = sanyIdentifierDecl_50e308dd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6740,7 +6744,7 @@ func (r *recognizer) production31(f *FrameIdentifier) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion83681(r, f)
+		returnNow, actionErr := sanyIdentifierAction_6daab3fd(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6754,7 +6758,53 @@ func (r *recognizer) production31(f *FrameIdentifier) (err error) {
 	return nil
 }
 
-func (r *recognizer) production32(f *FrameAssumption) (err error) {
+func (r *recognizer) production32(f *FrameExprIdentifier) (err error) {
+	if err = r.c.EnterDepth("ExprIdentifier"); err != nil {
+		return err
+	}
+	defer r.c.LeaveDepth()
+	if err = r.c.Check(); err != nil {
+		return err
+	}
+	r.c.Enter("ExprIdentifier")
+	defer func() {
+		r.c.Leave("ExprIdentifier")
+		if err == nil {
+			err = r.c.Check()
+		}
+	}()
+	if err = r.c.Check(); err != nil {
+		return err
+	}
+	if err = sanyExprIdentifierDecl_50e308dd(r, f); err != nil {
+		return parserrt.BoundCallbackError(err)
+	}
+	if err = r.c.Check(); err != nil {
+		return err
+	}
+	{
+		token, err := r.c.ConsumeToken(289)
+		if err != nil {
+			return err
+		}
+		f.T = token
+	}
+	{
+		returnNow, actionErr := sanyExprIdentifierAction_3d312155(r, f)
+		if actionErr != nil {
+			return parserrt.BoundCallbackError(actionErr)
+		}
+		if err = r.c.Check(); err != nil {
+			return err
+		}
+		if returnNow {
+			return nil
+		}
+	}
+	return nil
+}
+
+func (r *recognizer) production33(f *FrameAssumption) (err error) {
 	if err = r.c.EnterDepth("Assumption"); err != nil {
 		return err
 	}
@@ -6772,7 +6822,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion84060(r, f); err != nil {
+	if err = sanyAssumptionDecl_a2ab7aef(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6806,7 +6856,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion84300(r, f)
+		returnNow, actionErr := sanyAssumptionAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6854,7 +6904,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion84491(r, f)
+				returnNow, actionErr := sanyAssumptionAction_8a25b1b1(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6873,7 +6923,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion84549(r, f)
+				returnNow, actionErr := sanyAssumptionAction_ebf51e06(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6888,7 +6938,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion84776(r, f)
+		returnNow, actionErr := sanyAssumptionAction_378e5ef0(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6904,13 +6954,13 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion84842(r, f)
+		returnNow, actionErr := sanyAssumptionAction_068bd727(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6922,7 +6972,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion84861(r, f)
+		returnNow, actionErr := sanyAssumptionAction_eafe27a9(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -6936,7 +6986,7 @@ func (r *recognizer) production32(f *FrameAssumption) (err error) {
 	return nil
 }
 
-func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
+func (r *recognizer) production34(f *FrameAssumeProve) (err error) {
 	if err = r.c.EnterDepth("AssumeProve"); err != nil {
 		return err
 	}
@@ -6954,7 +7004,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion85003(r, f); err != nil {
+	if err = sanyAssumeProveDecl_9756b1f2(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -6978,7 +7028,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion87112(r, f)
+				returnNow, actionErr := sanyAssumeProveAction_c336d77b(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -6997,7 +7047,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion87890(r, f)
+				returnNow, actionErr := sanyAssumeProveAction_e06f3eda(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -7013,13 +7063,13 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 					return err
 				}
 				var childFrame FrameAssumeProve
-				if err = r.production33(&childFrame); err != nil {
+				if err = r.production34(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion87953(r, f)
+				returnNow, actionErr := sanyAssumeProveAction_b8dc14e5(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -7031,7 +7081,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion87972(r, f)
+				returnNow, actionErr := sanyAssumeProveAction_fa9c1ddd(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -7074,7 +7124,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion88109(r, f)
+		returnNow, actionErr := sanyAssumeProveAction_a6d08d1a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7088,7 +7138,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion88223)
+			matched, err = r.evalPredicate(nil, sanyAssumeProvePred_971a1d88)
 			if err != nil {
 				return err
 			}
@@ -7099,7 +7149,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 					return err
 				}
 				var childFrame FrameAssumeProve
-				if err = r.production33(&childFrame); err != nil {
+				if err = r.production34(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -7117,7 +7167,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 							return err
 						}
 						var childFrame FrameNewSymb
-						if err = r.production34(&childFrame); err != nil {
+						if err = r.production35(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -7137,13 +7187,13 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion88736(r, f)
+								returnNow, actionErr := sanyAssumeProveAction_257c1be9(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7163,7 +7213,7 @@ func (r *recognizer) production33(f *FrameAssumeProve) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion88744(r, f)
+		returnNow, actionErr := sanyAssumeProveAction_18597ea6(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7194,7 +7244,7 @@ loop13:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion88806(r, f)
+					returnNow, actionErr := sanyAssumeProveAction_a6d08d1a_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -7208,7 +7258,7 @@ loop13:
 				{
 					matched := true
 					if matched {
-						matched, err = r.evalPredicate(nil, sanyRegion88920)
+						matched, err = r.evalPredicate(nil, sanyAssumeProvePred_e857ba8a)
 						if err != nil {
 							return err
 						}
@@ -7219,7 +7269,7 @@ loop13:
 								return err
 							}
 							var childFrame FrameAssumeProve
-							if err = r.production33(&childFrame); err != nil {
+							if err = r.production34(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
@@ -7237,7 +7287,7 @@ loop13:
 										return err
 									}
 									var childFrame FrameNewSymb
-									if err = r.production34(&childFrame); err != nil {
+									if err = r.production35(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
@@ -7257,7 +7307,7 @@ loop13:
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
@@ -7271,7 +7321,7 @@ loop13:
 					}
 				}
 				{
-					returnNow, actionErr := sanyRegion89455(r, f)
+					returnNow, actionErr := sanyAssumeProveAction_18597ea6_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -7316,7 +7366,7 @@ loop13:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion89539(r, f)
+		returnNow, actionErr := sanyAssumeProveAction_e7d06a14(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7332,13 +7382,13 @@ loop13:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion89627(r, f)
+		returnNow, actionErr := sanyAssumeProveAction_3f75ef23(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7350,7 +7400,7 @@ loop13:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion89648(r, f)
+		returnNow, actionErr := sanyAssumeProveAction_86ddb86f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7364,7 +7414,7 @@ loop13:
 	return nil
 }
 
-func (r *recognizer) production34(f *FrameNewSymb) (err error) {
+func (r *recognizer) production35(f *FrameNewSymb) (err error) {
 	if err = r.c.EnterDepth("NewSymb"); err != nil {
 		return err
 	}
@@ -7382,7 +7432,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion89766(r, f); err != nil {
+	if err = sanyNewSymbDecl_ae20c5ea(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -7412,7 +7462,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion90992(r, f)
+						returnNow, actionErr := sanyNewSymbAction_e06f3eda(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -7431,7 +7481,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion91059(r, f)
+						returnNow, actionErr := sanyNewSymbAction_e06f3eda_2(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -7458,7 +7508,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion91126(r, f)
+								returnNow, actionErr := sanyNewSymbAction_e06f3eda_3(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7478,7 +7528,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion91193(r, f)
+								returnNow, actionErr := sanyNewSymbAction_e06f3eda_4(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7497,7 +7547,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion91246(r, f)
+				returnNow, actionErr := sanyNewSymbAction_c50d7453(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -7527,7 +7577,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion91331(r, f)
+						returnNow, actionErr := sanyNewSymbAction_f1bda00b(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -7553,7 +7603,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion91431(r, f)
+								returnNow, actionErr := sanyNewSymbAction_7a35e3e9(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7569,13 +7619,13 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion91798(r, f)
+								returnNow, actionErr := sanyNewSymbAction_c7efbcfe(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7609,7 +7659,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion91864(r, f)
+								returnNow, actionErr := sanyNewSymbAction_c7efbcfe_2(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7651,7 +7701,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion91933(r, f)
+								returnNow, actionErr := sanyNewSymbAction_58951fa3(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7674,7 +7724,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion91994(r, f)
+						returnNow, actionErr := sanyNewSymbAction_ffa72405(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -7696,7 +7746,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion92106(r, f)
+						returnNow, actionErr := sanyNewSymbAction_7c987f79(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -7731,7 +7781,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion92694(r, f)
+										returnNow, actionErr := sanyNewSymbAction_943246b3(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -7782,7 +7832,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 								}
 							}
 							{
-								returnNow, actionErr := sanyRegion92795(r, f)
+								returnNow, actionErr := sanyNewSymbAction_2d7964b1(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -7811,7 +7861,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion92897(r, f)
+										returnNow, actionErr := sanyNewSymbAction_b8dc14e5(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -7834,7 +7884,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion92940(r, f)
+										returnNow, actionErr := sanyNewSymbAction_b8dc14e5_2(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -7859,7 +7909,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion92966(r, f)
+		returnNow, actionErr := sanyNewSymbAction_ccc306db(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7873,7 +7923,7 @@ func (r *recognizer) production34(f *FrameNewSymb) (err error) {
 	return nil
 }
 
-func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
+func (r *recognizer) production36(f *FrameMaybeBound) (err error) {
 	if err = r.c.EnterDepth("MaybeBound"); err != nil {
 		return err
 	}
@@ -7891,7 +7941,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion93100(r, f); err != nil {
+	if err = sanyMaybeBoundDecl_986d9892(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -7912,7 +7962,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion93205(r, f)
+				returnNow, actionErr := sanyMaybeBoundAction_7778128c(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -7928,7 +7978,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 					return err
 				}
 				var commit func(*SyntaxTreeNode) error
-				commit, err = sanyRegion93345(r, f)
+				commit, err = sanyMaybeBoundAssign_da335817(r, f)
 				if err != nil {
 					return parserrt.BoundCallbackError(err)
 				}
@@ -7942,7 +7992,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				if err = r.c.Check(); err != nil {
@@ -7960,7 +8010,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion93371(r, f)
+		returnNow, actionErr := sanyMaybeBoundAction_0b561e4e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -7974,7 +8024,7 @@ func (r *recognizer) production35(f *FrameMaybeBound) (err error) {
 	return nil
 }
 
-func (r *recognizer) production36(f *FrameTheorem) (err error) {
+func (r *recognizer) production37(f *FrameTheorem) (err error) {
 	if err = r.c.EnterDepth("Theorem"); err != nil {
 		return err
 	}
@@ -7992,7 +8042,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion94001(r, f); err != nil {
+	if err = sanyTheoremDecl_0cb5c52e(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -8026,7 +8076,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion94225(r, f)
+		returnNow, actionErr := sanyTheoremAction_03324ef2(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -8056,7 +8106,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion94360(r, f)
+				returnNow, actionErr := sanyTheoremAction_8a25b1b1(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8075,7 +8125,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion94418(r, f)
+				returnNow, actionErr := sanyTheoremAction_ebf51e06(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8090,7 +8140,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion94645(r, f)
+		returnNow, actionErr := sanyTheoremAction_ae765678(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -8112,7 +8162,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 			{
 				matched := true
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion94695)
+					matched, err = r.evalPredicate(nil, sanyTheoremPred_111830c7)
 					if err != nil {
 						return err
 					}
@@ -8127,7 +8177,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 					return err
 				}
 				var childFrame FrameAssumeProve
-				if err = r.production33(&childFrame); err != nil {
+				if err = r.production34(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -8146,7 +8196,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 							return err
 						}
 						var childFrame FrameExpression
-						if err = r.production82(&childFrame); err != nil {
+						if err = r.production83(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -8158,7 +8208,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion94815(r, f)
+		returnNow, actionErr := sanyTheoremAction_068bd727(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -8172,7 +8222,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion95083)
+			matched, err = r.evalPredicate(nil, sanyTheoremPred_a2a3c6e4)
 			if err != nil {
 				return err
 			}
@@ -8183,13 +8233,13 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 					return err
 				}
 				var childFrame FrameProof
-				if err = r.production37(&childFrame); err != nil {
+				if err = r.production38(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion95136(r, f)
+				returnNow, actionErr := sanyTheoremAction_752bb3b6(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8204,7 +8254,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion95163(r, f)
+		returnNow, actionErr := sanyTheoremAction_3b21752f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -8218,7 +8268,7 @@ func (r *recognizer) production36(f *FrameTheorem) (err error) {
 	return nil
 }
 
-func (r *recognizer) production37(f *FrameProof) (err error) {
+func (r *recognizer) production38(f *FrameProof) (err error) {
 	if err = r.c.EnterDepth("Proof"); err != nil {
 		return err
 	}
@@ -8236,7 +8286,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion98756(r, f); err != nil {
+	if err = sanyProofDecl_315fd04a(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -8245,7 +8295,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion99950)
+			matched, err = r.evalPredicate(nil, sanyProofPred_7aee9bd4)
 			if err != nil {
 				return err
 			}
@@ -8256,7 +8306,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 					return err
 				}
 				var childFrame FrameUseOrHideOrBy
-				if err = r.production38(&childFrame); err != nil {
+				if err = r.production39(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -8316,7 +8366,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 						}
 					}
 					{
-						returnNow, actionErr := sanyRegion100107(r, f)
+						returnNow, actionErr := sanyProofAction_5f2b039f(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8352,7 +8402,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion100474(r, f)
+										returnNow, actionErr := sanyProofAction_587fdd5c(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -8374,7 +8424,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 								{
 									matched := true
 									if matched {
-										matched, err = r.evalPredicate(nil, sanyRegion100532)
+										matched, err = r.evalPredicate(nil, sanyProofPred_10bd9865)
 										if err != nil {
 											return err
 										}
@@ -8385,13 +8435,13 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 												return err
 											}
 											var childFrame FrameStep
-											if err = r.production41(&childFrame); err != nil {
+											if err = r.production42(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion100580(r, f)
+											returnNow, actionErr := sanyProofAction_f96ea668(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -8412,13 +8462,13 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 									return err
 								}
 								var childFrame FrameQEDStep
-								if err = r.production40(&childFrame); err != nil {
+								if err = r.production41(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion100671(r, f)
+								returnNow, actionErr := sanyProofAction_766845fc(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -8438,7 +8488,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion100830(r, f)
+		returnNow, actionErr := sanyProofAction_790abdb8(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -8452,7 +8502,7 @@ func (r *recognizer) production37(f *FrameProof) (err error) {
 	return nil
 }
 
-func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
+func (r *recognizer) production39(f *FrameUseOrHideOrBy) (err error) {
 	if err = r.c.EnterDepth("UseOrHideOrBy"); err != nil {
 		return err
 	}
@@ -8470,7 +8520,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion100918(r, f); err != nil {
+	if err = sanyUseOrHideOrByDecl_006e09e7(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -8498,7 +8548,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion101791(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_0d1906ed(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8521,7 +8571,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion101848(r, f)
+				returnNow, actionErr := sanyUseOrHideOrByAction_75e57e8d(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8533,7 +8583,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion101881(r, f)
+				returnNow, actionErr := sanyUseOrHideOrByAction_587fdd5c(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8559,7 +8609,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion101937(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_0d1906ed_2(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8583,7 +8633,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion102001(r, f)
+				returnNow, actionErr := sanyUseOrHideOrByAction_587fdd5c_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8609,7 +8659,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion102057(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_0d1906ed_3(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8633,7 +8683,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion102123(r, f)
+				returnNow, actionErr := sanyUseOrHideOrByAction_587fdd5c_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8650,7 +8700,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion102170(r, f)
+		returnNow, actionErr := sanyUseOrHideOrByAction_b8bd6316(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -8684,7 +8734,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion102248(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_3dc4960f(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8706,7 +8756,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion102372(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_068bd727(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8732,13 +8782,13 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion102416(r, f)
+								returnNow, actionErr := sanyUseOrHideOrByAction_b8dc14e5(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -8775,7 +8825,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion102457(r, f)
+							returnNow, actionErr := sanyUseOrHideOrByAction_565808f0(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -8801,7 +8851,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion102585(r, f)
+									returnNow, actionErr := sanyUseOrHideOrByAction_3351f8aa(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -8823,7 +8873,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion102713(r, f)
+									returnNow, actionErr := sanyUseOrHideOrByAction_068bd727_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -8849,13 +8899,13 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion102759(r, f)
+											returnNow, actionErr := sanyUseOrHideOrByAction_b8dc14e5_2(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -8873,7 +8923,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 							}
 						}
 						{
-							returnNow, actionErr := sanyRegion102790(r, f)
+							returnNow, actionErr := sanyUseOrHideOrByAction_0b8347d5(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -8908,7 +8958,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion102954(r, f)
+				returnNow, actionErr := sanyUseOrHideOrByAction_88316b10(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -8934,7 +8984,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion103075(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_2d20baad(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8956,7 +9006,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion103202(r, f)
+						returnNow, actionErr := sanyUseOrHideOrByAction_068bd727_3(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -8982,13 +9032,13 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion103246(r, f)
+								returnNow, actionErr := sanyUseOrHideOrByAction_b8dc14e5_3(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -9025,7 +9075,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion103287(r, f)
+							returnNow, actionErr := sanyUseOrHideOrByAction_73dc1473(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -9051,7 +9101,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion103417(r, f)
+									returnNow, actionErr := sanyUseOrHideOrByAction_3351f8aa_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -9073,7 +9123,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion103545(r, f)
+									returnNow, actionErr := sanyUseOrHideOrByAction_068bd727_4(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -9099,13 +9149,13 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion103591(r, f)
+											returnNow, actionErr := sanyUseOrHideOrByAction_b8dc14e5_4(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -9123,7 +9173,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 							}
 						}
 						{
-							returnNow, actionErr := sanyRegion103623(r, f)
+							returnNow, actionErr := sanyUseOrHideOrByAction_8553f48d(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -9145,7 +9195,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion103765(r, f)
+		returnNow, actionErr := sanyUseOrHideOrByAction_181e9a29(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9157,7 +9207,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion103964(r, f)
+		returnNow, actionErr := sanyUseOrHideOrByAction_d1a2f1db(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9171,7 +9221,7 @@ func (r *recognizer) production38(f *FrameUseOrHideOrBy) (err error) {
 	return nil
 }
 
-func (r *recognizer) production39(f *FrameStepStartToken) (err error) {
+func (r *recognizer) production40(f *FrameStepStartToken) (err error) {
 	if err = r.c.EnterDepth("StepStartToken"); err != nil {
 		return err
 	}
@@ -9189,7 +9239,7 @@ func (r *recognizer) production39(f *FrameStepStartToken) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion104093(r, f); err != nil {
+	if err = sanyStepStartTokenDecl_9745cc54(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -9247,7 +9297,7 @@ func (r *recognizer) production39(f *FrameStepStartToken) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion104270(r, f)
+		returnNow, actionErr := sanyStepStartTokenAction_a1b09d17(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9261,7 +9311,7 @@ func (r *recognizer) production39(f *FrameStepStartToken) (err error) {
 	return nil
 }
 
-func (r *recognizer) production40(f *FrameQEDStep) (err error) {
+func (r *recognizer) production41(f *FrameQEDStep) (err error) {
 	if err = r.c.EnterDepth("QEDStep"); err != nil {
 		return err
 	}
@@ -9279,7 +9329,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion104315(r, f); err != nil {
+	if err = sanyQEDStepDecl_5218fa14(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -9290,13 +9340,13 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 			return err
 		}
 		var childFrame FrameStepStartToken
-		if err = r.production39(&childFrame); err != nil {
+		if err = r.production40(&childFrame); err != nil {
 			return err
 		}
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion104696(r, f)
+		returnNow, actionErr := sanyQEDStepAction_81459c5d(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9315,7 +9365,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion105197(r, f)
+		returnNow, actionErr := sanyQEDStepAction_82461997(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9329,7 +9379,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion105353)
+			matched, err = r.evalPredicate(nil, sanyQEDStepPred_a2a3c6e4)
 			if err != nil {
 				return err
 			}
@@ -9340,13 +9390,13 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 					return err
 				}
 				var childFrame FrameProof
-				if err = r.production37(&childFrame); err != nil {
+				if err = r.production38(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion105406(r, f)
+				returnNow, actionErr := sanyQEDStepAction_752bb3b6(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -9361,7 +9411,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion105433(r, f)
+		returnNow, actionErr := sanyQEDStepAction_8b994dc0(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9375,7 +9425,7 @@ func (r *recognizer) production40(f *FrameQEDStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production41(f *FrameStep) (err error) {
+func (r *recognizer) production42(f *FrameStep) (err error) {
 	if err = r.c.EnterDepth("Step"); err != nil {
 		return err
 	}
@@ -9393,7 +9443,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion105554(r, f); err != nil {
+	if err = sanyStepDecl_02087b1d(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -9404,13 +9454,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 			return err
 		}
 		var childFrame FrameStepStartToken
-		if err = r.production39(&childFrame); err != nil {
+		if err = r.production40(&childFrame); err != nil {
 			return err
 		}
 		f.T = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion106937(r, f)
+		returnNow, actionErr := sanyStepAction_6533590d(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9424,7 +9474,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion107432)
+			matched, err = r.evalPredicate(nil, sanyStepPred_65861a2c)
 			if err != nil {
 				return err
 			}
@@ -9435,13 +9485,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 					return err
 				}
 				var childFrame FrameUseOrHideOrBy
-				if err = r.production38(&childFrame); err != nil {
+				if err = r.production39(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion107521(r, f)
+				returnNow, actionErr := sanyStepAction_d6d7e522(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -9456,7 +9506,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 			{
 				matched := true
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion107557)
+					matched, err = r.evalPredicate(nil, sanyStepPred_d412d0fb)
 					if err != nil {
 						return err
 					}
@@ -9473,7 +9523,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion107617(r, f)
+						returnNow, actionErr := sanyStepAction_d6d7e522_2(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -9488,7 +9538,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 					{
 						matched := true
 						if matched {
-							matched, err = r.evalPredicate(nil, sanyRegion107653)
+							matched, err = r.evalPredicate(nil, sanyStepPred_fe7def29)
 							if err != nil {
 								return err
 							}
@@ -9499,13 +9549,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 									return err
 								}
 								var childFrame FrameDefStep
-								if err = r.production42(&childFrame); err != nil {
+								if err = r.production43(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion107771(r, f)
+								returnNow, actionErr := sanyStepAction_d6d7e522_3(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -9529,13 +9579,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameHaveStep
-										if err = r.production43(&childFrame); err != nil {
+										if err = r.production44(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion107815(r, f)
+										returnNow, actionErr := sanyStepAction_d6d7e522_4(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -9552,13 +9602,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameTakeStep
-										if err = r.production44(&childFrame); err != nil {
+										if err = r.production45(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion107858(r, f)
+										returnNow, actionErr := sanyStepAction_d6d7e522_5(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -9575,13 +9625,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameWitnessStep
-										if err = r.production45(&childFrame); err != nil {
+										if err = r.production46(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion107901(r, f)
+										returnNow, actionErr := sanyStepAction_d6d7e522_6(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -9598,13 +9648,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FramePickStep
-										if err = r.production46(&childFrame); err != nil {
+										if err = r.production47(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion107944(r, f)
+										returnNow, actionErr := sanyStepAction_8c4ea602(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -9621,13 +9671,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 											return err
 										}
 										var childFrame FrameCaseStep
-										if err = r.production47(&childFrame); err != nil {
+										if err = r.production48(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion108010(r, f)
+										returnNow, actionErr := sanyStepAction_8c4ea602_2(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -9653,13 +9703,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 													return err
 												}
 												var childFrame FrameAssertStep
-												if err = r.production48(&childFrame); err != nil {
+												if err = r.production49(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
 											}
 											{
-												returnNow, actionErr := sanyRegion108781(r, f)
+												returnNow, actionErr := sanyStepAction_d83fb21f(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -9685,14 +9735,14 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion108841)
+			matched, err = r.evalPredicate(nil, sanyStepPred_a2a3c6e4)
 			if err != nil {
 				return err
 			}
 		}
 		if matched {
 			{
-				returnNow, actionErr := sanyRegion108874(r, f)
+				returnNow, actionErr := sanyStepAction_7d6f1511(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -9708,13 +9758,13 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 					return err
 				}
 				var childFrame FrameProof
-				if err = r.production37(&childFrame); err != nil {
+				if err = r.production38(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion109062(r, f)
+				returnNow, actionErr := sanyStepAction_752bb3b6(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -9729,7 +9779,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion109088(r, f)
+		returnNow, actionErr := sanyStepAction_0caa0830(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9743,7 +9793,7 @@ func (r *recognizer) production41(f *FrameStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production42(f *FrameDefStep) (err error) {
+func (r *recognizer) production43(f *FrameDefStep) (err error) {
 	if err = r.c.EnterDepth("DefStep"); err != nil {
 		return err
 	}
@@ -9761,7 +9811,7 @@ func (r *recognizer) production42(f *FrameDefStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion109229(r, f); err != nil {
+	if err = sanyDefStepDecl_0d8f624f(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -9782,7 +9832,7 @@ func (r *recognizer) production42(f *FrameDefStep) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion109696(r, f)
+				returnNow, actionErr := sanyDefStepAction_943246b3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -9808,7 +9858,7 @@ func (r *recognizer) production42(f *FrameDefStep) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion109799(r, f)
+		returnNow, actionErr := sanyDefStepAction_752bb3b6(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9843,7 +9893,7 @@ loop17:
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion109799(r, f)
+					returnNow, actionErr := sanyDefStepAction_752bb3b6(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -9860,7 +9910,7 @@ loop17:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion109826(r, f)
+		returnNow, actionErr := sanyDefStepAction_7a68ab60(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9874,7 +9924,7 @@ loop17:
 	return nil
 }
 
-func (r *recognizer) production43(f *FrameHaveStep) (err error) {
+func (r *recognizer) production44(f *FrameHaveStep) (err error) {
 	if err = r.c.EnterDepth("HaveStep"); err != nil {
 		return err
 	}
@@ -9892,7 +9942,7 @@ func (r *recognizer) production43(f *FrameHaveStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion109966(r, f); err != nil {
+	if err = sanyHaveStepDecl_68515cda(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -9906,7 +9956,7 @@ func (r *recognizer) production43(f *FrameHaveStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion110354(r, f)
+		returnNow, actionErr := sanyHaveStepAction_cd1dd2ee(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9922,13 +9972,13 @@ func (r *recognizer) production43(f *FrameHaveStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion110465(r, f)
+		returnNow, actionErr := sanyHaveStepAction_8196fad8(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9942,7 +9992,7 @@ func (r *recognizer) production43(f *FrameHaveStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production44(f *FrameTakeStep) (err error) {
+func (r *recognizer) production45(f *FrameTakeStep) (err error) {
 	if err = r.c.EnterDepth("TakeStep"); err != nil {
 		return err
 	}
@@ -9960,7 +10010,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion110633(r, f); err != nil {
+	if err = sanyTakeStepDecl_e7b47af8(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -9974,7 +10024,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion111097(r, f)
+		returnNow, actionErr := sanyTakeStepAction_423cc99c(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -9998,13 +10048,13 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 					return err
 				}
 				var childFrame FrameQuantBound
-				if err = r.production59(&childFrame); err != nil {
+				if err = r.production60(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion111279(r, f)
+				returnNow, actionErr := sanyTakeStepAction_28aafb72(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -10035,7 +10085,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion111371(r, f)
+							returnNow, actionErr := sanyTakeStepAction_9b9a795e(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -10051,13 +10101,13 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 								return err
 							}
 							var childFrame FrameQuantBound
-							if err = r.production59(&childFrame); err != nil {
+							if err = r.production60(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion111509(r, f)
+							returnNow, actionErr := sanyTakeStepAction_b3e12e44(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -10093,7 +10143,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion111628(r, f)
+						returnNow, actionErr := sanyTakeStepAction_1bb44749(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -10124,7 +10174,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion111725(r, f)
+									returnNow, actionErr := sanyTakeStepAction_007b4fbf(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -10146,7 +10196,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion111839(r, f)
+									returnNow, actionErr := sanyTakeStepAction_b3e12e44_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -10171,7 +10221,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion111937(r, f)
+		returnNow, actionErr := sanyTakeStepAction_aaf453eb(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10185,7 +10235,7 @@ func (r *recognizer) production44(f *FrameTakeStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production45(f *FrameWitnessStep) (err error) {
+func (r *recognizer) production46(f *FrameWitnessStep) (err error) {
 	if err = r.c.EnterDepth("WitnessStep"); err != nil {
 		return err
 	}
@@ -10203,7 +10253,7 @@ func (r *recognizer) production45(f *FrameWitnessStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion112084(r, f); err != nil {
+	if err = sanyWitnessStepDecl_12d2ff61(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -10217,7 +10267,7 @@ func (r *recognizer) production45(f *FrameWitnessStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion112632(r, f)
+		returnNow, actionErr := sanyWitnessStepAction_f5cea7d5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10233,13 +10283,13 @@ func (r *recognizer) production45(f *FrameWitnessStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion112739(r, f)
+		returnNow, actionErr := sanyWitnessStepAction_752bb3b6(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10270,7 +10320,7 @@ loop20:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion113085(r, f)
+					returnNow, actionErr := sanyWitnessStepAction_8aafbe12(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -10286,13 +10336,13 @@ loop20:
 						return err
 					}
 					var childFrame FrameExpression
-					if err = r.production82(&childFrame); err != nil {
+					if err = r.production83(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion113203(r, f)
+					returnNow, actionErr := sanyWitnessStepAction_bd8c5f6a(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -10310,7 +10360,7 @@ loop20:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion113293(r, f)
+		returnNow, actionErr := sanyWitnessStepAction_9f5a2808(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10324,7 +10374,7 @@ loop20:
 	return nil
 }
 
-func (r *recognizer) production46(f *FramePickStep) (err error) {
+func (r *recognizer) production47(f *FramePickStep) (err error) {
 	if err = r.c.EnterDepth("PickStep"); err != nil {
 		return err
 	}
@@ -10342,7 +10392,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion113440(r, f); err != nil {
+	if err = sanyPickStepDecl_458d4a72(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -10356,7 +10406,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion113828(r, f)
+		returnNow, actionErr := sanyPickStepAction_77fb7e75(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10386,7 +10436,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion114056(r, f)
+				returnNow, actionErr := sanyPickStepAction_c36bdb7f(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -10417,7 +10467,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion114151(r, f)
+							returnNow, actionErr := sanyPickStepAction_908aaec9(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -10439,7 +10489,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion114267(r, f)
+							returnNow, actionErr := sanyPickStepAction_bd8c5f6a(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -10469,13 +10519,13 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 							return err
 						}
 						var childFrame FrameQuantBound
-						if err = r.production59(&childFrame); err != nil {
+						if err = r.production60(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion114385(r, f)
+						returnNow, actionErr := sanyPickStepAction_57b21ec9(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -10506,7 +10556,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion114480(r, f)
+									returnNow, actionErr := sanyPickStepAction_7ccd6043(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -10522,13 +10572,13 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 										return err
 									}
 									var childFrame FrameQuantBound
-									if err = r.production59(&childFrame); err != nil {
+									if err = r.production60(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion114620(r, f)
+									returnNow, actionErr := sanyPickStepAction_bd8c5f6a_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -10560,7 +10610,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion114728(r, f)
+		returnNow, actionErr := sanyPickStepAction_0457115e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10576,13 +10626,13 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion114837(r, f)
+		returnNow, actionErr := sanyPickStepAction_752bb3b6(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10594,7 +10644,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion114859(r, f)
+		returnNow, actionErr := sanyPickStepAction_b2ddc719(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10608,7 +10658,7 @@ func (r *recognizer) production46(f *FramePickStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production47(f *FrameCaseStep) (err error) {
+func (r *recognizer) production48(f *FrameCaseStep) (err error) {
 	if err = r.c.EnterDepth("CaseStep"); err != nil {
 		return err
 	}
@@ -10626,7 +10676,7 @@ func (r *recognizer) production47(f *FrameCaseStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion115003(r, f); err != nil {
+	if err = sanyCaseStepDecl_7fedaac4(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -10640,7 +10690,7 @@ func (r *recognizer) production47(f *FrameCaseStep) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion115390(r, f)
+		returnNow, actionErr := sanyCaseStepAction_cd1dd2ee(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10656,13 +10706,13 @@ func (r *recognizer) production47(f *FrameCaseStep) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion115503(r, f)
+		returnNow, actionErr := sanyCaseStepAction_8744683a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10676,7 +10726,7 @@ func (r *recognizer) production47(f *FrameCaseStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production48(f *FrameAssertStep) (err error) {
+func (r *recognizer) production49(f *FrameAssertStep) (err error) {
 	if err = r.c.EnterDepth("AssertStep"); err != nil {
 		return err
 	}
@@ -10694,7 +10744,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion115673(r, f); err != nil {
+	if err = sanyAssertStepDecl_6637fcf0(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -10715,7 +10765,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion116067(r, f)
+				returnNow, actionErr := sanyAssertStepAction_2a579987(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -10743,7 +10793,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10752,7 +10802,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 			{
 				matched := true
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion116229)
+					matched, err = r.evalPredicate(nil, sanyAssertStepPred_111830c7)
 					if err != nil {
 						return err
 					}
@@ -10763,7 +10813,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 							return err
 						}
 						var childFrame FrameAssumeProve
-						if err = r.production33(&childFrame); err != nil {
+						if err = r.production34(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -10775,7 +10825,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion116329(r, f)
+		returnNow, actionErr := sanyAssertStepAction_2f691df6(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10789,7 +10839,7 @@ func (r *recognizer) production48(f *FrameAssertStep) (err error) {
 	return nil
 }
 
-func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
+func (r *recognizer) production50(f *FrameParenthesesExpression) (err error) {
 	if err = r.c.EnterDepth("ParenthesesExpression"); err != nil {
 		return err
 	}
@@ -10807,7 +10857,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion116512(r, f); err != nil {
+	if err = sanyParenthesesExpressionDecl_2a1cf356(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -10825,7 +10875,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameParenExpr
-				if err = r.production56(&childFrame); err != nil {
+				if err = r.production57(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10836,7 +10886,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameBraceCases
-				if err = r.production60(&childFrame); err != nil {
+				if err = r.production61(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10847,7 +10897,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSBracketCases
-				if err = r.production61(&childFrame); err != nil {
+				if err = r.production62(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10858,7 +10908,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameTupleOrAction
-				if err = r.production66(&childFrame); err != nil {
+				if err = r.production67(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10869,7 +10919,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 					return err
 				}
 				var childFrame FrameFairnessExpr
-				if err = r.production69(&childFrame); err != nil {
+				if err = r.production70(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10880,7 +10930,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion116656(r, f)
+		returnNow, actionErr := sanyParenthesesExpressionAction_5449655f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -10894,7 +10944,7 @@ func (r *recognizer) production49(f *FrameParenthesesExpression) (err error) {
 	return nil
 }
 
-func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
+func (r *recognizer) production51(f *FrameOpenExpression) (err error) {
 	if err = r.c.EnterDepth("OpenExpression"); err != nil {
 		return err
 	}
@@ -10912,7 +10962,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion116709(r, f); err != nil {
+	if err = sanyOpenExpressionDecl_2a1cf356(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -10930,7 +10980,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSomeQuant
-				if err = r.production57(&childFrame); err != nil {
+				if err = r.production58(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10941,7 +10991,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSomeTQuant
-				if err = r.production58(&childFrame); err != nil {
+				if err = r.production59(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10952,7 +11002,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameIfThenElse
-				if err = r.production70(&childFrame); err != nil {
+				if err = r.production71(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10963,7 +11013,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameCase
-				if err = r.production71(&childFrame); err != nil {
+				if err = r.production72(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10974,7 +11024,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameLetIn
-				if err = r.production74(&childFrame); err != nil {
+				if err = r.production75(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10985,7 +11035,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 					return err
 				}
 				var childFrame FrameUnboundOrBoundChoose
-				if err = r.production80(&childFrame); err != nil {
+				if err = r.production81(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -10996,7 +11046,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion116862(r, f)
+		returnNow, actionErr := sanyOpenExpressionAction_c1aacc5c(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11010,7 +11060,7 @@ func (r *recognizer) production50(f *FrameOpenExpression) (err error) {
 	return nil
 }
 
-func (r *recognizer) production51(f *FrameString) (err error) {
+func (r *recognizer) production52(f *FrameString) (err error) {
 	if err = r.c.EnterDepth("String"); err != nil {
 		return err
 	}
@@ -11028,7 +11078,7 @@ func (r *recognizer) production51(f *FrameString) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion116906(r, f); err != nil {
+	if err = sanyStringDecl_8a6188f3(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11042,7 +11092,7 @@ func (r *recognizer) production51(f *FrameString) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion116984(r, f)
+		returnNow, actionErr := sanyStringAction_e1138e4a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11056,7 +11106,7 @@ func (r *recognizer) production51(f *FrameString) (err error) {
 	return nil
 }
 
-func (r *recognizer) production52(f *FrameNumber) (err error) {
+func (r *recognizer) production53(f *FrameNumber) (err error) {
 	if err = r.c.EnterDepth("Number"); err != nil {
 		return err
 	}
@@ -11074,7 +11124,7 @@ func (r *recognizer) production52(f *FrameNumber) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion117144(r, f); err != nil {
+	if err = sanyNumberDecl_f836460e(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11103,7 +11153,7 @@ func (r *recognizer) production52(f *FrameNumber) (err error) {
 				f.T2 = token
 			}
 			{
-				returnNow, actionErr := sanyRegion117276(r, f)
+				returnNow, actionErr := sanyNumberAction_a14e7bdf(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -11122,7 +11172,7 @@ func (r *recognizer) production52(f *FrameNumber) (err error) {
 				f.T1 = token
 			}
 			{
-				returnNow, actionErr := sanyRegion117466(r, f)
+				returnNow, actionErr := sanyNumberAction_84325702(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -11137,7 +11187,7 @@ func (r *recognizer) production52(f *FrameNumber) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion117514(r, f)
+		returnNow, actionErr := sanyNumberAction_579f74ed(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11151,7 +11201,7 @@ func (r *recognizer) production52(f *FrameNumber) (err error) {
 	return nil
 }
 
-func (r *recognizer) production53(f *FrameOpArgs) (err error) {
+func (r *recognizer) production54(f *FrameOpArgs) (err error) {
 	if err = r.c.EnterDepth("OpArgs"); err != nil {
 		return err
 	}
@@ -11169,7 +11219,7 @@ func (r *recognizer) production53(f *FrameOpArgs) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion117741(r, f); err != nil {
+	if err = sanyOpArgsDecl_93075f4c(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11183,7 +11233,7 @@ func (r *recognizer) production53(f *FrameOpArgs) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion117867(r, f)
+		returnNow, actionErr := sanyOpArgsAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11199,7 +11249,7 @@ func (r *recognizer) production53(f *FrameOpArgs) (err error) {
 			return err
 		}
 		var childFrame FrameOpSuite
-		if err = r.production55(&childFrame); err != nil {
+		if err = r.production56(&childFrame); err != nil {
 			return err
 		}
 	}
@@ -11223,7 +11273,7 @@ loop23:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion117938(r, f)
+					returnNow, actionErr := sanyOpArgsAction_1a96508e_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -11239,7 +11289,7 @@ loop23:
 						return err
 					}
 					var childFrame FrameOpSuite
-					if err = r.production55(&childFrame); err != nil {
+					if err = r.production56(&childFrame); err != nil {
 						return err
 					}
 				}
@@ -11257,7 +11307,7 @@ loop23:
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion118013(r, f)
+		returnNow, actionErr := sanyOpArgsAction_1a96508e_3(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11269,7 +11319,7 @@ loop23:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion118057(r, f)
+		returnNow, actionErr := sanyOpArgsAction_40352df2(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11283,7 +11333,7 @@ loop23:
 	return nil
 }
 
-func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
+func (r *recognizer) production55(f *FrameOpOrExpr) (err error) {
 	if err = r.c.EnterDepth("OpOrExpr"); err != nil {
 		return err
 	}
@@ -11301,7 +11351,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion124346(r, f); err != nil {
+	if err = sanyOpOrExprDecl_fdf8e5e4(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11315,7 +11365,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 		}
 		matched = outcome != parserrt.ScanMismatched
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion125064)
+			matched, err = r.evalPredicate(nil, sanyOpOrExprPred_672430f6)
 			if err != nil {
 				return err
 			}
@@ -11339,7 +11389,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion125181(r, f)
+						returnNow, actionErr := sanyOpOrExprAction_75b0d027(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -11362,7 +11412,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion125248(r, f)
+						returnNow, actionErr := sanyOpOrExprAction_9477884f(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -11385,7 +11435,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion125623(r, f)
+						returnNow, actionErr := sanyOpOrExprAction_a7fbf728(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -11402,7 +11452,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion125654(r, f)
+				returnNow, actionErr := sanyOpOrExprAction_a66cc48f(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -11422,7 +11472,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 				}
 				matched = outcome != parserrt.ScanMismatched
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion125875)
+					matched, err = r.evalPredicate(nil, sanyOpOrExprPred_f527257b)
 					if err != nil {
 						return err
 					}
@@ -11433,7 +11483,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 							return err
 						}
 						var childFrame FrameLambda
-						if err = r.production81(&childFrame); err != nil {
+						if err = r.production82(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -11452,7 +11502,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
@@ -11466,7 +11516,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion126517(r, f)
+		returnNow, actionErr := sanyOpOrExprAction_a1322a82(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11480,7 +11530,7 @@ func (r *recognizer) production54(f *FrameOpOrExpr) (err error) {
 	return nil
 }
 
-func (r *recognizer) production55(f *FrameOpSuite) (err error) {
+func (r *recognizer) production56(f *FrameOpSuite) (err error) {
 	if err = r.c.EnterDepth("OpSuite"); err != nil {
 		return err
 	}
@@ -11498,7 +11548,7 @@ func (r *recognizer) production55(f *FrameOpSuite) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion126609(r, f); err != nil {
+	if err = sanyOpSuiteDecl_391c103c(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11509,13 +11559,13 @@ func (r *recognizer) production55(f *FrameOpSuite) (err error) {
 			return err
 		}
 		var childFrame FrameOpOrExpr
-		if err = r.production54(&childFrame); err != nil {
+		if err = r.production55(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion126650(r, f)
+		returnNow, actionErr := sanyOpSuiteAction_b8dc14e5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11529,7 +11579,7 @@ func (r *recognizer) production55(f *FrameOpSuite) (err error) {
 	return nil
 }
 
-func (r *recognizer) production56(f *FrameParenExpr) (err error) {
+func (r *recognizer) production57(f *FrameParenExpr) (err error) {
 	if err = r.c.EnterDepth("ParenExpr"); err != nil {
 		return err
 	}
@@ -11547,7 +11597,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion126708(r, f); err != nil {
+	if err = sanyParenExprDecl_87b7c0cc(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11561,7 +11611,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion126806(r, f)
+		returnNow, actionErr := sanyParenExprAction_d995d3b7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11577,7 +11627,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion126847(r, f)
+		commit, err = sanyParenExprAssign_da335817(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -11591,7 +11641,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -11612,7 +11662,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion126881(r, f)
+		returnNow, actionErr := sanyParenExprAction_c50c1383(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11624,7 +11674,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion126922(r, f)
+		returnNow, actionErr := sanyParenExprAction_191e3088(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11638,7 +11688,7 @@ func (r *recognizer) production56(f *FrameParenExpr) (err error) {
 	return nil
 }
 
-func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
+func (r *recognizer) production58(f *FrameSomeQuant) (err error) {
 	if err = r.c.EnterDepth("SomeQuant"); err != nil {
 		return err
 	}
@@ -11656,7 +11706,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion127054(r, f); err != nil {
+	if err = sanySomeQuantDecl_dc5e7afb(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11690,7 +11740,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion127396(r, f)
+		returnNow, actionErr := sanySomeQuantAction_c5da3af8(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11720,7 +11770,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion127580(r, f)
+				returnNow, actionErr := sanySomeQuantAction_51e1ef92(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -11751,7 +11801,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion127654(r, f)
+							returnNow, actionErr := sanySomeQuantAction_1a96508e(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -11773,7 +11823,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion127722(r, f)
+							returnNow, actionErr := sanySomeQuantAction_7860676a(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -11803,13 +11853,13 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 							return err
 						}
 						var childFrame FrameQuantBound
-						if err = r.production59(&childFrame); err != nil {
+						if err = r.production60(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion127780(r, f)
+						returnNow, actionErr := sanySomeQuantAction_55cd292a(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -11840,7 +11890,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion127849(r, f)
+									returnNow, actionErr := sanySomeQuantAction_1a96508e_2(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -11856,13 +11906,13 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 										return err
 									}
 									var childFrame FrameQuantBound
-									if err = r.production59(&childFrame); err != nil {
+									if err = r.production60(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion127915(r, f)
+									returnNow, actionErr := sanySomeQuantAction_3f75ef23(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -11894,7 +11944,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion127957(r, f)
+		returnNow, actionErr := sanySomeQuantAction_1a96508e_3(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11910,13 +11960,13 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion128019(r, f)
+		returnNow, actionErr := sanySomeQuantAction_3f75ef23_2(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11928,7 +11978,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion128040(r, f)
+		returnNow, actionErr := sanySomeQuantAction_5b0a323f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -11942,7 +11992,7 @@ func (r *recognizer) production57(f *FrameSomeQuant) (err error) {
 	return nil
 }
 
-func (r *recognizer) production58(f *FrameSomeTQuant) (err error) {
+func (r *recognizer) production59(f *FrameSomeTQuant) (err error) {
 	if err = r.c.EnterDepth("SomeTQuant"); err != nil {
 		return err
 	}
@@ -11960,7 +12010,7 @@ func (r *recognizer) production58(f *FrameSomeTQuant) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion128198(r, f); err != nil {
+	if err = sanySomeTQuantDecl_efea30eb(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -11994,7 +12044,7 @@ func (r *recognizer) production58(f *FrameSomeTQuant) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion128312(r, f)
+		returnNow, actionErr := sanySomeTQuantAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12016,7 +12066,7 @@ func (r *recognizer) production58(f *FrameSomeTQuant) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion128374(r, f)
+		returnNow, actionErr := sanySomeTQuantAction_6a4227ad(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12047,7 +12097,7 @@ loop26:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion128413(r, f)
+					returnNow, actionErr := sanySomeTQuantAction_1a96508e_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -12069,7 +12119,7 @@ loop26:
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion128477(r, f)
+					returnNow, actionErr := sanySomeTQuantAction_b282c30d(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -12094,7 +12144,7 @@ loop26:
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion128520(r, f)
+		returnNow, actionErr := sanySomeTQuantAction_1a96508e_3(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12110,13 +12160,13 @@ loop26:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion128582(r, f)
+		returnNow, actionErr := sanySomeTQuantAction_9ddb519e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12130,7 +12180,7 @@ loop26:
 	return nil
 }
 
-func (r *recognizer) production59(f *FrameQuantBound) (err error) {
+func (r *recognizer) production60(f *FrameQuantBound) (err error) {
 	if err = r.c.EnterDepth("QuantBound"); err != nil {
 		return err
 	}
@@ -12148,7 +12198,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion128738(r, f); err != nil {
+	if err = sanyQuantBoundDecl_2e578f8f(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -12172,7 +12222,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion128825(r, f)
+				returnNow, actionErr := sanyQuantBoundAction_b282c30d(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -12195,7 +12245,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion128872(r, f)
+				returnNow, actionErr := sanyQuantBoundAction_b282c30d_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -12226,7 +12276,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion128925(r, f)
+							returnNow, actionErr := sanyQuantBoundAction_1a96508e(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -12248,7 +12298,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion128993(r, f)
+							returnNow, actionErr := sanyQuantBoundAction_1dbb2d93(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -12278,7 +12328,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion129081(r, f)
+		returnNow, actionErr := sanyQuantBoundAction_43b85e34(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12294,13 +12344,13 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion129181(r, f)
+		returnNow, actionErr := sanyQuantBoundAction_d2e825c7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12314,7 +12364,7 @@ func (r *recognizer) production59(f *FrameQuantBound) (err error) {
 	return nil
 }
 
-func (r *recognizer) production60(f *FrameBraceCases) (err error) {
+func (r *recognizer) production61(f *FrameBraceCases) (err error) {
 	if err = r.c.EnterDepth("BraceCases"); err != nil {
 		return err
 	}
@@ -12332,7 +12382,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion129375(r, f); err != nil {
+	if err = sanyBraceCasesDecl_7d3af777(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -12346,7 +12396,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion129858(r, f)
+		returnNow, actionErr := sanyBraceCasesAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -12368,7 +12418,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 			{
 				matched := true
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion129914)
+					matched, err = r.evalPredicate(nil, sanyBraceCasesPred_1f97ddbe)
 					if err != nil {
 						return err
 					}
@@ -12408,7 +12458,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 						}
 					}
 					{
-						returnNow, actionErr := sanyRegion129987(r, f)
+						returnNow, actionErr := sanyBraceCasesAction_9bdc3098(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -12427,7 +12477,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion130175(r, f)
+						returnNow, actionErr := sanyBraceCasesAction_17d17152(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -12443,13 +12493,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 							return err
 						}
 						var childFrame FrameExpression
-						if err = r.production82(&childFrame); err != nil {
+						if err = r.production83(&childFrame); err != nil {
 							return err
 						}
 						f.Tn_2 = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion130758(r, f)
+						returnNow, actionErr := sanyBraceCasesAction_cd150389(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -12482,7 +12532,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion131500(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_9bb200b8(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12498,13 +12548,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameExpression
-										if err = r.production82(&childFrame); err != nil {
+										if err = r.production83(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion131751(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_3f75ef23(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12524,7 +12574,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion131792(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_684bfa8c(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12540,13 +12590,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameExpression
-										if err = r.production82(&childFrame); err != nil {
+										if err = r.production83(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion131942(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_3f75ef23_2(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12577,7 +12627,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 													f.T = token
 												}
 												{
-													returnNow, actionErr := sanyRegion131792(r, f)
+													returnNow, actionErr := sanyBraceCasesAction_684bfa8c(r, f)
 													if actionErr != nil {
 														return parserrt.BoundCallbackError(actionErr)
 													}
@@ -12593,13 +12643,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 														return err
 													}
 													var childFrame FrameExpression
-													if err = r.production82(&childFrame); err != nil {
+													if err = r.production83(&childFrame); err != nil {
 														return err
 													}
 													f.Tn = childFrame.Result
 												}
 												{
-													returnNow, actionErr := sanyRegion131942(r, f)
+													returnNow, actionErr := sanyBraceCasesAction_3f75ef23_2(r, f)
 													if actionErr != nil {
 														return parserrt.BoundCallbackError(actionErr)
 													}
@@ -12639,13 +12689,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion132059(r, f)
+								returnNow, actionErr := sanyBraceCasesAction_d4ec808d(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -12676,7 +12726,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											f.T = token
 										}
 										{
-											returnNow, actionErr := sanyRegion132131(r, f)
+											returnNow, actionErr := sanyBraceCasesAction_1a96508e_2(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -12692,13 +12742,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 												return err
 											}
 											var childFrame FrameExpression
-											if err = r.production82(&childFrame); err != nil {
+											if err = r.production83(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion132199(r, f)
+											returnNow, actionErr := sanyBraceCasesAction_3f75ef23_3(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -12725,7 +12775,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 								matched = outcome != parserrt.ScanMismatched
 								if matched {
 									{
-										returnNow, actionErr := sanyRegion132290(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_e8261ef2(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12741,13 +12791,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameExpression
-										if err = r.production82(&childFrame); err != nil {
+										if err = r.production83(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion132346(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_b282c30d(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12766,7 +12816,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion132388(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_1a96508e_3(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12782,13 +12832,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 											return err
 										}
 										var childFrame FrameQuantBound
-										if err = r.production59(&childFrame); err != nil {
+										if err = r.production60(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion132452(r, f)
+										returnNow, actionErr := sanyBraceCasesAction_dfabf6c2(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -12819,7 +12869,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 													f.T = token
 												}
 												{
-													returnNow, actionErr := sanyRegion132488(r, f)
+													returnNow, actionErr := sanyBraceCasesAction_1a96508e_4(r, f)
 													if actionErr != nil {
 														return parserrt.BoundCallbackError(actionErr)
 													}
@@ -12835,13 +12885,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 														return err
 													}
 													var childFrame FrameQuantBound
-													if err = r.production59(&childFrame); err != nil {
+													if err = r.production60(&childFrame); err != nil {
 														return err
 													}
 													f.Tn = childFrame.Result
 												}
 												{
-													returnNow, actionErr := sanyRegion132554(r, f)
+													returnNow, actionErr := sanyBraceCasesAction_3f75ef23_4(r, f)
 													if actionErr != nil {
 														return parserrt.BoundCallbackError(actionErr)
 													}
@@ -12872,13 +12922,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
 											}
 											{
-												returnNow, actionErr := sanyRegion132598(r, f)
+												returnNow, actionErr := sanyBraceCasesAction_3f75ef23_5(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -12911,7 +12961,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																f.T = token
 															}
 															{
-																returnNow, actionErr := sanyRegion132636(r, f)
+																returnNow, actionErr := sanyBraceCasesAction_3591cdec(r, f)
 																if actionErr != nil {
 																	return parserrt.BoundCallbackError(actionErr)
 																}
@@ -12927,13 +12977,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																	return err
 																}
 																var childFrame FrameQuantBound
-																if err = r.production59(&childFrame); err != nil {
+																if err = r.production60(&childFrame); err != nil {
 																	return err
 																}
 																f.Tn = childFrame.Result
 															}
 															{
-																returnNow, actionErr := sanyRegion133854(r, f)
+																returnNow, actionErr := sanyBraceCasesAction_dfabf6c2_2(r, f)
 																if actionErr != nil {
 																	return parserrt.BoundCallbackError(actionErr)
 																}
@@ -12964,7 +13014,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																			f.T = token
 																		}
 																		{
-																			returnNow, actionErr := sanyRegion133892(r, f)
+																			returnNow, actionErr := sanyBraceCasesAction_1a96508e_5(r, f)
 																			if actionErr != nil {
 																				return parserrt.BoundCallbackError(actionErr)
 																			}
@@ -12980,13 +13030,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																				return err
 																			}
 																			var childFrame FrameQuantBound
-																			if err = r.production59(&childFrame); err != nil {
+																			if err = r.production60(&childFrame); err != nil {
 																				return err
 																			}
 																			f.Tn = childFrame.Result
 																		}
 																		{
-																			returnNow, actionErr := sanyRegion133958(r, f)
+																			returnNow, actionErr := sanyBraceCasesAction_3f75ef23_6(r, f)
 																			if actionErr != nil {
 																				return parserrt.BoundCallbackError(actionErr)
 																			}
@@ -13012,7 +13062,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																f.T = token
 															}
 															{
-																returnNow, actionErr := sanyRegion134000(r, f)
+																returnNow, actionErr := sanyBraceCasesAction_20767e4d(r, f)
 																if actionErr != nil {
 																	return parserrt.BoundCallbackError(actionErr)
 																}
@@ -13028,13 +13078,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																	return err
 																}
 																var childFrame FrameExpression
-																if err = r.production82(&childFrame); err != nil {
+																if err = r.production83(&childFrame); err != nil {
 																	return err
 																}
 																f.Tn = childFrame.Result
 															}
 															{
-																returnNow, actionErr := sanyRegion134099(r, f)
+																returnNow, actionErr := sanyBraceCasesAction_3f75ef23_7(r, f)
 																if actionErr != nil {
 																	return parserrt.BoundCallbackError(actionErr)
 																}
@@ -13065,7 +13115,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																			f.T = token
 																		}
 																		{
-																			returnNow, actionErr := sanyRegion134000(r, f)
+																			returnNow, actionErr := sanyBraceCasesAction_20767e4d(r, f)
 																			if actionErr != nil {
 																				return parserrt.BoundCallbackError(actionErr)
 																			}
@@ -13081,13 +13131,13 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 																				return err
 																			}
 																			var childFrame FrameExpression
-																			if err = r.production82(&childFrame); err != nil {
+																			if err = r.production83(&childFrame); err != nil {
 																				return err
 																			}
 																			f.Tn = childFrame.Result
 																		}
 																		{
-																			returnNow, actionErr := sanyRegion134099(r, f)
+																			returnNow, actionErr := sanyBraceCasesAction_3f75ef23_7(r, f)
 																			if actionErr != nil {
 																				return parserrt.BoundCallbackError(actionErr)
 																			}
@@ -13134,7 +13184,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion134144(r, f)
+		returnNow, actionErr := sanyBraceCasesAction_b86ecac7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -13148,7 +13198,7 @@ func (r *recognizer) production60(f *FrameBraceCases) (err error) {
 	return nil
 }
 
-func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
+func (r *recognizer) production62(f *FrameSBracketCases) (err error) {
 	if err = r.c.EnterDepth("SBracketCases"); err != nil {
 		return err
 	}
@@ -13166,7 +13216,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion134672(r, f); err != nil {
+	if err = sanySBracketCasesDecl_6207e1fc(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -13180,7 +13230,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion134762(r, f)
+		returnNow, actionErr := sanySBracketCasesAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -13194,7 +13244,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion134818)
+			matched, err = r.evalPredicate(nil, sanySBracketCasesPred_1f97ddbe)
 			if err != nil {
 				return err
 			}
@@ -13205,13 +13255,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 					return err
 				}
 				var childFrame FrameQuantBound
-				if err = r.production59(&childFrame); err != nil {
+				if err = r.production60(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion134951(r, f)
+				returnNow, actionErr := sanySBracketCasesAction_2df5d8f3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -13242,7 +13292,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion135019(r, f)
+							returnNow, actionErr := sanySBracketCasesAction_1a96508e_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -13258,13 +13308,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 								return err
 							}
 							var childFrame FrameQuantBound
-							if err = r.production59(&childFrame); err != nil {
+							if err = r.production60(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion135085(r, f)
+							returnNow, actionErr := sanySBracketCasesAction_3f75ef23(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -13289,7 +13339,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion135123(r, f)
+				returnNow, actionErr := sanySBracketCasesAction_1a96508e_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -13305,13 +13355,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion135187(r, f)
+				returnNow, actionErr := sanySBracketCasesAction_3f75ef23_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -13330,7 +13380,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion135220(r, f)
+				returnNow, actionErr := sanySBracketCasesAction_1a96508e_4(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -13355,13 +13405,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 							return err
 						}
 						var childFrame FrameFieldVal
-						if err = r.production62(&childFrame); err != nil {
+						if err = r.production63(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion135342(r, f)
+						returnNow, actionErr := sanySBracketCasesAction_fb9b7dfa(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -13392,7 +13442,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion135415(r, f)
+									returnNow, actionErr := sanySBracketCasesAction_1a96508e_5(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -13408,13 +13458,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 										return err
 									}
 									var childFrame FrameFieldVal
-									if err = r.production62(&childFrame); err != nil {
+									if err = r.production63(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion135479(r, f)
+									returnNow, actionErr := sanySBracketCasesAction_3f75ef23_3(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -13439,7 +13489,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 						f.T = token
 					}
 					{
-						returnNow, actionErr := sanyRegion135515(r, f)
+						returnNow, actionErr := sanySBracketCasesAction_1a96508e_6(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -13454,14 +13504,14 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 					{
 						matched := true
 						if matched {
-							matched, err = r.evalPredicate(nil, sanyRegion135572)
+							matched, err = r.evalPredicate(nil, sanySBracketCasesPred_606c34cd)
 							if err != nil {
 								return err
 							}
 						}
 						if matched {
 							{
-								returnNow, actionErr := sanyRegion135670(r, f)
+								returnNow, actionErr := sanySBracketCasesAction_ace28795(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -13477,13 +13527,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 									return err
 								}
 								var childFrame FrameFieldVal
-								if err = r.production62(&childFrame); err != nil {
+								if err = r.production63(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion135725(r, f)
+								returnNow, actionErr := sanySBracketCasesAction_fb9b7dfa_2(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -13514,7 +13564,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 											f.T = token
 										}
 										{
-											returnNow, actionErr := sanyRegion135798(r, f)
+											returnNow, actionErr := sanySBracketCasesAction_1a96508e_7(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -13530,13 +13580,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 												return err
 											}
 											var childFrame FrameFieldVal
-											if err = r.production62(&childFrame); err != nil {
+											if err = r.production63(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion135862(r, f)
+											returnNow, actionErr := sanySBracketCasesAction_3f75ef23_4(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -13561,7 +13611,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion135898(r, f)
+								returnNow, actionErr := sanySBracketCasesAction_1a96508e_8(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -13586,13 +13636,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 											return err
 										}
 										var childFrame FrameFieldSet
-										if err = r.production63(&childFrame); err != nil {
+										if err = r.production64(&childFrame); err != nil {
 											return err
 										}
 										f.Tn = childFrame.Result
 									}
 									{
-										returnNow, actionErr := sanyRegion136019(r, f)
+										returnNow, actionErr := sanySBracketCasesAction_a960f216(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -13623,7 +13673,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 													f.T = token
 												}
 												{
-													returnNow, actionErr := sanyRegion136088(r, f)
+													returnNow, actionErr := sanySBracketCasesAction_1a96508e_9(r, f)
 													if actionErr != nil {
 														return parserrt.BoundCallbackError(actionErr)
 													}
@@ -13639,13 +13689,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														return err
 													}
 													var childFrame FrameFieldSet
-													if err = r.production63(&childFrame); err != nil {
+													if err = r.production64(&childFrame); err != nil {
 														return err
 													}
 													f.Tn = childFrame.Result
 												}
 												{
-													returnNow, actionErr := sanyRegion136152(r, f)
+													returnNow, actionErr := sanySBracketCasesAction_3f75ef23_5(r, f)
 													if actionErr != nil {
 														return parserrt.BoundCallbackError(actionErr)
 													}
@@ -13670,7 +13720,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 										f.T = token
 									}
 									{
-										returnNow, actionErr := sanyRegion136188(r, f)
+										returnNow, actionErr := sanySBracketCasesAction_1a96508e_10(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -13695,13 +13745,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 													return err
 												}
 												var childFrame FrameExpression
-												if err = r.production82(&childFrame); err != nil {
+												if err = r.production83(&childFrame); err != nil {
 													return err
 												}
 												f.Tn = childFrame.Result
 											}
 											{
-												returnNow, actionErr := sanyRegion136252(r, f)
+												returnNow, actionErr := sanySBracketCasesAction_3f75ef23_6(r, f)
 												if actionErr != nil {
 													return parserrt.BoundCallbackError(actionErr)
 												}
@@ -13739,7 +13789,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 																	f.T = token
 																}
 																{
-																	returnNow, actionErr := sanyRegion136291(r, f)
+																	returnNow, actionErr := sanySBracketCasesAction_1a96508e_11(r, f)
 																	if actionErr != nil {
 																		return parserrt.BoundCallbackError(actionErr)
 																	}
@@ -13755,13 +13805,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 																		return err
 																	}
 																	var childFrame FrameExpression
-																	if err = r.production82(&childFrame); err != nil {
+																	if err = r.production83(&childFrame); err != nil {
 																		return err
 																	}
 																	f.Tn = childFrame.Result
 																}
 																{
-																	returnNow, actionErr := sanyRegion136359(r, f)
+																	returnNow, actionErr := sanySBracketCasesAction_3f75ef23_7(r, f)
 																	if actionErr != nil {
 																		return parserrt.BoundCallbackError(actionErr)
 																	}
@@ -13786,7 +13836,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														f.T = token
 													}
 													{
-														returnNow, actionErr := sanyRegion136404(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_79dd0aaf(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13806,7 +13856,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														f.T = token
 													}
 													{
-														returnNow, actionErr := sanyRegion136510(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_14178acc(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13822,13 +13872,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 															return err
 														}
 														var childFrame FrameExpression
-														if err = r.production82(&childFrame); err != nil {
+														if err = r.production83(&childFrame); err != nil {
 															return err
 														}
 														f.Tn = childFrame.Result
 													}
 													{
-														returnNow, actionErr := sanyRegion136647(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_3f75ef23_8(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13847,7 +13897,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														f.T = token
 													}
 													{
-														returnNow, actionErr := sanyRegion136682(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_1a96508e_12(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13867,7 +13917,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														f.T = token
 													}
 													{
-														returnNow, actionErr := sanyRegion136743(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_9ea58637(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13883,13 +13933,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 															return err
 														}
 														var childFrame FrameExceptSpec
-														if err = r.production64(&childFrame); err != nil {
+														if err = r.production65(&childFrame); err != nil {
 															return err
 														}
 														f.Tn = childFrame.Result
 													}
 													{
-														returnNow, actionErr := sanyRegion136874(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_3f75ef23_9(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13920,7 +13970,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 																	f.T = token
 																}
 																{
-																	returnNow, actionErr := sanyRegion136913(r, f)
+																	returnNow, actionErr := sanySBracketCasesAction_1a96508e_13(r, f)
 																	if actionErr != nil {
 																		return parserrt.BoundCallbackError(actionErr)
 																	}
@@ -13936,13 +13986,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 																		return err
 																	}
 																	var childFrame FrameExceptSpec
-																	if err = r.production64(&childFrame); err != nil {
+																	if err = r.production65(&childFrame); err != nil {
 																		return err
 																	}
 																	f.Tn = childFrame.Result
 																}
 																{
-																	returnNow, actionErr := sanyRegion136981(r, f)
+																	returnNow, actionErr := sanySBracketCasesAction_3f75ef23_10(r, f)
 																	if actionErr != nil {
 																		return parserrt.BoundCallbackError(actionErr)
 																	}
@@ -13967,7 +14017,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														f.T = token
 													}
 													{
-														returnNow, actionErr := sanyRegion137019(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_1a96508e_14(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -13987,7 +14037,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 														f.T = token
 													}
 													{
-														returnNow, actionErr := sanyRegion137077(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_0fbc5551(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -14003,13 +14053,13 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 															return err
 														}
 														var childFrame FrameReducedExpression
-														if err = r.production68(&childFrame); err != nil {
+														if err = r.production69(&childFrame); err != nil {
 															return err
 														}
 														f.Tn = childFrame.Result
 													}
 													{
-														returnNow, actionErr := sanyRegion137187(r, f)
+														returnNow, actionErr := sanySBracketCasesAction_3f75ef23_11(r, f)
 														if actionErr != nil {
 															return parserrt.BoundCallbackError(actionErr)
 														}
@@ -14038,7 +14088,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion137218(r, f)
+		returnNow, actionErr := sanySBracketCasesAction_aa73207e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14052,7 +14102,7 @@ func (r *recognizer) production61(f *FrameSBracketCases) (err error) {
 	return nil
 }
 
-func (r *recognizer) production62(f *FrameFieldVal) (err error) {
+func (r *recognizer) production63(f *FrameFieldVal) (err error) {
 	if err = r.c.EnterDepth("FieldVal"); err != nil {
 		return err
 	}
@@ -14070,7 +14120,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion137435(r, f); err != nil {
+	if err = sanyFieldValDecl_f946fd7e(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -14081,7 +14131,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion137523(r, f)
+		commit, err = sanyFieldValAssign_aa16c3a8(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -14116,7 +14166,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion137558(r, f)
+		returnNow, actionErr := sanyFieldValAction_cf20840f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14132,7 +14182,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion137599(r, f)
+		commit, err = sanyFieldValAssign_c13c9382(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -14146,7 +14196,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -14160,7 +14210,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion137622(r, f)
+		returnNow, actionErr := sanyFieldValAction_32b49179(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14174,7 +14224,7 @@ func (r *recognizer) production62(f *FrameFieldVal) (err error) {
 	return nil
 }
 
-func (r *recognizer) production63(f *FrameFieldSet) (err error) {
+func (r *recognizer) production64(f *FrameFieldSet) (err error) {
 	if err = r.c.EnterDepth("FieldSet"); err != nil {
 		return err
 	}
@@ -14192,7 +14242,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion137712(r, f); err != nil {
+	if err = sanyFieldSetDecl_13333d7b(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -14203,7 +14253,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion137819(r, f)
+		commit, err = sanyFieldSetAssign_aa16c3a8(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -14238,7 +14288,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion137854(r, f)
+		returnNow, actionErr := sanyFieldSetAction_cf20840f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14254,7 +14304,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion137895(r, f)
+		commit, err = sanyFieldSetAssign_c13c9382(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -14268,7 +14318,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -14282,7 +14332,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion137918(r, f)
+		returnNow, actionErr := sanyFieldSetAction_4e71536a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14296,7 +14346,7 @@ func (r *recognizer) production63(f *FrameFieldSet) (err error) {
 	return nil
 }
 
-func (r *recognizer) production64(f *FrameExceptSpec) (err error) {
+func (r *recognizer) production65(f *FrameExceptSpec) (err error) {
 	if err = r.c.EnterDepth("ExceptSpec"); err != nil {
 		return err
 	}
@@ -14314,7 +14364,7 @@ func (r *recognizer) production64(f *FrameExceptSpec) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion138011(r, f); err != nil {
+	if err = sanyExceptSpecDecl_ac1e3021(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -14328,7 +14378,7 @@ func (r *recognizer) production64(f *FrameExceptSpec) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion138084(r, f)
+		returnNow, actionErr := sanyExceptSpecAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14344,13 +14394,13 @@ func (r *recognizer) production64(f *FrameExceptSpec) (err error) {
 			return err
 		}
 		var childFrame FrameExceptComponent
-		if err = r.production65(&childFrame); err != nil {
+		if err = r.production66(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion138152(r, f)
+		returnNow, actionErr := sanyExceptSpecAction_f6725ec1(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14378,13 +14428,13 @@ loop39:
 						return err
 					}
 					var childFrame FrameExceptComponent
-					if err = r.production65(&childFrame); err != nil {
+					if err = r.production66(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion138152(r, f)
+					returnNow, actionErr := sanyExceptSpecAction_f6725ec1(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -14409,7 +14459,7 @@ loop39:
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion138221(r, f)
+		returnNow, actionErr := sanyExceptSpecAction_ec52cd3d(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14425,13 +14475,13 @@ loop39:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion138324(r, f)
+		returnNow, actionErr := sanyExceptSpecAction_3f75ef23(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14443,7 +14493,7 @@ loop39:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion138345(r, f)
+		returnNow, actionErr := sanyExceptSpecAction_df240d22(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14457,7 +14507,7 @@ loop39:
 	return nil
 }
 
-func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
+func (r *recognizer) production66(f *FrameExceptComponent) (err error) {
 	if err = r.c.EnterDepth("ExceptComponent"); err != nil {
 		return err
 	}
@@ -14475,7 +14525,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion138488(r, f); err != nil {
+	if err = sanyExceptComponentDecl_aaae5140(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -14496,7 +14546,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion138567(r, f)
+				returnNow, actionErr := sanyExceptComponentAction_9255e1b0(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14511,14 +14561,14 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 				if err = r.c.Check(); err != nil {
 					return err
 				}
-				var childFrame FrameIdentifier
-				if err = r.production31(&childFrame); err != nil {
+				var childFrame FrameExprIdentifier
+				if err = r.production32(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion139071(r, f)
+				returnNow, actionErr := sanyExceptComponentAction_7c11475e(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14538,7 +14588,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion139219(r, f)
+				returnNow, actionErr := sanyExceptComponentAction_1a96508e(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14554,13 +14604,13 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion139283(r, f)
+				returnNow, actionErr := sanyExceptComponentAction_3f75ef23(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14591,7 +14641,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion139320(r, f)
+							returnNow, actionErr := sanyExceptComponentAction_1a96508e_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -14607,13 +14657,13 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 								return err
 							}
 							var childFrame FrameExpression
-							if err = r.production82(&childFrame); err != nil {
+							if err = r.production83(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion139386(r, f)
+							returnNow, actionErr := sanyExceptComponentAction_3f75ef23_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -14638,7 +14688,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion139422(r, f)
+				returnNow, actionErr := sanyExceptComponentAction_1a96508e_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14655,7 +14705,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion139470(r, f)
+		returnNow, actionErr := sanyExceptComponentAction_aebc3b95(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14669,7 +14719,7 @@ func (r *recognizer) production65(f *FrameExceptComponent) (err error) {
 	return nil
 }
 
-func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
+func (r *recognizer) production67(f *FrameTupleOrAction) (err error) {
 	if err = r.c.EnterDepth("TupleOrAction"); err != nil {
 		return err
 	}
@@ -14687,7 +14737,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion139615(r, f); err != nil {
+	if err = sanyTupleOrActionDecl_ab30f1d5(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -14701,7 +14751,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion139717(r, f)
+		returnNow, actionErr := sanyTupleOrActionAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14725,13 +14775,13 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion139781(r, f)
+				returnNow, actionErr := sanyTupleOrActionAction_3f75ef23(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14762,7 +14812,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 							f.T = token
 						}
 						{
-							returnNow, actionErr := sanyRegion139818(r, f)
+							returnNow, actionErr := sanyTupleOrActionAction_1a96508e_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -14778,13 +14828,13 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 								return err
 							}
 							var childFrame FrameExpression
-							if err = r.production82(&childFrame); err != nil {
+							if err = r.production83(&childFrame); err != nil {
 								return err
 							}
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion139886(r, f)
+							returnNow, actionErr := sanyTupleOrActionAction_3f75ef23_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -14819,7 +14869,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion139925(r, f)
+				returnNow, actionErr := sanyTupleOrActionAction_01da1b84(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14839,7 +14889,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion140003(r, f)
+				returnNow, actionErr := sanyTupleOrActionAction_baa3db8a(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14855,13 +14905,13 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 					return err
 				}
 				var childFrame FrameReducedExpression
-				if err = r.production68(&childFrame); err != nil {
+				if err = r.production69(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion140101(r, f)
+				returnNow, actionErr := sanyTupleOrActionAction_3f75ef23_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14878,7 +14928,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion140126(r, f)
+		returnNow, actionErr := sanyTupleOrActionAction_8998d269(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -14892,7 +14942,7 @@ func (r *recognizer) production66(f *FrameTupleOrAction) (err error) {
 	return nil
 }
 
-func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
+func (r *recognizer) production68(f *FrameNoOpExtension) (err error) {
 	if err = r.c.EnterDepth("NoOpExtension"); err != nil {
 		return err
 	}
@@ -14910,7 +14960,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion140301(r, f); err != nil {
+	if err = sanyNoOpExtensionDecl_12be6c3c(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -14920,8 +14970,8 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 		if err = r.c.Check(); err != nil {
 			return err
 		}
-		var childFrame FrameIdentifier
-		if err = r.production31(&childFrame); err != nil {
+		var childFrame FrameExprIdentifier
+		if err = r.production32(&childFrame); err != nil {
 			return err
 		}
 		f.Tid = childFrame.Result
@@ -14939,7 +14989,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 					return err
 				}
 				var childFrame FrameOpArgs
-				if err = r.production53(&childFrame); err != nil {
+				if err = r.production54(&childFrame); err != nil {
 					return err
 				}
 				f.Top = childFrame.Result
@@ -14962,7 +15012,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion140512(r, f)
+				returnNow, actionErr := sanyNoOpExtensionAction_78999b22(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -14978,7 +15028,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 					return err
 				}
 				var childFrame FrameNoOpExtension
-				if err = r.production67(&childFrame); err != nil {
+				if err = r.production68(&childFrame); err != nil {
 					return err
 				}
 				f.Last = childFrame.Result
@@ -14988,7 +15038,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion140990(r, f)
+		returnNow, actionErr := sanyNoOpExtensionAction_9e1373c8(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15000,7 +15050,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion141383(r, f)
+		returnNow, actionErr := sanyNoOpExtensionAction_d3a69c81(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15014,7 +15064,7 @@ func (r *recognizer) production67(f *FrameNoOpExtension) (err error) {
 	return nil
 }
 
-func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
+func (r *recognizer) production69(f *FrameReducedExpression) (err error) {
 	if err = r.c.EnterDepth("ReducedExpression"); err != nil {
 		return err
 	}
@@ -15032,7 +15082,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion141440(r, f); err != nil {
+	if err = sanyReducedExpressionDecl_3b6df0b9(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15050,7 +15100,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameNoOpExtension
-				if err = r.production67(&childFrame); err != nil {
+				if err = r.production68(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15061,7 +15111,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameParenExpr
-				if err = r.production56(&childFrame); err != nil {
+				if err = r.production57(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15072,7 +15122,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameBraceCases
-				if err = r.production60(&childFrame); err != nil {
+				if err = r.production61(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15083,7 +15133,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameSBracketCases
-				if err = r.production61(&childFrame); err != nil {
+				if err = r.production62(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15094,7 +15144,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 					return err
 				}
 				var childFrame FrameTupleOrAction
-				if err = r.production66(&childFrame); err != nil {
+				if err = r.production67(&childFrame); err != nil {
 					return err
 				}
 				f.Expr = childFrame.Result
@@ -15105,7 +15155,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion141866(r, f)
+		returnNow, actionErr := sanyReducedExpressionAction_7362657c(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15119,7 +15169,7 @@ func (r *recognizer) production68(f *FrameReducedExpression) (err error) {
 	return nil
 }
 
-func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
+func (r *recognizer) production70(f *FrameFairnessExpr) (err error) {
 	if err = r.c.EnterDepth("FairnessExpr"); err != nil {
 		return err
 	}
@@ -15137,7 +15187,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion142425(r, f); err != nil {
+	if err = sanyFairnessExprDecl_79b79e4f(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15171,7 +15221,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion142593(r, f)
+		returnNow, actionErr := sanyFairnessExprAction_d995d3b7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15187,7 +15237,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 			return err
 		}
 		var childFrame FrameReducedExpression
-		if err = r.production68(&childFrame); err != nil {
+		if err = r.production69(&childFrame); err != nil {
 			return err
 		}
 		f.Expr = childFrame.Result
@@ -15208,7 +15258,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion142694(r, f)
+				returnNow, actionErr := sanyFairnessExprAction_7ebed596(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -15224,7 +15274,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 					return err
 				}
 				var commit func(*SyntaxTreeNode) error
-				commit, err = sanyRegion142821(r, f)
+				commit, err = sanyFairnessExprAssign_4b634ff4(r, f)
 				if err != nil {
 					return parserrt.BoundCallbackError(err)
 				}
@@ -15238,7 +15288,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 					return err
 				}
 				var childFrame FrameExpression
-				if err = r.production82(&childFrame); err != nil {
+				if err = r.production83(&childFrame); err != nil {
 					return err
 				}
 				if err = r.c.Check(); err != nil {
@@ -15259,7 +15309,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion142856(r, f)
+				returnNow, actionErr := sanyFairnessExprAction_474680fc(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -15274,7 +15324,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion142901(r, f)
+		returnNow, actionErr := sanyFairnessExprAction_8f425c65(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15288,7 +15338,7 @@ func (r *recognizer) production69(f *FrameFairnessExpr) (err error) {
 	return nil
 }
 
-func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
+func (r *recognizer) production71(f *FrameIfThenElse) (err error) {
 	if err = r.c.EnterDepth("IfThenElse"); err != nil {
 		return err
 	}
@@ -15306,7 +15356,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion145040(r, f); err != nil {
+	if err = sanyIfThenElseDecl_c5c2aa24(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15320,7 +15370,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion145141(r, f)
+		returnNow, actionErr := sanyIfThenElseAction_022d597f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15336,7 +15386,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion145194(r, f)
+		commit, err = sanyIfThenElseAssign_da335817(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15350,7 +15400,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15371,7 +15421,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion145229(r, f)
+		returnNow, actionErr := sanyIfThenElseAction_d1d3f70a(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15387,7 +15437,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion145283(r, f)
+		commit, err = sanyIfThenElseAssign_4b634ff4(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15401,7 +15451,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15422,7 +15472,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion145318(r, f)
+		returnNow, actionErr := sanyIfThenElseAction_48dc8929(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15438,7 +15488,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion145372(r, f)
+		commit, err = sanyIfThenElseAssign_b475479b(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15452,7 +15502,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15466,7 +15516,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion145396(r, f)
+		returnNow, actionErr := sanyIfThenElseAction_62adb8be(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15480,7 +15530,7 @@ func (r *recognizer) production70(f *FrameIfThenElse) (err error) {
 	return nil
 }
 
-func (r *recognizer) production71(f *FrameCase) (err error) {
+func (r *recognizer) production72(f *FrameCase) (err error) {
 	if err = r.c.EnterDepth("Case"); err != nil {
 		return err
 	}
@@ -15498,7 +15548,7 @@ func (r *recognizer) production71(f *FrameCase) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion145483(r, f); err != nil {
+	if err = sanyCaseDecl_3a585066(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15512,7 +15562,7 @@ func (r *recognizer) production71(f *FrameCase) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion145560(r, f)
+		returnNow, actionErr := sanyCaseAction_1a96508e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15528,13 +15578,13 @@ func (r *recognizer) production71(f *FrameCase) (err error) {
 			return err
 		}
 		var childFrame FrameCaseArm
-		if err = r.production72(&childFrame); err != nil {
+		if err = r.production73(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion145619(r, f)
+		returnNow, actionErr := sanyCaseAction_3f75ef23(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15553,7 +15603,7 @@ loop42:
 		{
 			matched := true
 			if matched {
-				matched, err = r.evalPredicate(nil, sanyRegion145653)
+				matched, err = r.evalPredicate(nil, sanyCasePred_5ab02b81)
 				if err != nil {
 					return err
 				}
@@ -15567,7 +15617,7 @@ loop42:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion145718(r, f)
+					returnNow, actionErr := sanyCaseAction_1a96508e_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -15583,13 +15633,13 @@ loop42:
 						return err
 					}
 					var childFrame FrameCaseArm
-					if err = r.production72(&childFrame); err != nil {
+					if err = r.production73(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion145779(r, f)
+					returnNow, actionErr := sanyCaseAction_3f75ef23_2(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -15608,7 +15658,7 @@ loop42:
 	{
 		matched := true
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion145816)
+			matched, err = r.evalPredicate(nil, sanyCasePred_25f9d252)
 			if err != nil {
 				return err
 			}
@@ -15622,7 +15672,7 @@ loop42:
 				f.T = token
 			}
 			{
-				returnNow, actionErr := sanyRegion145850(r, f)
+				returnNow, actionErr := sanyCaseAction_1a96508e_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -15638,13 +15688,13 @@ loop42:
 					return err
 				}
 				var childFrame FrameOtherArm
-				if err = r.production73(&childFrame); err != nil {
+				if err = r.production74(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion145912(r, f)
+				returnNow, actionErr := sanyCaseAction_3f75ef23_3(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -15659,7 +15709,7 @@ loop42:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion145935(r, f)
+		returnNow, actionErr := sanyCaseAction_1457f10b(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15673,7 +15723,7 @@ loop42:
 	return nil
 }
 
-func (r *recognizer) production72(f *FrameCaseArm) (err error) {
+func (r *recognizer) production73(f *FrameCaseArm) (err error) {
 	if err = r.c.EnterDepth("CaseArm"); err != nil {
 		return err
 	}
@@ -15691,7 +15741,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion146061(r, f); err != nil {
+	if err = sanyCaseArmDecl_2ad3b6f5(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15702,7 +15752,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion146146(r, f)
+		commit, err = sanyCaseArmAssign_aa16c3a8(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15716,7 +15766,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15737,7 +15787,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion146181(r, f)
+		returnNow, actionErr := sanyCaseArmAction_cf20840f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15753,7 +15803,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion146222(r, f)
+		commit, err = sanyCaseArmAssign_c13c9382(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15767,7 +15817,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15781,7 +15831,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion146245(r, f)
+		returnNow, actionErr := sanyCaseArmAction_229f50a5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15795,7 +15845,7 @@ func (r *recognizer) production72(f *FrameCaseArm) (err error) {
 	return nil
 }
 
-func (r *recognizer) production73(f *FrameOtherArm) (err error) {
+func (r *recognizer) production74(f *FrameOtherArm) (err error) {
 	if err = r.c.EnterDepth("OtherArm"); err != nil {
 		return err
 	}
@@ -15813,7 +15863,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion146335(r, f); err != nil {
+	if err = sanyOtherArmDecl_b4932864(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15827,7 +15877,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion146438(r, f)
+		returnNow, actionErr := sanyOtherArmAction_d995d3b7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15846,7 +15896,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion146491(r, f)
+		returnNow, actionErr := sanyOtherArmAction_cf20840f(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15862,7 +15912,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion146532(r, f)
+		commit, err = sanyOtherArmAssign_c13c9382(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15876,7 +15926,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15890,7 +15940,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion146555(r, f)
+		returnNow, actionErr := sanyOtherArmAction_06b300b9(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15904,7 +15954,7 @@ func (r *recognizer) production73(f *FrameOtherArm) (err error) {
 	return nil
 }
 
-func (r *recognizer) production74(f *FrameLetIn) (err error) {
+func (r *recognizer) production75(f *FrameLetIn) (err error) {
 	if err = r.c.EnterDepth("LetIn"); err != nil {
 		return err
 	}
@@ -15922,7 +15972,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion147182(r, f); err != nil {
+	if err = sanyLetInDecl_8a4ae5ed(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -15936,7 +15986,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion147304(r, f)
+		returnNow, actionErr := sanyLetInAction_d995d3b7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -15952,7 +16002,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion147345(r, f)
+		commit, err = sanyLetInAssign_da335817(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -15966,7 +16016,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 			return err
 		}
 		var childFrame FrameLetDefinitions
-		if err = r.production75(&childFrame); err != nil {
+		if err = r.production76(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -15987,7 +16037,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion147384(r, f)
+		returnNow, actionErr := sanyLetInAction_c50c1383(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16003,7 +16053,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion147425(r, f)
+		commit, err = sanyLetInAssign_4b634ff4(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -16017,7 +16067,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16031,7 +16081,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion147448(r, f)
+		returnNow, actionErr := sanyLetInAction_68449363(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16045,7 +16095,7 @@ func (r *recognizer) production74(f *FrameLetIn) (err error) {
 	return nil
 }
 
-func (r *recognizer) production75(f *FrameLetDefinitions) (err error) {
+func (r *recognizer) production76(f *FrameLetDefinitions) (err error) {
 	if err = r.c.EnterDepth("LetDefinitions"); err != nil {
 		return err
 	}
@@ -16063,7 +16113,7 @@ func (r *recognizer) production75(f *FrameLetDefinitions) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion147542(r, f); err != nil {
+	if err = sanyLetDefinitionsDecl_e1fb5ea1(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16087,7 +16137,7 @@ func (r *recognizer) production75(f *FrameLetDefinitions) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion147648(r, f)
+				returnNow, actionErr := sanyLetDefinitionsAction_3f75ef23(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -16110,7 +16160,7 @@ func (r *recognizer) production75(f *FrameLetDefinitions) (err error) {
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion147691(r, f)
+				returnNow, actionErr := sanyLetDefinitionsAction_3f75ef23_2(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -16156,7 +16206,7 @@ loop43:
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion147648(r, f)
+							returnNow, actionErr := sanyLetDefinitionsAction_3f75ef23(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -16179,7 +16229,7 @@ loop43:
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion147691(r, f)
+							returnNow, actionErr := sanyLetDefinitionsAction_3f75ef23_2(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -16202,7 +16252,7 @@ loop43:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion147718(r, f)
+		returnNow, actionErr := sanyLetDefinitionsAction_8423193c(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16216,7 +16266,7 @@ loop43:
 	return nil
 }
 
-func (r *recognizer) production76(f *FrameJunctions) (err error) {
+func (r *recognizer) production77(f *FrameJunctions) (err error) {
 	if err = r.c.EnterDepth("Junctions"); err != nil {
 		return err
 	}
@@ -16234,7 +16284,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion147857(r, f); err != nil {
+	if err = sanyJunctionsDecl_26b1681e(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16249,7 +16299,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 		matched = outcome != parserrt.ScanMismatched
 		if matched {
 			{
-				returnNow, actionErr := sanyRegion148334(r, f)
+				returnNow, actionErr := sanyJunctionsAction_47084f5d(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -16265,7 +16315,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 					return err
 				}
 				var childFrame FrameDisjList
-				if err = r.production77(&childFrame); err != nil {
+				if err = r.production78(&childFrame); err != nil {
 					return err
 				}
 			}
@@ -16279,7 +16329,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 				matched = outcome != parserrt.ScanMismatched
 				if matched {
 					{
-						returnNow, actionErr := sanyRegion148406(r, f)
+						returnNow, actionErr := sanyJunctionsAction_0dfa039d(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -16295,7 +16345,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 							return err
 						}
 						var childFrame FrameConjList
-						if err = r.production78(&childFrame); err != nil {
+						if err = r.production79(&childFrame); err != nil {
 							return err
 						}
 					}
@@ -16306,7 +16356,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion148445(r, f)
+		returnNow, actionErr := sanyJunctionsAction_afcbb5a4(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16320,7 +16370,7 @@ func (r *recognizer) production76(f *FrameJunctions) (err error) {
 	return nil
 }
 
-func (r *recognizer) production77(f *FrameDisjList) (err error) {
+func (r *recognizer) production78(f *FrameDisjList) (err error) {
 	if err = r.c.EnterDepth("DisjList"); err != nil {
 		return err
 	}
@@ -16338,7 +16388,7 @@ func (r *recognizer) production77(f *FrameDisjList) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion148614(r, f); err != nil {
+	if err = sanyDisjListDecl_2a1cf356(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16350,13 +16400,13 @@ func (r *recognizer) production77(f *FrameDisjList) (err error) {
 		}
 		var childFrame FrameJuncItem
 		childFrame.ItemKind = (int32(N_DisjItem))
-		if err = r.production79(&childFrame); err != nil {
+		if err = r.production80(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion148670(r, f)
+		returnNow, actionErr := sanyDisjListAction_0db91c6c(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16375,7 +16425,7 @@ loop44:
 		{
 			matched := true
 			if matched {
-				matched, err = r.evalPredicate(nil, sanyRegion148706)
+				matched, err = r.evalPredicate(nil, sanyDisjListPred_be92ae77)
 				if err != nil {
 					return err
 				}
@@ -16387,13 +16437,13 @@ loop44:
 					}
 					var childFrame FrameJuncItem
 					childFrame.ItemKind = (int32(N_DisjItem))
-					if err = r.production79(&childFrame); err != nil {
+					if err = r.production80(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion148815(r, f)
+					returnNow, actionErr := sanyDisjListAction_068bd727(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -16412,7 +16462,7 @@ loop44:
 	return nil
 }
 
-func (r *recognizer) production78(f *FrameConjList) (err error) {
+func (r *recognizer) production79(f *FrameConjList) (err error) {
 	if err = r.c.EnterDepth("ConjList"); err != nil {
 		return err
 	}
@@ -16430,7 +16480,7 @@ func (r *recognizer) production78(f *FrameConjList) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion148858(r, f); err != nil {
+	if err = sanyConjListDecl_2a1cf356(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16442,13 +16492,13 @@ func (r *recognizer) production78(f *FrameConjList) (err error) {
 		}
 		var childFrame FrameJuncItem
 		childFrame.ItemKind = (int32(N_ConjItem))
-		if err = r.production79(&childFrame); err != nil {
+		if err = r.production80(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion148914(r, f)
+		returnNow, actionErr := sanyConjListAction_efbb93bc(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16467,7 +16517,7 @@ loop45:
 		{
 			matched := true
 			if matched {
-				matched, err = r.evalPredicate(nil, sanyRegion148951)
+				matched, err = r.evalPredicate(nil, sanyConjListPred_be92ae77)
 				if err != nil {
 					return err
 				}
@@ -16479,13 +16529,13 @@ loop45:
 					}
 					var childFrame FrameJuncItem
 					childFrame.ItemKind = (int32(N_ConjItem))
-					if err = r.production79(&childFrame); err != nil {
+					if err = r.production80(&childFrame); err != nil {
 						return err
 					}
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion149060(r, f)
+					returnNow, actionErr := sanyConjListAction_3f75ef23(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -16504,7 +16554,7 @@ loop45:
 	return nil
 }
 
-func (r *recognizer) production79(f *FrameJuncItem) (err error) {
+func (r *recognizer) production80(f *FrameJuncItem) (err error) {
 	if err = r.c.EnterDepth("JuncItem"); err != nil {
 		return err
 	}
@@ -16522,7 +16572,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion149130(r, f); err != nil {
+	if err = sanyJuncItemDecl_012a8485(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16556,7 +16606,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion149306(r, f)
+		returnNow, actionErr := sanyJuncItemAction_bc3b6f1b(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16572,7 +16622,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion149351(r, f)
+		commit, err = sanyJuncItemAssign_da335817(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -16586,7 +16636,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16600,7 +16650,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion149374(r, f)
+		returnNow, actionErr := sanyJuncItemAction_1f1252a5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16614,7 +16664,7 @@ func (r *recognizer) production79(f *FrameJuncItem) (err error) {
 	return nil
 }
 
-func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
+func (r *recognizer) production81(f *FrameUnboundOrBoundChoose) (err error) {
 	if err = r.c.EnterDepth("UnboundOrBoundChoose"); err != nil {
 		return err
 	}
@@ -16632,7 +16682,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion149879(r, f); err != nil {
+	if err = sanyUnboundOrBoundChooseDecl_b1c4e6c2(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16646,7 +16696,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion150008(r, f)
+		returnNow, actionErr := sanyUnboundOrBoundChooseAction_d995d3b7(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16669,7 +16719,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 					return err
 				}
 				var commit func(*SyntaxTreeNode) error
-				commit, err = sanyRegion150051(r, f)
+				commit, err = sanyUnboundOrBoundChooseAssign_da335817(r, f)
 				if err != nil {
 					return parserrt.BoundCallbackError(err)
 				}
@@ -16702,7 +16752,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 					return err
 				}
 				var commit func(*SyntaxTreeNode) error
-				commit, err = sanyRegion150076(r, f)
+				commit, err = sanyUnboundOrBoundChooseAssign_da335817_2(r, f)
 				if err != nil {
 					return parserrt.BoundCallbackError(err)
 				}
@@ -16739,7 +16789,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion150106(r, f)
+		commit, err = sanyUnboundOrBoundChooseAssign_c13c9382(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -16753,7 +16803,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 			return err
 		}
 		var childFrame FrameMaybeBound
-		if err = r.production35(&childFrame); err != nil {
+		if err = r.production36(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16774,7 +16824,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion150141(r, f)
+		returnNow, actionErr := sanyUnboundOrBoundChooseAction_bc037882(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16790,7 +16840,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 			return err
 		}
 		var commit func(*SyntaxTreeNode) error
-		commit, err = sanyRegion150182(r, f)
+		commit, err = sanyUnboundOrBoundChooseAssign_c49d680c(r, f)
 		if err != nil {
 			return parserrt.BoundCallbackError(err)
 		}
@@ -16804,7 +16854,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		if err = r.c.Check(); err != nil {
@@ -16818,7 +16868,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion150205(r, f)
+		returnNow, actionErr := sanyUnboundOrBoundChooseAction_c698dc94(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16832,7 +16882,7 @@ func (r *recognizer) production80(f *FrameUnboundOrBoundChoose) (err error) {
 	return nil
 }
 
-func (r *recognizer) production81(f *FrameLambda) (err error) {
+func (r *recognizer) production82(f *FrameLambda) (err error) {
 	if err = r.c.EnterDepth("Lambda"); err != nil {
 		return err
 	}
@@ -16850,7 +16900,7 @@ func (r *recognizer) production81(f *FrameLambda) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion150964(r, f); err != nil {
+	if err = sanyLambdaDecl_cbbec37c(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -16864,7 +16914,7 @@ func (r *recognizer) production81(f *FrameLambda) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion151032(r, f)
+		returnNow, actionErr := sanyLambdaAction_47c97b46(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16886,7 +16936,7 @@ func (r *recognizer) production81(f *FrameLambda) (err error) {
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion151140(r, f)
+		returnNow, actionErr := sanyLambdaAction_4cefb31c(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16917,7 +16967,7 @@ loop46:
 					f.T = token
 				}
 				{
-					returnNow, actionErr := sanyRegion151253(r, f)
+					returnNow, actionErr := sanyLambdaAction_d55cb415(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -16939,7 +16989,7 @@ loop46:
 					f.Tn = childFrame.Result
 				}
 				{
-					returnNow, actionErr := sanyRegion151372(r, f)
+					returnNow, actionErr := sanyLambdaAction_18056c45(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -16964,7 +17014,7 @@ loop46:
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion151470(r, f)
+		returnNow, actionErr := sanyLambdaAction_f2b3e4ba(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -16980,13 +17030,13 @@ loop46:
 			return err
 		}
 		var childFrame FrameExpression
-		if err = r.production82(&childFrame); err != nil {
+		if err = r.production83(&childFrame); err != nil {
 			return err
 		}
 		f.Tn = childFrame.Result
 	}
 	{
-		returnNow, actionErr := sanyRegion151578(r, f)
+		returnNow, actionErr := sanyLambdaAction_c9bb2843(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -17000,7 +17050,7 @@ loop46:
 	return nil
 }
 
-func (r *recognizer) production82(f *FrameExpression) (err error) {
+func (r *recognizer) production83(f *FrameExpression) (err error) {
 	if err = r.c.EnterDepth("Expression"); err != nil {
 		return err
 	}
@@ -17018,7 +17068,7 @@ func (r *recognizer) production82(f *FrameExpression) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion151791(r, f); err != nil {
+	if err = sanyExpressionDecl_a2e92dd0(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -17037,7 +17087,7 @@ loop47:
 			}
 			matched = outcome != parserrt.ScanMismatched
 			if matched {
-				matched, err = r.evalPredicate(nil, sanyRegion151969)
+				matched, err = r.evalPredicate(nil, sanyExpressionPred_f527257b)
 				if err != nil {
 					return err
 				}
@@ -17061,7 +17111,7 @@ loop47:
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion152050(r, f)
+							returnNow, actionErr := sanyExpressionAction_f7df9e4f(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -17084,7 +17134,7 @@ loop47:
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion152095(r, f)
+							returnNow, actionErr := sanyExpressionAction_29e0bb08(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -17101,7 +17151,7 @@ loop47:
 					}
 				}
 				{
-					returnNow, actionErr := sanyRegion152437(r, f)
+					returnNow, actionErr := sanyExpressionAction_06cc784d(r, f)
 					if actionErr != nil {
 						return parserrt.BoundCallbackError(actionErr)
 					}
@@ -17125,7 +17175,7 @@ loop47:
 		}
 		matched = outcome != parserrt.ScanMismatched
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion153081)
+			matched, err = r.evalPredicate(nil, sanyExpressionPred_f527257b_2)
 			if err != nil {
 				return err
 			}
@@ -17136,13 +17186,13 @@ loop47:
 					return err
 				}
 				var childFrame FrameOpenExpression
-				if err = r.production50(&childFrame); err != nil {
+				if err = r.production51(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion153165(r, f)
+				returnNow, actionErr := sanyExpressionAction_386c7e35(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -17157,7 +17207,7 @@ loop47:
 			{
 				matched := true
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion153221)
+					matched, err = r.evalPredicate(nil, sanyExpressionPred_f527257b_3)
 					if err != nil {
 						return err
 					}
@@ -17168,7 +17218,7 @@ loop47:
 							return err
 						}
 						var childFrame FrameExtendableExpr
-						if err = r.production83(&childFrame); err != nil {
+						if err = r.production84(&childFrame); err != nil {
 							return err
 						}
 					}
@@ -17179,7 +17229,7 @@ loop47:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion153578(r, f)
+		returnNow, actionErr := sanyExpressionAction_26e11789(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -17193,7 +17243,7 @@ loop47:
 	return nil
 }
 
-func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
+func (r *recognizer) production84(f *FrameExtendableExpr) (err error) {
 	if err = r.c.EnterDepth("ExtendableExpr"); err != nil {
 		return err
 	}
@@ -17211,7 +17261,7 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion153841(r, f); err != nil {
+	if err = sanyExtendableExprDecl_fe1fe796(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -17225,7 +17275,7 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 		}
 		matched = outcome != parserrt.ScanMismatched
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion154262)
+			matched, err = r.evalPredicate(nil, sanyExtendableExprPred_ca2151b4)
 			if err != nil {
 				return err
 			}
@@ -17236,13 +17286,13 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 					return err
 				}
 				var childFrame FrameJunctions
-				if err = r.production76(&childFrame); err != nil {
+				if err = r.production77(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
 			}
 			{
-				returnNow, actionErr := sanyRegion154320(r, f)
+				returnNow, actionErr := sanyExtendableExprAction_386c7e35(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -17266,13 +17316,13 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 							return err
 						}
 						var childFrame FrameParenthesesExpression
-						if err = r.production49(&childFrame); err != nil {
+						if err = r.production50(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion154630(r, f)
+						returnNow, actionErr := sanyExtendableExprAction_386c7e35_2(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -17298,13 +17348,13 @@ func (r *recognizer) production83(f *FrameExtendableExpr) (err error) {
 									return err
 								}
 								var childFrame FramePrimitiveExp
-								if err = r.production84(&childFrame); err != nil {
+								if err = r.production85(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion154929(r, f)
+								returnNow, actionErr := sanyExtendableExprAction_386c7e35_3(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -17344,7 +17394,7 @@ loop48:
 					}
 					matched = outcome != parserrt.ScanMismatched
 					if matched {
-						matched, err = r.evalPredicate(nil, sanyRegion155001)
+						matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b)
 						if err != nil {
 							return err
 						}
@@ -17361,7 +17411,7 @@ loop48:
 							f.Tn = childFrame.Result
 						}
 						{
-							returnNow, actionErr := sanyRegion155087(r, f)
+							returnNow, actionErr := sanyExtendableExprAction_3183f74c(r, f)
 							if actionErr != nil {
 								return parserrt.BoundCallbackError(actionErr)
 							}
@@ -17381,7 +17431,7 @@ loop48:
 							}
 							matched = outcome != parserrt.ScanMismatched
 							if matched {
-								matched, err = r.evalPredicate(nil, sanyRegion155452)
+								matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_2)
 								if err != nil {
 									return err
 								}
@@ -17395,7 +17445,7 @@ loop48:
 									f.T = token
 								}
 								{
-									returnNow, actionErr := sanyRegion155531(r, f)
+									returnNow, actionErr := sanyExtendableExprAction_1ae90f5b(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -17409,7 +17459,7 @@ loop48:
 								{
 									matched := true
 									if matched {
-										matched, err = r.evalPredicate(nil, sanyRegion155640)
+										matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_3)
 										if err != nil {
 											return err
 										}
@@ -17423,14 +17473,14 @@ loop48:
 									if err = r.c.Check(); err != nil {
 										return err
 									}
-									var childFrame FrameIdentifier
-									if err = r.production31(&childFrame); err != nil {
+									var childFrame FrameExprIdentifier
+									if err = r.production32(&childFrame); err != nil {
 										return err
 									}
 									f.Tn = childFrame.Result
 								}
 								{
-									returnNow, actionErr := sanyRegion155728(r, f)
+									returnNow, actionErr := sanyExtendableExprAction_b0a506c1(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -17450,14 +17500,14 @@ loop48:
 									}
 									matched = outcome != parserrt.ScanMismatched
 									if matched {
-										matched, err = r.evalPredicate(nil, sanyRegion155815)
+										matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_4)
 										if err != nil {
 											return err
 										}
 									}
 									if matched {
 										{
-											returnNow, actionErr := sanyRegion156109(r, f)
+											returnNow, actionErr := sanyExtendableExprAction_762a481c(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -17473,13 +17523,13 @@ loop48:
 												return err
 											}
 											var childFrame FrameSBracketCases
-											if err = r.production61(&childFrame); err != nil {
+											if err = r.production62(&childFrame); err != nil {
 												return err
 											}
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion156172(r, f)
+											returnNow, actionErr := sanyExtendableExprAction_4ec82455(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -17519,7 +17569,7 @@ loop48:
 				}
 				matched = outcome != parserrt.ScanMismatched
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion157035)
+					matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_5)
 					if err != nil {
 						return err
 					}
@@ -17536,7 +17586,7 @@ loop48:
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion157117(r, f)
+						returnNow, actionErr := sanyExtendableExprAction_394f454d(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -17560,7 +17610,7 @@ loop48:
 							}
 							matched = outcome != parserrt.ScanMismatched
 							if matched {
-								matched, err = r.evalPredicate(nil, sanyRegion157506)
+								matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_6)
 								if err != nil {
 									return err
 								}
@@ -17584,7 +17634,7 @@ loop48:
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion157589(r, f)
+											returnNow, actionErr := sanyExtendableExprAction_f7df9e4f(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -17607,7 +17657,7 @@ loop48:
 											f.Tn = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion157636(r, f)
+											returnNow, actionErr := sanyExtendableExprAction_29e0bb08(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -17624,7 +17674,7 @@ loop48:
 									}
 								}
 								{
-									returnNow, actionErr := sanyRegion157989(r, f)
+									returnNow, actionErr := sanyExtendableExprAction_55d975f0(r, f)
 									if actionErr != nil {
 										return parserrt.BoundCallbackError(actionErr)
 									}
@@ -17648,7 +17698,7 @@ loop48:
 						}
 						matched = outcome != parserrt.ScanMismatched
 						if matched {
-							matched, err = r.evalPredicate(nil, sanyRegion158625)
+							matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_7)
 							if err != nil {
 								return err
 							}
@@ -17659,13 +17709,13 @@ loop48:
 									return err
 								}
 								var childFrame FrameOpenExpression
-								if err = r.production50(&childFrame); err != nil {
+								if err = r.production51(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion158711(r, f)
+								returnNow, actionErr := sanyExtendableExprAction_386c7e35_4(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -17680,7 +17730,7 @@ loop48:
 							{
 								matched := true
 								if matched {
-									matched, err = r.evalPredicate(nil, sanyRegion158769)
+									matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_8)
 									if err != nil {
 										return err
 									}
@@ -17691,7 +17741,7 @@ loop48:
 											return err
 										}
 										var childFrame FrameExtendableExpr
-										if err = r.production83(&childFrame); err != nil {
+										if err = r.production84(&childFrame); err != nil {
 											return err
 										}
 									}
@@ -17710,7 +17760,7 @@ loop48:
 						}
 						matched = outcome != parserrt.ScanMismatched
 						if matched {
-							matched, err = r.evalPredicate(nil, sanyRegion159162)
+							matched, err = r.evalPredicate(nil, sanyExtendableExprPred_f527257b_9)
 							if err != nil {
 								return err
 							}
@@ -17724,7 +17774,7 @@ loop48:
 								f.T = token
 							}
 							{
-								returnNow, actionErr := sanyRegion159245(r, f)
+								returnNow, actionErr := sanyExtendableExprAction_07bb984f(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -17740,13 +17790,13 @@ loop48:
 									return err
 								}
 								var childFrame FrameExpression
-								if err = r.production82(&childFrame); err != nil {
+								if err = r.production83(&childFrame); err != nil {
 									return err
 								}
 								f.Tn2 = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion159595(r, f)
+								returnNow, actionErr := sanyExtendableExprAction_64ac3f2e(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -17767,7 +17817,7 @@ loop48:
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion160265(r, f)
+		returnNow, actionErr := sanyExtendableExprAction_36f36e7e(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -17781,7 +17831,7 @@ loop48:
 	return nil
 }
 
-func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
+func (r *recognizer) production85(f *FramePrimitiveExp) (err error) {
 	if err = r.c.EnterDepth("PrimitiveExp"); err != nil {
 		return err
 	}
@@ -17799,7 +17849,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion160330(r, f); err != nil {
+	if err = sanyPrimitiveExpDecl_8d8eaed3(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -17813,7 +17863,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 		}
 		matched = outcome != parserrt.ScanMismatched
 		if matched {
-			matched, err = r.evalPredicate(nil, sanyRegion160537)
+			matched, err = r.evalPredicate(nil, sanyPrimitiveExpPred_f527257b)
 			if err != nil {
 				return err
 			}
@@ -17824,7 +17874,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 					return err
 				}
 				var childFrame FrameString
-				if err = r.production51(&childFrame); err != nil {
+				if err = r.production52(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -17838,7 +17888,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 				}
 				matched = outcome != parserrt.ScanMismatched
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion160663)
+					matched, err = r.evalPredicate(nil, sanyPrimitiveExpPred_f527257b_2)
 					if err != nil {
 						return err
 					}
@@ -17849,7 +17899,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 							return err
 						}
 						var childFrame FrameNumber
-						if err = r.production52(&childFrame); err != nil {
+						if err = r.production53(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
@@ -17873,8 +17923,8 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 										if err = r.c.Check(); err != nil {
 											return err
 										}
-										var childFrame FrameIdentifier
-										if err = r.production31(&childFrame); err != nil {
+										var childFrame FrameExprIdentifier
+										if err = r.production32(&childFrame); err != nil {
 											return err
 										}
 										f.Tn0 = childFrame.Result
@@ -17908,7 +17958,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 										}
 									}
 									{
-										returnNow, actionErr := sanyRegion160852(r, f)
+										returnNow, actionErr := sanyPrimitiveExpAction_889d47f0(r, f)
 										if actionErr != nil {
 											return parserrt.BoundCallbackError(actionErr)
 										}
@@ -17980,7 +18030,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 											return err
 										}
 										var childFrame FrameOpArgs
-										if err = r.production53(&childFrame); err != nil {
+										if err = r.production54(&childFrame); err != nil {
 											return err
 										}
 										f.TnOpArgs = childFrame.Result
@@ -18005,13 +18055,13 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 												return err
 											}
 											var childFrame FrameBangExt
-											if err = r.production85(&childFrame); err != nil {
+											if err = r.production86(&childFrame); err != nil {
 												return err
 											}
 											f.Tn1 = childFrame.Result
 										}
 										{
-											returnNow, actionErr := sanyRegion162026(r, f)
+											returnNow, actionErr := sanyPrimitiveExpAction_401365c3(r, f)
 											if actionErr != nil {
 												return parserrt.BoundCallbackError(actionErr)
 											}
@@ -18029,7 +18079,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 								}
 							}
 							{
-								returnNow, actionErr := sanyRegion162060(r, f)
+								returnNow, actionErr := sanyPrimitiveExpAction_3824ca1a(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -18050,7 +18100,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion166829(r, f)
+		returnNow, actionErr := sanyPrimitiveExpAction_46a8e9ce(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -18064,7 +18114,7 @@ func (r *recognizer) production84(f *FramePrimitiveExp) (err error) {
 	return nil
 }
 
-func (r *recognizer) production85(f *FrameBangExt) (err error) {
+func (r *recognizer) production86(f *FrameBangExt) (err error) {
 	if err = r.c.EnterDepth("BangExt"); err != nil {
 		return err
 	}
@@ -18082,7 +18132,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion166905(r, f); err != nil {
+	if err = sanyBangExtDecl_4e28a5fd(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -18096,7 +18146,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 		f.T = token
 	}
 	{
-		returnNow, actionErr := sanyRegion167673(r, f)
+		returnNow, actionErr := sanyBangExtAction_9d0283f3(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -18123,7 +18173,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 				}
 				matched = outcome != parserrt.ScanMismatched
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion167748)
+					matched, err = r.evalPredicate(nil, sanyBangExtPred_da7e9e9f)
 					if err != nil {
 						return err
 					}
@@ -18187,7 +18237,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 				}
 			}
 			{
-				returnNow, actionErr := sanyRegion168289(r, f)
+				returnNow, actionErr := sanyBangExtAction_b8dc14e5(r, f)
 				if actionErr != nil {
 					return parserrt.BoundCallbackError(actionErr)
 				}
@@ -18211,13 +18261,13 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 							return err
 						}
 						var childFrame FrameOpArgs
-						if err = r.production53(&childFrame); err != nil {
+						if err = r.production54(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion168345(r, f)
+						returnNow, actionErr := sanyBangExtAction_d6d7e522(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -18244,13 +18294,13 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 							return err
 						}
 						var childFrame FrameOpArgs
-						if err = r.production53(&childFrame); err != nil {
+						if err = r.production54(&childFrame); err != nil {
 							return err
 						}
 						f.Tn = childFrame.Result
 					}
 					{
-						returnNow, actionErr := sanyRegion168390(r, f)
+						returnNow, actionErr := sanyBangExtAction_d6d7e522_2(r, f)
 						if actionErr != nil {
 							return parserrt.BoundCallbackError(actionErr)
 						}
@@ -18276,13 +18326,13 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 									return err
 								}
 								var childFrame FrameStructOp
-								if err = r.production86(&childFrame); err != nil {
+								if err = r.production87(&childFrame); err != nil {
 									return err
 								}
 								f.Tn = childFrame.Result
 							}
 							{
-								returnNow, actionErr := sanyRegion168427(r, f)
+								returnNow, actionErr := sanyBangExtAction_d6d7e522_3(r, f)
 								if actionErr != nil {
 									return parserrt.BoundCallbackError(actionErr)
 								}
@@ -18302,7 +18352,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion168449(r, f)
+		returnNow, actionErr := sanyBangExtAction_6f2b95d5(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -18316,7 +18366,7 @@ func (r *recognizer) production85(f *FrameBangExt) (err error) {
 	return nil
 }
 
-func (r *recognizer) production86(f *FrameStructOp) (err error) {
+func (r *recognizer) production87(f *FrameStructOp) (err error) {
 	if err = r.c.EnterDepth("StructOp"); err != nil {
 		return err
 	}
@@ -18334,7 +18384,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion168585(r, f); err != nil {
+	if err = sanyStructOpDecl_952421ef(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -18376,7 +18426,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 					return err
 				}
 				var childFrame FrameNumber
-				if err = r.production52(&childFrame); err != nil {
+				if err = r.production53(&childFrame); err != nil {
 					return err
 				}
 				f.Tn = childFrame.Result
@@ -18386,7 +18436,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 			{
 				matched := true
 				if matched {
-					matched, err = r.evalPredicate(nil, sanyRegion168780)
+					matched, err = r.evalPredicate(nil, sanyStructOpPred_92218959)
 					if err != nil {
 						return err
 					}
@@ -18406,7 +18456,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 		}
 	}
 	{
-		returnNow, actionErr := sanyRegion168836(r, f)
+		returnNow, actionErr := sanyStructOpAction_e0ccb4a4(r, f)
 		if actionErr != nil {
 			return parserrt.BoundCallbackError(actionErr)
 		}
@@ -18420,7 +18470,7 @@ func (r *recognizer) production86(f *FrameStructOp) (err error) {
 	return nil
 }
 
-func (r *recognizer) production87(f *FrameOpenStart) (err error) {
+func (r *recognizer) production88(f *FrameOpenStart) (err error) {
 	if err = r.c.EnterDepth("OpenStart"); err != nil {
 		return err
 	}
@@ -18438,7 +18488,7 @@ func (r *recognizer) production87(f *FrameOpenStart) (err error) {
 	if err = r.c.Check(); err != nil {
 		return err
 	}
-	if err = sanyRegion169303(r, f); err != nil {
+	if err = sanyOpenStartDecl_8eb95bcb(r, f); err != nil {
 		return parserrt.BoundCallbackError(err)
 	}
 	if err = r.c.Check(); err != nil {
@@ -18583,7 +18633,7 @@ func (r *recognizer) scan1(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err 
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion67098)
+				matches, err := r.evalPredicate(s, sanyBodyPred_f4b02ec4)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -19346,7 +19396,7 @@ func (r *recognizer) scan22(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			{
-				matches, err := r.evalPredicate(s, sanyRegion94695)
+				matches, err := r.evalPredicate(s, sanyTheoremPred_111830c7)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -20207,7 +20257,7 @@ func (r *recognizer) scan45(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 	}
 	mark := s.Mark()
 	{
-		matches, err := r.evalPredicate(s, sanyRegion129914)
+		matches, err := r.evalPredicate(s, sanyBraceCasesPred_1f97ddbe)
 		if err != nil {
 			return parserrt.ScanMismatched, err
 		}
@@ -20544,7 +20594,7 @@ func (r *recognizer) scan58(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 	}
 	mark := s.Mark()
 	{
-		matches, err := r.evalPredicate(s, sanyRegion155001)
+		matches, err := r.evalPredicate(s, sanyExtendableExprPred_f527257b)
 		if err != nil {
 			return parserrt.ScanMismatched, err
 		}
@@ -20561,7 +20611,7 @@ func (r *recognizer) scan58(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 		return parserrt.ScanMismatched, err
 	}
 	{
-		matches, err := r.evalPredicate(s, sanyRegion155452)
+		matches, err := r.evalPredicate(s, sanyExtendableExprPred_f527257b_2)
 		if err != nil {
 			return parserrt.ScanMismatched, err
 		}
@@ -20578,7 +20628,7 @@ func (r *recognizer) scan58(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 		return parserrt.ScanMismatched, err
 	}
 	{
-		matches, err := r.evalPredicate(s, sanyRegion155815)
+		matches, err := r.evalPredicate(s, sanyExtendableExprPred_f527257b_4)
 		if err != nil {
 			return parserrt.ScanMismatched, err
 		}
@@ -20745,7 +20795,7 @@ func (r *recognizer) scan66(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 	}
 	mark := s.Mark()
 	{
-		matches, err := r.evalPredicate(s, sanyRegion157035)
+		matches, err := r.evalPredicate(s, sanyExtendableExprPred_f527257b_5)
 		if err != nil {
 			return parserrt.ScanMismatched, err
 		}
@@ -20762,7 +20812,7 @@ func (r *recognizer) scan66(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 		return parserrt.ScanMismatched, err
 	}
 	{
-		matches, err := r.evalPredicate(s, sanyRegion159162)
+		matches, err := r.evalPredicate(s, sanyExtendableExprPred_f527257b_9)
 		if err != nil {
 			return parserrt.ScanMismatched, err
 		}
@@ -20904,7 +20954,7 @@ func (r *recognizer) scan73(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion167748)
+				matches, err := r.evalPredicate(s, sanyBangExtPred_da7e9e9f)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -21502,7 +21552,7 @@ func (r *recognizer) scanR85(s *parserrt.Scan) (outcome parserrt.ScanOutcome, er
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion153081)
+				matches, err := r.evalPredicate(s, sanyExpressionPred_f527257b_2)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -21519,7 +21569,7 @@ func (r *recognizer) scanR85(s *parserrt.Scan) (outcome parserrt.ScanOutcome, er
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion153221)
+				matches, err := r.evalPredicate(s, sanyExpressionPred_f527257b_3)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -23578,7 +23628,7 @@ func (r *recognizer) scanR106(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion88223)
+				matches, err := r.evalPredicate(s, sanyAssumeProvePred_971a1d88)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -23797,7 +23847,7 @@ func (r *recognizer) scanR113(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion116229)
+				matches, err := r.evalPredicate(s, sanyAssertStepPred_111830c7)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -24286,7 +24336,7 @@ func (r *recognizer) scanR148(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion160537)
+				matches, err := r.evalPredicate(s, sanyPrimitiveExpPred_f527257b)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -24303,7 +24353,7 @@ func (r *recognizer) scanR148(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion160663)
+				matches, err := r.evalPredicate(s, sanyPrimitiveExpPred_f527257b_2)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -24721,7 +24771,7 @@ func (r *recognizer) scanR163(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion168780)
+				matches, err := r.evalPredicate(s, sanyStructOpPred_92218959)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -26220,7 +26270,7 @@ func (r *recognizer) scanR384(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 							return parserrt.ScanMismatched, err
 						}
 						mark := s.Mark()
-						outcome, err := r.scanR502(s)
+						outcome, err := r.scanR503(s)
 						if err != nil || outcome == parserrt.ScanBudgetSatisfied {
 							return outcome, err
 						}
@@ -26295,13 +26345,13 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion134818)
+				matches, err := r.evalPredicate(s, sanySBracketCasesPred_1f97ddbe)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
 				if matches {
 					{
-						outcome, err := r.scanR507(s)
+						outcome, err := r.scanR508(s)
 						if err != nil || outcome != parserrt.ScanMismatched {
 							return outcome, err
 						}
@@ -26312,7 +26362,7 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR508(s)
+				outcome, err := r.scanR509(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -26321,13 +26371,13 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion135572)
+				matches, err := r.evalPredicate(s, sanySBracketCasesPred_606c34cd)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
 				if matches {
 					{
-						outcome, err := r.scanR509(s)
+						outcome, err := r.scanR510(s)
 						if err != nil || outcome != parserrt.ScanMismatched {
 							return outcome, err
 						}
@@ -26338,7 +26388,7 @@ func (r *recognizer) scanR385(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR510(s)
+				outcome, err := r.scanR511(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -26884,7 +26934,7 @@ func (r *recognizer) scanR404(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion154262)
+				matches, err := r.evalPredicate(s, sanyExtendableExprPred_ca2151b4)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -27154,7 +27204,7 @@ func (r *recognizer) scanR425(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				matches, err := r.evalPredicate(s, sanyRegion125064)
+				matches, err := r.evalPredicate(s, sanyOpOrExprPred_672430f6)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -27171,7 +27221,7 @@ func (r *recognizer) scanR425(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				matches, err := r.evalPredicate(s, sanyRegion125875)
+				matches, err := r.evalPredicate(s, sanyOpOrExprPred_f527257b)
 				if err != nil {
 					return parserrt.ScanMismatched, err
 				}
@@ -27271,7 +27321,7 @@ func (r *recognizer) scanR437(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR92(s)
+			return r.scanR458(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27449,7 +27499,7 @@ func (r *recognizer) scanR447(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR460(s)
+			return r.scanR461(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27468,7 +27518,7 @@ func (r *recognizer) scanR448(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR461(s)
+			return r.scanR462(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27487,7 +27537,7 @@ func (r *recognizer) scanR449(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR462(s)
+			return r.scanR463(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27506,7 +27556,7 @@ func (r *recognizer) scanR450(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR463(s)
+			return r.scanR464(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27525,7 +27575,7 @@ func (r *recognizer) scanR451(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR464(s)
+			return r.scanR465(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27544,7 +27594,7 @@ func (r *recognizer) scanR452(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR465(s)
+			return r.scanR466(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27563,7 +27613,7 @@ func (r *recognizer) scanR453(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR466(s)
+			return r.scanR467(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27582,7 +27632,7 @@ func (r *recognizer) scanR454(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR467(s)
+			return r.scanR468(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27646,15 +27696,6 @@ func (r *recognizer) scanR456(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR468(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
-			{
 				outcome, err := r.scanR469(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
@@ -27665,6 +27706,15 @@ func (r *recognizer) scanR456(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 			}
 			{
 				outcome, err := r.scanR470(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR471(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27688,7 +27738,7 @@ func (r *recognizer) scanR457(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR471(s)
+			return r.scanR472(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27697,8 +27747,48 @@ func (r *recognizer) scanR457(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR460"); err != nil {
+func (r *recognizer) scanR458(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR458"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	s.EnterProduction("ExprIdentifier")
+	defer func() {
+		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
+			s.LeaveProduction("ExprIdentifier", outcome)
+			err = s.Check()
+		}
+	}()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return s.Token(289)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return parserrt.ScanMatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR461(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR461"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27754,7 +27844,7 @@ func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR492(s)
+				outcome, err := r.scanR493(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27763,7 +27853,7 @@ func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR493(s)
+				outcome, err := r.scanR494(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -27777,8 +27867,8 @@ func (r *recognizer) scanR460(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR461(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR461"); err != nil {
+func (r *recognizer) scanR462(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR462"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27841,8 +27931,8 @@ func (r *recognizer) scanR461(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR462(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR462"); err != nil {
+func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR463"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27889,8 +27979,8 @@ func (r *recognizer) scanR462(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR463"); err != nil {
+func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR464"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27928,7 +28018,7 @@ func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR494(s)
+			return r.scanR495(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27937,8 +28027,8 @@ func (r *recognizer) scanR463(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR464"); err != nil {
+func (r *recognizer) scanR465(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR465"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -27976,7 +28066,7 @@ func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR495(s)
+			return r.scanR496(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -27985,8 +28075,8 @@ func (r *recognizer) scanR464(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR465(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR465"); err != nil {
+func (r *recognizer) scanR466(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR466"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28026,64 +28116,16 @@ func (r *recognizer) scanR465(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR496(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
-			{
 				outcome, err := r.scanR497(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
 			}
-			return parserrt.ScanMismatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
-func (r *recognizer) scanR466(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR466"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	s.EnterProduction("Junctions")
-	defer func() {
-		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
-			s.LeaveProduction("Junctions", outcome)
-			err = s.Check()
-		}
-	}()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			mark := s.Mark()
-			{
-				outcome, err := r.scanR476(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
 			if err := s.Restore(mark); err != nil {
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR477(s)
+				outcome, err := r.scanR498(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -28108,6 +28150,54 @@ func (r *recognizer) scanR467(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
+	s.EnterProduction("Junctions")
+	defer func() {
+		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
+			s.LeaveProduction("Junctions", outcome)
+			err = s.Check()
+		}
+	}()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			mark := s.Mark()
+			{
+				outcome, err := r.scanR477(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR478(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
+			return parserrt.ScanMismatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR468(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR468"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
 	s.EnterProduction("ParenthesesExpression")
 	defer func() {
 		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
@@ -28121,15 +28211,6 @@ func (r *recognizer) scanR467(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
-			{
-				outcome, err := r.scanR478(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
 			{
 				outcome, err := r.scanR479(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
@@ -28163,26 +28244,16 @@ func (r *recognizer) scanR467(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 					return outcome, err
 				}
 			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR483(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
 			return parserrt.ScanMismatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
-func (r *recognizer) scanR468(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR468"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR386(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28201,7 +28272,7 @@ func (r *recognizer) scanR469(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR155(s)
+			return r.scanR386(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28220,7 +28291,7 @@ func (r *recognizer) scanR470(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR152(s)
+			return r.scanR155(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28231,6 +28302,25 @@ func (r *recognizer) scanR470(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 
 func (r *recognizer) scanR471(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR471"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return r.scanR152(s)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR472(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR472"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28253,33 +28343,6 @@ func (r *recognizer) scanR471(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			return s.Token(73)
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
-func (r *recognizer) scanR476(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR476"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return parserrt.ScanMatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR483(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28325,6 +28388,14 @@ func (r *recognizer) scanR478(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return parserrt.ScanMatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
 			return r.scanR485(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
@@ -28363,7 +28434,7 @@ func (r *recognizer) scanR480(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR385(s)
+			return r.scanR487(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28382,7 +28453,7 @@ func (r *recognizer) scanR481(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR487(s)
+			return r.scanR385(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28418,19 +28489,6 @@ func (r *recognizer) scanR483(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	s.EnterProduction("DisjList")
-	defer func() {
-		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
-			s.LeaveProduction("DisjList", outcome)
-			err = s.Check()
-		}
-	}()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			return r.scanR489(s)
@@ -28453,6 +28511,38 @@ func (r *recognizer) scanR484(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
+	s.EnterProduction("DisjList")
+	defer func() {
+		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
+			s.LeaveProduction("DisjList", outcome)
+			err = s.Check()
+		}
+	}()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return r.scanR490(s)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR485(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR485"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
 	s.EnterProduction("ConjList")
 	defer func() {
 		if err == nil && outcome != parserrt.ScanBudgetSatisfied {
@@ -28465,7 +28555,7 @@ func (r *recognizer) scanR484(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR489(s)
+			return r.scanR490(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28474,8 +28564,8 @@ func (r *recognizer) scanR484(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR485(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR485"); err != nil {
+func (r *recognizer) scanR486(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR486"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28522,8 +28612,8 @@ func (r *recognizer) scanR485(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR486(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR486"); err != nil {
+func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR487"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28589,8 +28679,8 @@ func (r *recognizer) scanR486(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR487"); err != nil {
+func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR488"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28649,7 +28739,7 @@ func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR511(s)
+				outcome, err := r.scanR512(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -28658,7 +28748,7 @@ func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR512(s)
+				outcome, err := r.scanR513(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -28672,8 +28762,8 @@ func (r *recognizer) scanR487(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR488"); err != nil {
+func (r *recognizer) scanR489(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR489"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28727,7 +28817,7 @@ func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR513(s)
+			return r.scanR514(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28736,8 +28826,8 @@ func (r *recognizer) scanR488(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR489(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR489"); err != nil {
+func (r *recognizer) scanR490(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR490"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28800,8 +28890,8 @@ func (r *recognizer) scanR489(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR492(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR492"); err != nil {
+func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR493"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28827,8 +28917,8 @@ func (r *recognizer) scanR492(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR493"); err != nil {
+func (r *recognizer) scanR494(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR494"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28837,7 +28927,7 @@ func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR500(s)
+			return r.scanR501(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -28846,8 +28936,8 @@ func (r *recognizer) scanR493(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR494(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR494"); err != nil {
+func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR495"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28878,8 +28968,8 @@ func (r *recognizer) scanR494(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR495"); err != nil {
+func (r *recognizer) scanR496(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR496"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28902,7 +28992,7 @@ func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			{
-				outcome, err := r.scanR501(s)
+				outcome, err := r.scanR502(s)
 				if err != nil || outcome != parserrt.ScanMatched {
 					return outcome, err
 				}
@@ -28912,7 +29002,7 @@ func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 					return parserrt.ScanMismatched, err
 				}
 				mark := s.Mark()
-				outcome, err := r.scanR501(s)
+				outcome, err := r.scanR502(s)
 				if err != nil || outcome == parserrt.ScanBudgetSatisfied {
 					return outcome, err
 				}
@@ -28932,8 +29022,8 @@ func (r *recognizer) scanR495(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR496(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR496"); err != nil {
+func (r *recognizer) scanR497(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR497"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28951,8 +29041,8 @@ func (r *recognizer) scanR496(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR497(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR497"); err != nil {
+func (r *recognizer) scanR498(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR498"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28970,8 +29060,8 @@ func (r *recognizer) scanR497(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR500"); err != nil {
+func (r *recognizer) scanR501(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR501"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -28995,7 +29085,7 @@ func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
 			{
-				outcome, err := r.scanR503(s)
+				outcome, err := r.scanR504(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -29004,7 +29094,7 @@ func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 				return parserrt.ScanMismatched, err
 			}
 			{
-				outcome, err := r.scanR504(s)
+				outcome, err := r.scanR505(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
 					return outcome, err
 				}
@@ -29018,33 +29108,6 @@ func (r *recognizer) scanR500(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR501(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR501"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	mark := s.Mark()
-	{
-		outcome, err := r.scanR505(s)
-		if err != nil || outcome != parserrt.ScanMismatched {
-			return outcome, err
-		}
-	}
-	if err := s.Restore(mark); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := r.scanR506(s)
-		if err != nil || outcome != parserrt.ScanMismatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMismatched, nil
-}
-
 func (r *recognizer) scanR502(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR502"); err != nil {
 		return parserrt.ScanMismatched, err
@@ -29053,15 +29116,23 @@ func (r *recognizer) scanR502(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
 	}
+	mark := s.Mark()
 	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR514(s)
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
+		outcome, err := r.scanR506(s)
+		if err != nil || outcome != parserrt.ScanMismatched {
 			return outcome, err
 		}
 	}
-	return parserrt.ScanMatched, nil
+	if err := s.Restore(mark); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := r.scanR507(s)
+		if err != nil || outcome != parserrt.ScanMismatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMismatched, nil
 }
 
 func (r *recognizer) scanR503(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
@@ -29074,7 +29145,7 @@ func (r *recognizer) scanR503(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR369(s)
+			return r.scanR515(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29093,7 +29164,7 @@ func (r *recognizer) scanR504(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR92(s)
+			return r.scanR369(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29112,7 +29183,7 @@ func (r *recognizer) scanR505(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR81(s)
+			return r.scanR92(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29131,7 +29202,7 @@ func (r *recognizer) scanR506(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR166(s)
+			return r.scanR81(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29150,7 +29221,7 @@ func (r *recognizer) scanR507(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR500(s)
+			return r.scanR166(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29169,7 +29240,7 @@ func (r *recognizer) scanR508(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR515(s)
+			return r.scanR501(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29188,15 +29259,7 @@ func (r *recognizer) scanR509(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return parserrt.ScanMatched, nil
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR515(s)
+			return r.scanR516(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29212,6 +29275,14 @@ func (r *recognizer) scanR510(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	defer s.LeaveDepth()
 	if err = s.Check(); err != nil {
 		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return parserrt.ScanMatched, nil
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
@@ -29234,7 +29305,7 @@ func (r *recognizer) scanR511(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return s.Token(104)
+			return r.scanR517(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29253,7 +29324,7 @@ func (r *recognizer) scanR512(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return s.Token(103)
+			return s.Token(104)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29264,6 +29335,25 @@ func (r *recognizer) scanR512(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 
 func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR513"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return s.Token(103)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR514(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR514"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29286,15 +29376,6 @@ func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			mark := s.Mark()
-			{
-				outcome, err := r.scanR517(s)
-				if err != nil || outcome != parserrt.ScanMismatched {
-					return outcome, err
-				}
-			}
-			if err := s.Restore(mark); err != nil {
-				return parserrt.ScanMismatched, err
-			}
 			{
 				outcome, err := r.scanR518(s)
 				if err != nil || outcome != parserrt.ScanMismatched {
@@ -29328,6 +29409,15 @@ func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 					return outcome, err
 				}
 			}
+			if err := s.Restore(mark); err != nil {
+				return parserrt.ScanMismatched, err
+			}
+			{
+				outcome, err := r.scanR522(s)
+				if err != nil || outcome != parserrt.ScanMismatched {
+					return outcome, err
+				}
+			}
 			return parserrt.ScanMismatched, nil
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
@@ -29337,8 +29427,8 @@ func (r *recognizer) scanR513(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR514(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR514"); err != nil {
+func (r *recognizer) scanR515(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR515"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29369,8 +29459,8 @@ func (r *recognizer) scanR514(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR515(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR515"); err != nil {
+func (r *recognizer) scanR516(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR516"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29401,8 +29491,8 @@ func (r *recognizer) scanR515(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR516(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR516"); err != nil {
+func (r *recognizer) scanR517(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR517"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29433,25 +29523,6 @@ func (r *recognizer) scanR516(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	return parserrt.ScanMatched, nil
 }
 
-func (r *recognizer) scanR517(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
-	if err = s.EnterDepth("scanR517"); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	defer s.LeaveDepth()
-	if err = s.Check(); err != nil {
-		return parserrt.ScanMismatched, err
-	}
-	{
-		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR522(s)
-		}()
-		if err != nil || outcome != parserrt.ScanMatched {
-			return outcome, err
-		}
-	}
-	return parserrt.ScanMatched, nil
-}
-
 func (r *recognizer) scanR518(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR518"); err != nil {
 		return parserrt.ScanMismatched, err
@@ -29462,7 +29533,7 @@ func (r *recognizer) scanR518(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR485(s)
+			return r.scanR523(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29500,7 +29571,7 @@ func (r *recognizer) scanR520(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR385(s)
+			return r.scanR487(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29519,7 +29590,7 @@ func (r *recognizer) scanR521(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 	}
 	{
 		outcome, err := func() (parserrt.ScanOutcome, error) {
-			return r.scanR487(s)
+			return r.scanR385(s)
 		}()
 		if err != nil || outcome != parserrt.ScanMatched {
 			return outcome, err
@@ -29530,6 +29601,25 @@ func (r *recognizer) scanR521(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 
 func (r *recognizer) scanR522(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
 	if err = s.EnterDepth("scanR522"); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	defer s.LeaveDepth()
+	if err = s.Check(); err != nil {
+		return parserrt.ScanMismatched, err
+	}
+	{
+		outcome, err := func() (parserrt.ScanOutcome, error) {
+			return r.scanR488(s)
+		}()
+		if err != nil || outcome != parserrt.ScanMatched {
+			return outcome, err
+		}
+	}
+	return parserrt.ScanMatched, nil
+}
+
+func (r *recognizer) scanR523(s *parserrt.Scan) (outcome parserrt.ScanOutcome, err error) {
+	if err = s.EnterDepth("scanR523"); err != nil {
 		return parserrt.ScanMismatched, err
 	}
 	defer s.LeaveDepth()
@@ -29553,7 +29643,7 @@ func (r *recognizer) scanR522(s *parserrt.Scan) (outcome parserrt.ScanOutcome, e
 		outcome, err := func() (parserrt.ScanOutcome, error) {
 			{
 				outcome, err := func() (parserrt.ScanOutcome, error) {
-					return r.scanR92(s)
+					return r.scanR458(s)
 				}()
 				if err != nil || outcome != parserrt.ScanMatched {
 					return outcome, err

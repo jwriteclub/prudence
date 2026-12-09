@@ -3,6 +3,7 @@
 package semantic
 
 import (
+	stdcontext "context"
 	"strings"
 	"testing"
 
@@ -27,53 +28,33 @@ func recoveryDecl(t *testing.T, m *moduleNode, text string, nth int) *opDeclNode
 	return found[nth]
 }
 
-// processVariables reports "@" as a declared variable and still constructs
-// and inserts the OpDeclNode (Generator.java:2386-2399). processParameters
-// tests the declaration node's image rather than the name (2463), so CONSTANT
-// @ is accepted with no diagnostic (buildParameter 2457). The error takes no
-// UID; each declaration takes one, also when SymbolTable.addSymbol reports a
-// conflict afterwards.
-func TestAtDeclarationRecovery(t *testing.T) {
-	cases := []esCase{
-		{label: "variable", body: "VARIABLE @", exact: true, count: 306,
-			diags: []string{"2:10-2:10 Attempted to declare '@' as a variable."},
-			check: func(t *testing.T, g *generator, m *moduleNode) {
-				d := recoveryDecl(t, m, "@", 0)
-				esUID(t, g, d, 305, "OpDeclNode", 3)
-			}},
-		{label: "constant", body: "CONSTANT @", exact: true, count: 306,
-			check: func(t *testing.T, g *generator, m *moduleNode) {
-				esUID(t, g, recoveryDecl(t, m, "@", 0), 305, "OpDeclNode", 2)
-			}},
-		{label: "constant after another", body: "CONSTANT c, @", exact: true, count: 307,
-			check: func(t *testing.T, g *generator, m *moduleNode) {
-				esUID(t, g, recoveryDecl(t, m, "c", 0), 305, "OpDeclNode", 2)
-				esUID(t, g, recoveryDecl(t, m, "@", 0), 306, "OpDeclNode", 2)
-			}},
-		{label: "variable among others", body: "VARIABLES x, @, y", exact: true, count: 308,
-			diags: []string{"2:14-2:14 Attempted to declare '@' as a variable."},
-			check: func(t *testing.T, g *generator, m *moduleNode) {
-				esUID(t, g, recoveryDecl(t, m, "x", 0), 305, "OpDeclNode", 3)
-				esUID(t, g, recoveryDecl(t, m, "@", 0), 306, "OpDeclNode", 3)
-				esUID(t, g, recoveryDecl(t, m, "y", 0), 307, "OpDeclNode", 3)
-			}},
-		// Java (SANY 2.2 on this source): two errors for the variables, a
-		// Multiply-defined error for the constant and a warning for the
-		// second variable, which follows its own "@" error.
-		{label: "redeclared", body: "VARIABLE @\nCONSTANTS c, @\nVARIABLES v, @", exact: true, count: 310,
-			diags: []string{
-				"2:10-2:10 Attempted to declare '@' as a variable.",
-				"3:14-3:14 Multiply-defined symbol '@': this definition or declaration conflicts \nwith the one at line 2, col 10 to line 2, col 10 of module M.",
-				"4:14-4:14 Attempted to declare '@' as a variable.",
-				"4:14-4:14 Multiple declarations or definitions for symbol @.  \nThis duplicates the one at line 2, col 10 to line 2, col 10 of module M.",
-			}},
-		// The declaration does not change how "@" is generated: the
-		// N_GeneralId test for "@" precedes any lookup (3172-3181).
-		{label: "use after constant", body: "CONSTANT @\nop == @", exact: true, count: 307,
-			diags: []string{"3:7-3:7 @ used where its meaning is not defined."}},
+// SANY v1.8.0 rejects "@" in a declaration in the parser (tla+.jj
+// Identifier()), so the generator never sees a declared "@". The semantic
+// checks processVariables and processParameters made at dc6a944
+// (Generator.java:2386-2395, 2463-2470) were removed upstream in 5073dc5.
+func TestAtDeclarationRejectedByParser(t *testing.T) {
+	const tail = "The @ symbol has special syntactic meaning and cannot be used as an ordinary declared identifier at line 2, column "
+	cases := []struct{ body, column string }{
+		{"VARIABLE @", "10"},
+		{"CONSTANT @", "10"},
+		{"CONSTANT c, @", "13"},
+		{"VARIABLES x, @, y", "14"},
+		{"VARIABLE @\nCONSTANTS c, @\nVARIABLES v, @", "10"},
+		{"CONSTANT @\nop == @", "10"},
 	}
 	for _, c := range cases {
-		t.Run(c.label, func(t *testing.T) { runESCase(t, c) })
+		t.Run(c.body, func(t *testing.T) {
+			r, e := generated.Parse(stdcontext.Background(), []byte("---- MODULE M ----\n"+c.body+"\n====\n"), generated.ParseOptions{})
+			if e != nil {
+				t.Fatal(e)
+			}
+			if r.Accepted || len(r.Errors) == 0 {
+				t.Fatal("accepted")
+			}
+			if got := r.Errors[0].ReportedError().String(); !strings.Contains(got, tail+c.column+".") {
+				t.Fatalf("got %q", got)
+			}
+		})
 	}
 }
 

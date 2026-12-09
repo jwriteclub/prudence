@@ -193,6 +193,7 @@ func (g *generator) expression(tree *generated.SyntaxTreeNode, depth int) (exprN
 		n, err := newString(g.pool, tree, true)
 		if n != nil {
 			g.pool.history.attach(n, ticket)
+			g.pool.literals = append(g.pool.literals, n)
 		}
 		return n, err
 	case generated.N_GeneralId:
@@ -1431,9 +1432,6 @@ func (g *generator) declarations(tree *generated.SyntaxTreeNode, m *moduleNode) 
 		}
 		name, e := g.name(named)
 		if e != nil {
-			return e
-		}
-		if e = g.atDeclaration(tree, node); e != nil {
 			return e
 		}
 		if kind == 2 {

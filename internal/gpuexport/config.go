@@ -17,10 +17,26 @@ import (
 )
 
 type Directive struct {
-	Kind  string              `json:"kind"`
-	Name  string              `json:"name,omitempty"`
-	Value *ConfigValue        `json:"value,omitempty"`
-	Span  semantic.SourceSpan `json:"span"`
+	Kind  string       `json:"kind"`
+	Name  string       `json:"name,omitempty"`
+	Value *ConfigValue `json:"value,omitempty"`
+	// Override names the root definition of a `CONSTANT Name <- Override`
+	// substitution. Export resolves it in the graph and reports it under
+	// cfg_overrides; it never reaches the cfg list.
+	Override string `json:"override,omitempty"`
+	// Module names M of a module-scoped `CONSTANT Name <-[M] Override` or
+	// `CONSTANT Name = [M] value`.
+	Module string `json:"module,omitempty"`
+	// Target and Scope are set on the CONSTANT directives a module-scoped
+	// assignment `Name = [M] value` resolves to: the definition the value
+	// replaces (one directive per INSTANCE copy, see scopedAssignment) and
+	// M's module node. A root directive resolves Name in the root module.
+	Target uint64 `json:"target,omitempty"`
+	Scope  uint64 `json:"scope,omitempty"`
+	// Args holds the argument values of one line `F(a1, ..., an) = value`
+	// of a TLC operator table.
+	Args []ConfigValue       `json:"args,omitempty"`
+	Span semantic.SourceSpan `json:"span"`
 }
 type ConfigValue struct {
 	Kind  string        `json:"kind"`
@@ -48,11 +64,19 @@ func configSection(s string) (kind string, list bool) {
 		return "INVARIANT", true
 	case "PROPERTY", "PROPERTIES":
 		return "PROPERTY", true
-	case "INIT", "NEXT", "VIEW", "SYMMETRY", "SPECIFICATION", "CHECK_DEADLOCK":
+	case "POSTCONDITION", "POSTCONDITIONS":
+		// TLC evaluates each named postcondition once after the run; the
+		// consumer checks it, so it is exported like an invariant name.
+		return "POSTCONDITION", true
+	case "_POSSIBLE":
+		// TLC checks that each named state predicate holds in some reachable
+		// state (SpecProcessor.processConfigPossible); exported by name.
+		return "_POSSIBLE", true
+	case "INIT", "NEXT", "VIEW", "SYMMETRY", "SPECIFICATION", "CHECK_DEADLOCK", "ALIAS":
 		return s, false
 	// TLC keywords must terminate a list even when unsupported. Otherwise a
 	// following ALIAS, for example, would be misread as an invariant name.
-	case "ALIAS", "POSTCONDITION", "POSTCONDITIONS", "_PERIODIC", "_RL_REWARD", "_POSSIBLE":
+	case "_PERIODIC", "_RL_REWARD":
 		return "unsupported", false
 	default:
 		return "", false
@@ -80,12 +104,30 @@ func parseConfig(ctx context.Context, path string, data []byte) ([]Directive, er
 		if kind == "" || kind == "unsupported" {
 			return nil, p.invalid("unsupported configuration directive")
 		}
+		// ModelConfig stores CHECK_DEADLOCK and ALIAS with a table put, so a
+		// repeat replaces the earlier setting.
+		repeatable := kind == "CHECK_DEADLOCK" || kind == "ALIAS"
 		if !list && single[kind] {
-			return nil, p.invalid("duplicate " + kind)
+			if !repeatable {
+				return nil, p.invalid("duplicate " + kind)
+			}
+			kept := directives[:0]
+			for _, d := range directives {
+				if d.Kind != kind {
+					kept = append(kept, d)
+				}
+			}
+			directives = kept
 		}
 		single[kind] = true
 		if err := p.next(); err != nil {
 			return nil, err
+		}
+		// ModelConfig ends a list at the next keyword or the end of the
+		// file, so a list may be empty (`PROPERTIES` followed by another
+		// section, or by nothing but comments).
+		if following, _ := configSection(p.token.Image); list && (p.token.Kind == 0 || following != "") {
+			continue
 		}
 		for {
 			start := [2]int{p.token.Begin.Line, p.token.Begin.Column}
@@ -97,16 +139,10 @@ func parseConfig(ctx context.Context, path string, data []byte) ([]Directive, er
 				}
 				d.Value = &ConfigValue{Kind: "boolean", Text: p.token.Image}
 				err = p.next()
+			} else if kind == "CONSTANT" {
+				err = p.constant(&d)
 			} else {
 				d.Name, err = p.identifier()
-				if err == nil && kind == "CONSTANT" {
-					if p.token.Image != "=" {
-						return nil, p.invalid("expected = (operator and module overrides unsupported)")
-					}
-					if err = p.next(); err == nil {
-						d.Value, err = p.value(1)
-					}
-				}
 			}
 			if err != nil {
 				return nil, err
@@ -121,6 +157,85 @@ func parseConfig(ctx context.Context, path string, data []byte) ([]Directive, er
 	}
 	return directives, nil
 }
+
+// constant parses one CONSTANT item as ModelConfig does: `Name <- Def`,
+// `Name <-[M] Def`, `Name = value`, `Name = [M] value` or an operator table
+// line `Name(a1, ..., an) = value`. Name and Def may be operator symbols
+// (`++ <- PlusPlus`, `Plus <- +`): ModelConfig takes the token's image and
+// SpecProcessor looks it up among the definitions by name.
+func (p *configParser) constant(d *Directive) error {
+	var err error
+	if d.Name, err = p.symbol(); err != nil {
+		return err
+	}
+	switch p.token.Image {
+	case "<-":
+		if err = p.next(); err != nil {
+			return err
+		}
+		if d.Module, err = p.scope("<-[M]"); err != nil {
+			return err
+		}
+		d.Override, err = p.symbol()
+		return err
+	case "(":
+		for {
+			if err = p.next(); err != nil {
+				return err
+			}
+			arg, err := p.value(1)
+			if err != nil {
+				return err
+			}
+			d.Args = append(d.Args, *arg)
+			if p.token.Image != "," {
+				break
+			}
+		}
+		if p.token.Image != ")" {
+			return p.invalid("expected ) after the arguments of an operator table line")
+		}
+		if err = p.next(); err != nil {
+			return err
+		}
+		if p.token.Image != "=" {
+			return p.invalid("expected =")
+		}
+	case "=":
+	default:
+		return p.invalid("expected = or <-")
+	}
+	if err = p.next(); err != nil {
+		return err
+	}
+	if d.Module, err = p.scope("=[M]"); err != nil {
+		return err
+	}
+	if d.Module != "" && len(d.Args) > 0 {
+		return p.invalid("module-scoped operator table line unsupported")
+	}
+	d.Value, err = p.value(1)
+	return err
+}
+
+// scope reads the optional `[M]` of a module-scoped form and returns M.
+func (p *configParser) scope(form string) (string, error) {
+	if p.token.Image != "[" {
+		return "", nil
+	}
+	if err := p.next(); err != nil {
+		return "", err
+	}
+	module, err := p.identifier()
+	if err != nil {
+		return "", err
+	}
+	if p.token.Image != "]" {
+		return "", p.invalid("expected ] after the module of " + form)
+	}
+	return module, p.next()
+}
+
 func (p *configParser) next() error {
 	if p.token != nil {
 		p.end = [2]int{p.token.End.Line, p.token.End.Column}
@@ -141,6 +256,16 @@ func (p *configParser) identifier() (string, error) {
 	}
 	name := p.token.Image
 	return name, p.next()
+}
+
+// symbol reads a name that may also be an operator symbol such as ++, +
+// or \o (the lexer's op_ tokens), as the two sides of a substitution.
+func (p *configParser) symbol() (string, error) {
+	if strings.HasPrefix(p.names[p.token.Kind], "op_") {
+		name := p.token.Image
+		return name, p.next()
+	}
+	return p.identifier()
 }
 func (p *configParser) value(depth int) (*ConfigValue, error) {
 	if depth > 128 {

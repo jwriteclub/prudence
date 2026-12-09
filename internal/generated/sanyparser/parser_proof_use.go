@@ -4,11 +4,11 @@
 // distributed under the MIT license. See NOTICE.
 package generated
 
-func sanyRegion100918(r *recognizer, f *FrameUseOrHideOrBy) error {
+func sanyUseOrHideOrByDecl_006e09e7(r *recognizer, f *FrameUseOrHideOrBy) error {
 	f.Kind = int32(N_UseOrHide)
 	return r.state.bpa(r, r.state.UniqueStringOf("UseOrHideOrBy"))
 }
-func sanyRegion101791(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_0d1906ed(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -18,11 +18,11 @@ func sanyRegion101791(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion101848(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_75e57e8d(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	f.Kind = int32(N_TerminalProof)
 	return false, nil
 }
-func sanyRegion101881(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_587fdd5c(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -32,7 +32,7 @@ func sanyRegion101881(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion101937(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_0d1906ed_2(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -42,7 +42,7 @@ func sanyRegion101937(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion102001(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_587fdd5c_2(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -52,7 +52,7 @@ func sanyRegion102001(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion102057(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_0d1906ed_3(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -62,7 +62,7 @@ func sanyRegion102057(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion102123(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_587fdd5c_3(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -72,11 +72,11 @@ func sanyRegion102123(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion102170(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_b8bd6316(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("an expression, `MODULE' or `DEF'")
 	return false, nil
 }
-func sanyRegion102248(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_3dc4960f(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -87,19 +87,19 @@ func sanyRegion102248(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion102372(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_068bd727(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion102416(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_b8dc14e5(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion102457(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_565808f0(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -110,7 +110,7 @@ func sanyRegion102457(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("MODULE or expression")
 	return false, nil
 }
-func sanyRegion102585(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_3351f8aa(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -121,19 +121,19 @@ func sanyRegion102585(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion102713(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_068bd727_2(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion102759(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_b8dc14e5_2(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion102790(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_0b8347d5(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if f.Kind == int32(N_TerminalProof) {
 		r.state.expecting = r.state.UniqueStringOf("comma, DEF, or [.]")
 	} else {
@@ -141,7 +141,7 @@ func sanyRegion102790(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion102954(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_88316b10(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -152,7 +152,7 @@ func sanyRegion102954(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("MODULE or expression")
 	return false, nil
 }
-func sanyRegion103075(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_2d20baad(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -163,19 +163,19 @@ func sanyRegion103075(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion103202(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_068bd727_3(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion103246(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_b8dc14e5_3(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion103287(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_73dc1473(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -186,7 +186,7 @@ func sanyRegion103287(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("MODULE or expression")
 	return false, nil
 }
-func sanyRegion103417(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_3351f8aa_2(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	n, e := r.state.NewTokenNode(r.state.mn, f.T)
 	if e != nil {
 		return false, e
@@ -197,19 +197,19 @@ func sanyRegion103417(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	r.state.expecting = r.state.UniqueStringOf("identifier")
 	return false, nil
 }
-func sanyRegion103545(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_068bd727_4(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion103591(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_b8dc14e5_4(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if e := r.state.addHeir(f.Tn); e != nil {
 		return false, e
 	}
 	return false, nil
 }
-func sanyRegion103623(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_8553f48d(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if f.Kind == int32(N_TerminalProof) {
 		r.state.expecting = r.state.UniqueStringOf("comma or [.]")
 	} else {
@@ -217,13 +217,13 @@ func sanyRegion103623(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	}
 	return false, nil
 }
-func sanyRegion103765(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_181e9a29(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	if f.Kind == int32(N_TerminalProof) {
 		r.state.expecting = r.state.UniqueStringOf("[.]")
 	}
 	return false, nil
 }
-func sanyRegion103964(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
+func sanyUseOrHideOrByAction_d1a2f1db(r *recognizer, f *FrameUseOrHideOrBy) (bool, error) {
 	sn, e := r.state.getLastHeirs(r.c.Check)
 	if e != nil {
 		return false, e

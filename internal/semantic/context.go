@@ -28,6 +28,11 @@ type namePool struct {
 	nextNode uint64
 	syntax   *generated.SupportContext
 	builtins *context
+	// literals lists every string-literal node in creation (UID) order,
+	// including those of theorems and proofs the resolved export omits. TLC
+	// interns each stripped literal when SANY creates its StringNode; the
+	// export reads this to predict that order. Nothing in the check reads it.
+	literals []*stringNode
 }
 
 func newNamePool() *namePool {

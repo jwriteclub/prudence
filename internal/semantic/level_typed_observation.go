@@ -358,7 +358,6 @@ var generationSourceSignatures = []struct {
 	{4202, "Symbol %s is a built-in operator, and cannot be redefined.", []ParameterKind{ObjectIdentityParameter}},  // SymbolTable.java:145, UniqueString name
 	{4203, "Operator name %s is incomplete.", []ParameterKind{StringParameter}},                                     // Generator.java:946, String toString()
 	{4261, "@ used where its meaning is not defined.", nil},                                                         // Generator.java:3176
-	{4261, "Attempted to declare '@' as a variable.", nil},                                                          // Generator.java:2390
 	{4332, "%s", []ParameterKind{StringParameter}},                                                                  // Generator.java:7099, String res
 	{4334, "Label not allowed within scope of declaration in nested ASSUME/PROVE.", nil},                            // Generator.java:6821
 	{4335, "Labels inside EXCEPT clauses are not yet implemented.", nil},                                            // Generator.java:6837

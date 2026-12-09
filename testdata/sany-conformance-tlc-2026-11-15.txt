@@ -1,0 +1,50 @@
+# Copyright 2026 Christopher O'Connell
+# SPDX-License-Identifier: Apache-2.0
+# sany-conformance cases whose recorded (tlaplus dc6a944) output predates TLC 2026.11.15's operator precedence.
+# Prudence reports a precedence conflict on each (35 SUBSET, 10 UNION) and matches that jar's SANY rerun on all 45,
+# so a differential run against the recorded output shows exactly these as mismatches. id<TAB>set
+B-communitymodules-modules-finitesetsextth-202947	tlaplus-communitymodules
+B-communitymodules-modules-finitesetsextth-7afabc	tlaplus-communitymodules
+B-communitymodules-modules-foldstheorems-2d6ade	tlaplus-communitymodules
+B-communitymodules-modules-foldstheorems-p-797039	tlaplus-communitymodules
+B-communitymodules-modules-functiontheorem-f7a287	tlaplus-communitymodules
+B-communitymodules-modules-graphtheorems-p-23938e	tlaplus-communitymodules
+B-communitymodules-modules-quorumtheorems-a2b327	tlaplus-communitymodules
+B-communitymodules-modules-sequencesextthe-42b264	tlaplus-communitymodules
+B-modules-community-finitesetsexttheorems-f1cb95	tlx
+B-modules-community-finitesetsexttheorems-fd054e	tlx
+B-modules-community-foldstheorems-1e3e85	tlx
+B-modules-community-foldstheorems-proofs-154457	tlx
+B-modules-community-functiontheorems-proof-b35f46	tlx
+B-modules-community-graphtheorems-proofs-afbf84	tlx
+B-modules-community-quorumtheorems-proofs-4de65c	tlx
+B-modules-community-sequencesexttheorems-p-412766	tlx
+B-org-lamport-tlatools-test-model-github14-cf613b	tlaplus-test-models
+B-org-lamport-tlatools-test-model-normaliz-46443d	tlaplus-test-models
+B-org-lamport-tlatools-test-model-normaliz-7fd996	tlaplus-test-models
+B-org-lamport-tlatools-test-model-normaliz-a3509e	tlaplus-test-models
+B-specifications-allocator-allocatorimplem-4a998e	tlaplus-examples
+B-specifications-allocator-allocatorimplem-b0eb57	tlaplus-examples
+B-specifications-ewd998-ewd998-proof-6715ea	tlaplus-examples
+B-specifications-keyvaluestore-kvsnap-a35c31	tlaplus-examples
+B-specifications-keyvaluestore-mckvsnap-ebcf29	tlaplus-examples
+B-specifications-levelchecking-levelspec-123c65	tlaplus-examples
+B-tests-specs-cmp80net-7584b1	tlx
+B-tests-specs-cmp80seq-569add	tlx
+B-tool-fp-openaddressing-concurrentflusher-383689	tlaplus-other
+C-communitymodules-modules-finitesetsextth-202947-misalign-junction	deep-cuts/mutants
+C-communitymodules-modules-foldstheorems-p-797039-bad-arity	deep-cuts/mutants
+C-communitymodules-modules-foldstheorems-p-797039-misalign-junction	deep-cuts/mutants
+C-communitymodules-modules-graphtheorems-p-23938e-bad-arity	deep-cuts/mutants
+C-modules-community-graphtheorems-proofs-afbf84-misalign-junction	deep-cuts/mutants
+C-org-lamport-tlatools-test-model-github14-cf613b-misalign-junction	deep-cuts/mutants
+C-org-lamport-tlatools-test-model-github14-cf613b-prime-in-invariant	deep-cuts/mutants
+C-org-lamport-tlatools-test-model-normaliz-7fd996-unknown-name	deep-cuts/mutants
+C-specifications-allocator-allocatorimplem-4a998e-misalign-junction	deep-cuts/mutants
+C-specifications-allocator-allocatorimplem-4a998e-prime-in-invariant	deep-cuts/mutants
+C-specifications-allocator-allocatorimplem-b0eb57-bad-arity	deep-cuts/mutants
+C-specifications-allocator-allocatorimplem-b0eb57-misalign-junction	deep-cuts/mutants
+C-tests-specs-cmp80net-7584b1-bad-arity	deep-cuts/mutants
+C-tests-specs-cmp80net-7584b1-swap-delimiter	deep-cuts/mutants
+C-tests-specs-cmp80seq-569add-bad-arity	deep-cuts/mutants
+C-tests-specs-cmp80seq-569add-swap-delimiter	deep-cuts/mutants

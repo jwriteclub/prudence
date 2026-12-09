@@ -7,8 +7,8 @@ paths, revisions and SHA-256 hashes are in PROVENANCE.
 
 TLA+ (SANY)
   Copyright (c) 2003 Compaq Corporation. MIT license, licenses/TLAplus.txt.
-  SANY source revision dc6a944429fe3e26104d38f9ff792d2d5d83f307; grammar
-  SHA-256 bfc981f31c205333f478b773ab108159b5e2d339b659d33b0f920d56ebf4253d.
+  SANY source revision 5073dc59fc5b1e90558b178f034f910a0d1aab2d (v1.8.0); grammar
+  SHA-256 5d283fb6b1f4b94e52ae5e291dbb923c2b52dd67accdad4aa00343607140040a.
   Derived from it: the SANY grammar, parser support and translated actions;
   the internal semantic error definitions and accumulator; the builtin
   descriptors; the context and symbol foundation; the semantic Generator
@@ -24,6 +24,12 @@ TLA+ (SANY)
   Copyright (c) 2003 Compaq Corporation, under licenses/TLAplus.txt. Their
   JAR and source revision pins and byte hashes are in
   internal/standard/README.md.
+
+TLA+ CommunityModules
+  Copyright (c) 2019 TLA+. MIT license, licenses/CommunityModules.txt.
+  internal/community embeds the unmodified modules/*.tla of revision
+  1805e9d5e1cef05d74806309fb87788e69b48f26; their byte hashes are in
+  internal/community/README.md.
 
 JavaCC 4.0
   Copyright 2003 Sun Microsystems, Inc., under licenses/JavaCC.txt; its

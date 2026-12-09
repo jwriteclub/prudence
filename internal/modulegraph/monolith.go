@@ -83,54 +83,69 @@ func ExtractMonolith(ctx context.Context, root Input, name string, budget *int) 
 	if err != nil {
 		return Input{}, false, ErrIncomplete
 	}
-	out := Input{Path: root.Path, Origin: OriginWorkspace}
-	view := &SourceView{Owner: root.Text, Path: root.Path}
-	active := false
 	for pos := 0; pos < len(root.Text); {
 		if err := ctx.Err(); err != nil {
 			return Input{}, false, err
 		}
-		start := pos
-		for pos < len(root.Text) && root.Text[pos] != '\r' && root.Text[pos] != '\n' {
-			if pos&4095 == 0 {
-				if err := ctx.Err(); err != nil {
-					return Input{}, false, err
-				}
-			}
+		start, end, next := monolithLine(root.Text, pos)
+		line := root.Text[start:end]
+		if !containsJavaLineTerminator(line) && header.Match(line) {
+			return extractModuleAt(ctx, root, start, budget)
+		}
+		cost := next - start
+		if cost > *budget {
+			return Input{}, false, ErrIncomplete
+		}
+		*budget -= cost
+		pos = next
+	}
+	return Input{}, false, nil
+}
+
+// monolithLine splits the line starting at pos as Java's readLine does: it
+// ends at CR, LF or CRLF. end excludes the terminator; next follows it.
+func monolithLine(text []byte, pos int) (start, end, next int) {
+	start = pos
+	for pos < len(text) && text[pos] != '\r' && text[pos] != '\n' {
+		pos++
+	}
+	end = pos
+	if pos < len(text) {
+		pos++
+		if text[end] == '\r' && pos < len(text) && text[pos] == '\n' {
 			pos++
 		}
-		end := pos
-		if pos < len(root.Text) {
-			pos++
-			if root.Text[end] == '\r' && pos < len(root.Text) && root.Text[pos] == '\n' {
-				pos++
-			}
+	}
+	return start, end, pos
+}
+
+// extractModuleAt copies the lines from the header line at start through the
+// first ==== line, charging each line's bytes to budget.
+func extractModuleAt(ctx context.Context, root Input, start int, budget *int) (Input, bool, error) {
+	out := Input{Path: root.Path, Origin: OriginWorkspace}
+	view := &SourceView{Owner: root.Text, Path: root.Path}
+	for pos := start; pos < len(root.Text); {
+		if err := ctx.Err(); err != nil {
+			return Input{}, false, err
 		}
-		cost := pos - start
+		start, end, next := monolithLine(root.Text, pos)
+		pos = next
+		cost := next - start
 		if cost > *budget {
 			return Input{}, false, ErrIncomplete
 		}
 		*budget -= cost
 		line := root.Text[start:end]
-		if !active {
-			if containsJavaLineTerminator(line) || !header.Match(line) {
-				continue
-			}
-			active = true
-		}
 		ps := len(out.Text)
 		out.Text = append(out.Text, line...)
 		out.Text = append(out.Text, '\n')
-		view.Segments = append(view.Segments, Segment{ps, len(out.Text), start, end, pos})
+		view.Segments = append(view.Segments, Segment{ps, len(out.Text), start, end, next})
 		if len(view.Segments) > (128<<20)/40 || len(out.Text) > 32<<20 {
 			return Input{}, false, ErrIncomplete
 		}
 		if len(line) >= 4 && string(line[:4]) == "====" && !containsJavaLineTerminator(line) {
 			break
 		}
-	}
-	if !active {
-		return Input{}, false, nil
 	}
 	out.View = view
 	return out, true, nil

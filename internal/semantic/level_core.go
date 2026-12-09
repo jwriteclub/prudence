@@ -61,6 +61,27 @@ type levelChecker struct {
 	depth, depthLimit int
 	work, workLimit   uint64
 	incomplete        incompleteOrigin // private origin telemetry; write-only
+	// active, when not nil, holds the nodes being checked, and reentered
+	// records a check of one of them other than a RECURSIVE definition's
+	// (Releveler only; SANY's own runs leave both unset).
+	active    map[any]bool
+	reentered bool
+	// asWritten, when not nil, is the checker of the tree as written; an
+	// INSTANCE substitution whose expression met its declaration's level
+	// there is not refused for exceeding it here (Releveler only: a cfg
+	// override raised it).
+	asWritten *levelChecker
+}
+
+// raisedByRedirect reports whether expr, an INSTANCE substitution's
+// expression, had at most level in the tree as written, so only a
+// Releveler redirect raised it.
+func (c *levelChecker) raisedByRedirect(expr any, level int) bool {
+	if c.asWritten == nil {
+		return false
+	}
+	s := c.asWritten.states[expr]
+	return s != nil && s.checked > 0 && s.level <= level
 }
 
 func newLevelChecker(ctx stdcontext.Context, id levelIdentity, depthLimit int, workLimit uint64) (*levelChecker, error) {
@@ -239,6 +260,13 @@ func (c *levelChecker) merge(dst, src *levelState) error {
 func (c *levelChecker) check(n any, iter int) (bool, error) {
 	if c.stopped != nil {
 		return false, c.stopped
+	}
+	if c.active != nil {
+		if d, ok := n.(*userOpDefNode); ok && c.active[n] && !d.inRecursive {
+			c.reentered = true
+		}
+		c.active[n] = true
+		defer delete(c.active, n)
 	}
 	ok, err := c.checkNode(n, iter)
 	if err != nil {
@@ -2529,7 +2557,11 @@ func (c *levelChecker) checkModule(m *moduleNode, s *levelState, iter int) (bool
 	if e != nil {
 		return false, e
 	}
-	if !constant {
+	// SANY bounds every constant of a non-constant module by constant level, so
+	// an INSTANCE substitution for one must be constant. A Releveler run leaves
+	// the bound out: checkInstance still enforces it for every substitution a
+	// redirect did not raise, and the bounds a constant's uses set remain.
+	if !constant && c.asWritten == nil {
 		for _, n := range m.constantCache {
 			sym, e := c.sym(n)
 			if e != nil {
@@ -2619,7 +2651,7 @@ func (c *levelChecker) checkInstance(n *instanceNode, s *levelState, iter int) (
 		if e != nil {
 			return false, e
 		}
-		if !constant && expr.level > decl.level {
+		if !constant && expr.level > decl.level && !c.raisedByRedirect(sub.expr, decl.level) {
 			if exprOK && declOK {
 				if e = c.instanceError(n, 4245, levelFmt, nameParam(n.module.name), nameParam(sub.op.name), Parameter{Kind: IntParameter, Integer: int64(decl.level)}); e != nil {
 					return false, e

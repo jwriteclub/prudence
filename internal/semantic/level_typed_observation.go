@@ -367,6 +367,10 @@ var generationSourceSignatures = []struct {
 	{4350, "<*> and <+> cannot be used for a named step.", nil},                                                     // Generator.java:5898
 	{4351, "%s proof step selected instead of expression.", []ParameterKind{StringParameter}},                       // Generator.java:1889, String exprType
 	{4357, "The only expression allowed as a fact in a HIDE is \nthe name of a theorem, assumption, or step.", nil}, // UseOrHideNode.java:100
+	// OpDefNode.match, run by the OpApplNode constructor.
+	{4003, "Internal error: Operator '%s' indicates that it requires \na negative number of arguments.", []ParameterKind{ObjectIdentityParameter}}, // OpDefNode.java:869, UniqueString getName()
+	{4004, "Module instance identifier where operator should be.", nil},                                                                            // OpDefNode.java:771
+	{4004, "Operator used in argument number %s has incorrect number of arguments.", []ParameterKind{IntParameter}},                                // OpDefNode.java:849, int i+1
 }
 
 func generationSourceSignature(code int, format string) ([]ParameterKind, bool) {

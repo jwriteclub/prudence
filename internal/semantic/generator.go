@@ -365,33 +365,9 @@ func (g *generator) expression(tree *generated.SyntaxTreeNode, depth int) (exprN
 			}
 			args = append(args, arg)
 		}
-		if user, ok := op.(*userOpDefNode); ok && len(user.params) != len(args) {
-			loc, e := g.diagnosticLocation(tree)
-			if e != nil {
+		if user, ok := op.(*userOpDefNode); ok {
+			if e := g.matchUserOperator(tree, user, args); e != nil {
 				return nil, e
-			}
-			e = addError(g.table.errors, 4004, loc, "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments.", Parameter{Kind: IntParameter, Integer: int64(len(args))}, nameParam(user.name), Parameter{Kind: IntParameter, Integer: int64(len(user.params))})
-			if e != nil {
-				return nil, e
-			}
-		} else if user, ok := op.(*userOpDefNode); ok {
-			for i, param := range user.params {
-				if param.arity > 0 {
-					matched, e := g.matchingOpArgOperand(args[i], param.arity)
-					if e != nil {
-						return nil, e
-					}
-					if !matched {
-						loc, e := g.diagnosticLocation(tree)
-						if e != nil {
-							return nil, e
-						}
-						e = addError(g.table.errors, 4271, loc, "Argument number %s to operator '%s' \nshould be a %s-parameter operator.", Parameter{Kind: IntParameter, Integer: int64(i + 1)}, nameParam(user.name), Parameter{Kind: IntParameter, Integer: int64(param.arity)})
-						if e != nil {
-							return nil, e
-						}
-					}
-				}
 			}
 		}
 		if rejected, err := g.rejectAPExpression(op, tree); rejected || err != nil {
@@ -2019,6 +1995,66 @@ func (g *generator) expressionOrOperatorArgument(tree *generated.SyntaxTreeNode,
 		g.pool.history.attach(result, ticket)
 	}
 	return result, err
+}
+
+// matchUserOperator ports OpDefNode.match (OpDefNode.java:755-885), which
+// the OpApplNode constructor calls once its operands are set
+// (OpApplNode.java:163), for a user-defined or module-instance operator. A
+// failed check only adds an error; the application is still constructed.
+// The location is that of the application's syntax tree, computed only when
+// an error is reported.
+func (g *generator) matchUserOperator(tree *generated.SyntaxTreeNode, op *userOpDefNode, args []exprOrOpArg) error {
+	report := func(code int, format string, params ...Parameter) error {
+		loc, e := g.diagnosticLocation(tree)
+		if e != nil {
+			return e
+		}
+		return addError(g.table.errors, code, loc, format, params...)
+	}
+	switch {
+	case op.kind == 6:
+		// OpDefNode.java:766-774, SUSPECTED_UNREACHABLE_CHECK.
+		return report(4004, "Module instance identifier where operator should be.")
+	case len(op.params) != len(args):
+		// OpDefNode.java:810-818. A user operator has a fixed arity (the
+		// variadic arm is for built-ins), and its params and the operands
+		// are never null.
+		return report(4004, "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments.", Parameter{Kind: IntParameter, Integer: int64(len(args))}, nameParam(op.name), Parameter{Kind: IntParameter, Integer: int64(len(op.params))})
+	case op.kind != 5:
+		// OpDefNode.java:875-879 throws an INTERNAL_ERROR at nullLoc for an
+		// operator neither BuiltIn nor UserDefined, such as a numbered
+		// step alias (kind 37) or nullODN (kind 0); the callers filter
+		// those out first.
+		return g.unported("generator.precondition.match-kind")
+	}
+	for i, param := range op.params {
+		switch {
+		case param.arity == 0:
+			// OpDefNode.java:844-853: an expression is expected.
+			if _, isOpArg := args[i].(*opArgNode); isOpArg {
+				if e := report(4004, "Operator used in argument number %s has incorrect number of arguments.", Parameter{Kind: IntParameter, Integer: int64(i + 1)}); e != nil {
+					return e
+				}
+			}
+		case param.arity > 0:
+			// OpDefNode.java:854-865.
+			matched, e := g.matchingOpArgOperand(args[i], param.arity)
+			if e != nil {
+				return e
+			}
+			if !matched {
+				if e := report(4271, "Argument number %s to operator '%s' \nshould be a %s-parameter operator.", Parameter{Kind: IntParameter, Integer: int64(i + 1)}, nameParam(op.name), Parameter{Kind: IntParameter, Integer: int64(param.arity)}); e != nil {
+					return e
+				}
+			}
+		default:
+			// OpDefNode.java:866-872: reported, but the loop goes on.
+			if e := report(4003, "Internal error: Operator '%s' indicates that it requires \na negative number of arguments.", nameParam(op.name)); e != nil {
+				return e
+			}
+		}
+	}
+	return nil
 }
 
 // matchingOpArgOperand follows OpDefNode.matchingOpArgOperand
@@ -4573,22 +4609,8 @@ func (g *generator) selectorWrapper(tree *generated.SyntaxTreeNode, root leafNod
 	if e != nil {
 		return nil, e
 	}
-	for i, param := range params {
-		if param.arity > 0 {
-			matched, e := g.matchingOpArgOperand(args[i], param.arity)
-			if e != nil {
-				return nil, e
-			}
-			if !matched {
-				loc, e := g.diagnosticLocation(tree)
-				if e != nil {
-					return nil, e
-				}
-				if e = addError(g.table.errors, 4271, loc, "Argument number %s to operator '%s' \nshould be a %s-parameter operator.", Parameter{Kind: IntParameter, Integer: int64(i + 1)}, nameParam(lambda.name), Parameter{Kind: IntParameter, Integer: int64(param.arity)}); e != nil {
-					return nil, e
-				}
-			}
-		}
+	if e := g.matchUserOperator(tree, lambda, args); e != nil {
+		return nil, e
 	}
 	result.subExpressionOf = root
 	return result, nil
@@ -4752,36 +4774,8 @@ func (g *generator) localOperatorArgument(tree *generated.SyntaxTreeNode, positi
 // higher-order argument checks for a directly selected operator.
 func (g *generator) applySelectedOperator(tree *generated.SyntaxTreeNode, root leafNode, local *userOpDefNode, args []exprOrOpArg) (exprNode, error) {
 	ticket := g.pool.history.event("OpApplNode", 9)
-	params := local.params
-	if len(params) != len(args) {
-		// The arguments matched the declared arity of a RECURSIVE
-		// operator whose definition has another number of formals
-		// (OpDefNode.java:808-819); the node is still built.
-		loc, e := g.diagnosticLocation(tree)
-		if e != nil {
-			return nil, e
-		}
-		if e = addError(g.table.errors, 4004, loc, "Wrong number of arguments (%s) given to operator '%s', \nwhich requires %s arguments.", Parameter{Kind: IntParameter, Integer: int64(len(args))}, nameParam(local.name), Parameter{Kind: IntParameter, Integer: int64(len(local.params))}); e != nil {
-			return nil, e
-		}
-		params = nil // match checks no operand after a count mismatch
-	}
-	for i, param := range params {
-		if param.arity > 0 {
-			matched, e := g.matchingOpArgOperand(args[i], param.arity)
-			if e != nil {
-				return nil, e
-			}
-			if !matched {
-				loc, e := g.diagnosticLocation(tree)
-				if e != nil {
-					return nil, e
-				}
-				if e = addError(g.table.errors, 4271, loc, "Argument number %s to operator '%s' \nshould be a %s-parameter operator.", Parameter{Kind: IntParameter, Integer: int64(i + 1)}, nameParam(local.name), Parameter{Kind: IntParameter, Integer: int64(param.arity)}); e != nil {
-					return nil, e
-				}
-			}
-		}
+	if e := g.matchUserOperator(tree, local, args); e != nil {
+		return nil, e
 	}
 	result, e := newOpAppl(g.pool, local, args, tree)
 	if result != nil {

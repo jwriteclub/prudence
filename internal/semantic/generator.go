@@ -2170,6 +2170,18 @@ func (g *generator) structuralLetFrom(current exprNode, selectors []*generated.S
 	return g.structuralLetFromAllowUndefined(current, selectors, last, bound, boundArgs, depth, operatorMode, false)
 }
 func (g *generator) structuralLetFromAllowUndefined(current exprNode, selectors []*generated.SyntaxTreeNode, last *generated.SyntaxTreeNode, bound *[]*formalParamNode, boundArgs *[]*generated.SyntaxTreeNode, depth int, operatorMode, allowUndefined bool) (*userOpDefNode, error) {
+	local, e := g.structuralLetSearch(current, selectors, last, bound, boundArgs, depth, operatorMode, allowUndefined)
+	if _, ok := e.(*letInstanceFound); ok {
+		// A LET-local INSTANCE continues FindingOpName with a compound
+		// name; only frameSegment follows it (letInstanceSelection).
+		return nil, g.unported("generator.construct.structural-let-from-allow-undefined")
+	}
+	return local, e
+}
+
+// structuralLetSearch is structuralLetFromAllowUndefined, except that a
+// NameSel naming a LET-local INSTANCE is reported as *letInstanceFound.
+func (g *generator) structuralLetSearch(current exprNode, selectors []*generated.SyntaxTreeNode, last *generated.SyntaxTreeNode, bound *[]*formalParamNode, boundArgs *[]*generated.SyntaxTreeNode, depth int, operatorMode, allowUndefined bool) (*userOpDefNode, error) {
 	if len(selectors) == 0 || !isLetSelectorName(last) { // NameSel, Generator.java:409-418
 		return nil, g.unported("generator.construct.structural-let-from-allow-undefined")
 	}
@@ -2427,11 +2439,25 @@ func (g *generator) letLocalTarget(let *letInNode, last *generated.SyntaxTreeNod
 		return nil, &selectorTraversalError{tree: last, unknown: name}
 	}
 	local, ok := symbol.(*userOpDefNode)
+	if ok && local.kind == 6 { // ModuleInstanceKind, Generator.java:870
+		return nil, &letInstanceFound{let: let, marker: local}
+	}
 	if !ok || (!local.defined && !allowUndefined) || len(local.params) != local.arity {
 		return nil, g.unported("generator.construct.structural-let-from-allow-undefined")
 	}
 	return local, nil
 }
+
+// letInstanceFound reports that the NameSel looked up in a LET context names
+// a LET-local INSTANCE: a ModuleInstanceKind marker, after which
+// FindingOpName continues with the compound name (Generator.java:870-952).
+// Only frameSegment receives it; every other caller sees it as incomplete.
+type letInstanceFound struct {
+	let    *letInNode
+	marker *userOpDefNode
+}
+
+func (*letInstanceFound) Error() string { return "LET-local instance selected" }
 
 // directLetChain follows alternating colon/name selectors and retains each
 // enclosing operator's formal parameters.
@@ -4752,9 +4778,16 @@ func (g *generator) selectedLocalExpression(tree, named, syntaxArgs *generated.S
 // cloneSelectedOperator implements the FindingOpName constructor sequence:
 // clone each formal, construct its argument, then apply the selected operator.
 func (g *generator) cloneSelectedOperator(tree *generated.SyntaxTreeNode, local *userOpDefNode, params []*formalParamNode) (*opApplNode, []*formalParamNode, error) {
+	return g.cloneSelectedNode(tree, local, local.params, params)
+}
+
+// cloneSelectedNode is cloneSelectedOperator for any symbol FindingOpName
+// can end at: an OpDef or a ThmOrAssumpDef with formals nodeParams
+// (Generator.java:1719-1779).
+func (g *generator) cloneSelectedNode(tree *generated.SyntaxTreeNode, local leafNode, nodeParams, params []*formalParamNode) (*opApplNode, []*formalParamNode, error) {
 	allParams := append([]*formalParamNode{}, params...)
-	clonedArgs := make([]exprOrOpArg, len(local.params))
-	for i, param := range local.params {
+	clonedArgs := make([]exprOrOpArg, len(nodeParams))
+	for i, param := range nodeParams {
 		ticket := g.pool.history.event("FormalParamNode", 11)
 		clone, err := newFormalParam(g.pool, param.name, param.arity, param.tree, nil, g.table.module)
 		if clone != nil {
@@ -6267,6 +6300,10 @@ func (g *generator) simpleLabelSelectorMode(tree *generated.SyntaxTreeNode, chil
 				return g.nullOAN, nil
 			}
 			local, ok := selected.(*userOpDefNode)
+			if ok && local.kind == 6 { // ModuleInstanceKind, Generator.java:870
+				frame := selectorFrame{subExpr: root, labels: root.labels, body: rootBody, params: append([]*formalParamNode{}, root.params...), args: append([]exprOrOpArg{}, args...)}
+				return g.letInstanceSelection(tree, frame, let, local, []labelSelection{{node: children[1], args: finalArgs}}, fact, depth)
+			}
 			if !ok || !local.defined || len(local.params) != local.arity {
 				return nil, g.unported("generator.construct.simple-label-selector-mode")
 			}
@@ -6333,7 +6370,7 @@ func (g *generator) simpleLabelSelectorMode(tree *generated.SyntaxTreeNode, chil
 		selections = append(selections, selection)
 	}
 	selections = append(selections, labelSelection{node: children[1], args: finalArgs})
-	return g.frameContinuation(tree, selectorFrame{subExpr: root, op: root, body: rootBody, params: root.params, args: args}, selections, fact, depth)
+	return g.frameContinuation(tree, selectorFrame{subExpr: root, labels: root.labels, body: rootBody, params: root.params, args: args}, selections, fact, depth)
 }
 
 // frameContinuation runs selectorToNode from a FindingOpName exit: labels of
@@ -6344,7 +6381,7 @@ func (g *generator) simpleLabelSelectorMode(tree *generated.SyntaxTreeNode, chil
 // root's structural shapes are handled before this call.
 func (g *generator) frameContinuation(tree *generated.SyntaxTreeNode, f selectorFrame, selections []labelSelection, fact bool, depth int) (exprNode, error) {
 	root := f.subExpr
-	labels := f.op.labels
+	labels := f.labels
 	var selected *labelNode
 	allParams := append([]*formalParamNode{}, f.params...)
 	args := append([]exprOrOpArg{}, f.args...)
@@ -6355,7 +6392,7 @@ func (g *generator) frameContinuation(tree *generated.SyntaxTreeNode, f selector
 				if fact || (!f.let && !nonFinalLetName(selections[index:])) {
 					return nil, g.unported("generator.construct.simple-label-selector-mode")
 				}
-				return g.frameSegment(tree, selectorFrame{subExpr: root, op: f.op, body: f.body, params: allParams, args: args, let: f.let}, f.body, true, selections[index:], fact, depth)
+				return g.frameSegment(tree, selectorFrame{subExpr: root, labels: f.labels, body: f.body, params: allParams, args: args, let: f.let}, f.body, true, selections[index:], fact, depth)
 			}
 			if selected.body == nil && !isColonSelector(selection.node) {
 				// FollowingLabels leaves curNode equal to the label's null
@@ -6370,7 +6407,7 @@ func (g *generator) frameContinuation(tree *generated.SyntaxTreeNode, f selector
 				}
 				return g.nullOAN, nil
 			}
-			return g.frameSegment(tree, selectorFrame{subExpr: root, op: f.op, body: f.body, params: allParams, args: args, let: f.let}, selected, false, selections[index:], fact, depth)
+			return g.frameSegment(tree, selectorFrame{subExpr: root, labels: f.labels, body: f.body, params: allParams, args: args, let: f.let}, selected, false, selections[index:], fact, depth)
 		}
 		if e = g.check(depth + 1); e != nil {
 			return nil, e

@@ -928,6 +928,14 @@ func (g *generator) definitionLevelSelector(tree *generated.SyntaxTreeNode, pref
 			if !ok || len(local.params) != local.arity {
 				return nil, g.unported("generator.construct.definition-level-selector")
 			}
+			if local.kind == 6 {
+				// A LET-local INSTANCE marker (ModuleInstanceKind,
+				// Generator.java:870) is not a UserDefinedOpKind node, so
+				// the undefined-operator check at 962 does not apply; its
+				// FindingOpName continuation (944-952, 1636-1648) is not
+				// ported on this path.
+				return nil, g.unported("generator.construct.definition-level-selector")
+			}
 			if !local.defined {
 				var trees []*generated.SyntaxTreeNode
 				if sel.args != nil {

@@ -4028,6 +4028,12 @@ func (g *generator) numericSubexpression(tree *generated.SyntaxTreeNode, selecto
 				return nil, e
 			}
 			return g.nullOAN, nil
+		case *substInNode:
+			// A selection made through an instance (B == I!Op!1) leaves the
+			// definition body wrapped in a SubstInNode; selectorToNode has no
+			// case for SubstInKind and throws from its final else, before any
+			// selector arguments are generated (Generator.java:1535-1541).
+			return g.unknownSelectedNodeKind(selector)
 		}
 		application, ok := current.(*opApplNode)
 		if !ok || application.operator == nil {
@@ -4397,6 +4403,25 @@ func (g *generator) numericSubexpression(tree *generated.SyntaxTreeNode, selecto
 		return g.selectorLambdaArgument(tree, params, current)
 	}
 	return g.selectorWrapper(tree, root, current, params, args)
+}
+
+// unknownSelectedNodeKind reports the INTERNAL_ERROR selectorToNode throws
+// when the current subexpression has a node kind it does not handle, and
+// aborts semantic processing (Generator.java:1535-1541).
+func (g *generator) unknownSelectedNodeKind(selector *generated.SyntaxTreeNode) (exprOrOpArg, error) {
+	loc, err := g.diagnosticLocation(selector)
+	if err != nil {
+		return nil, err
+	}
+	code, ok := CodeFromValue(4003)
+	if !ok {
+		return nil, g.unported("generator.construct.numeric-subexpression")
+	}
+	abort, err := g.table.errors.Add(code, &loc, "Internal error: Unknown node kind.")
+	if err != nil {
+		return nil, err
+	}
+	return nil, abort
 }
 
 func (g *generator) numericExpression(tree *generated.SyntaxTreeNode, selectors []*generated.SyntaxTreeNode, root leafNode, start exprNode, params []*formalParamNode, args []exprOrOpArg, depth int, allowColon bool) (exprNode, error) {

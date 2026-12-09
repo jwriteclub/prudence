@@ -313,6 +313,7 @@ var generationSourceSignatures = []struct {
 	{4003, "An unexpected null node specified by '%s'.\nThis is probably due to a previous error.", []ParameterKind{StringParameter}}, // Generator.java:2130, String selectorItemToString
 	{4003, "Internal error: No context available for module `%s'.", []ParameterKind{StringParameter}},                                 // Generator.java:5374, String moduleId.toString()
 	{4003, "Internal error: Unexpected SyntaxTreeNode kind: %s", []ParameterKind{IntParameter}},                                       // Generator.java:6361, int getKind()
+	{4003, "Internal error: Unknown node kind.", nil},                                                                                 // Generator.java:1536
 	{4003, "Unsupported expression type `%s'.", []ParameterKind{StringParameter}},                                                     // Generator.java:3499, String getImage()
 	// SUSPECTED_UNREACHABLE_CHECK.
 	{4004, "Operator used with the wrong number of arguments.", nil},                                   // OpDeclNode.java:84

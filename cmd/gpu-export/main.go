@@ -26,7 +26,7 @@ const usage = "usage: gpu-export [-unapplied-overrides] [-lib DIR]... MODULE.tla
 
 // libraryDirs is the repeatable -lib flag: directories searched, in order, for a module that is neither beside the
 // root module nor a standard module. A module found in none of them comes from the bundled CommunityModules release
-// (internal/community); one that is not there either is refused by name.
+// (internal/community) or the bundled tlapm modules (internal/tlapm); one that is not there either is refused by name.
 type libraryDirs []string
 
 func (l *libraryDirs) String() string { return strings.Join(*l, string(os.PathListSeparator)) }

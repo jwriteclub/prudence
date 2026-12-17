@@ -18,11 +18,13 @@ type relevelFunc func(redirect map[uint64]uint64) (*semantic.Relevelled, error)
 // levelBounds holds, per cfg directive, the highest level at which TLC can
 // evaluate the definition it names: INIT, an invariant, a state constraint
 // and VIEW are evaluated on one state, NEXT and an action constraint on a
-// pair of states, SYMMETRY and a postcondition with no state at all.
+// pair of states, SYMMETRY, a postcondition and a _PERIODIC hook with no
+// state at all.
 var levelBounds = map[string]int{
 	"INIT": 1, "INVARIANT": 1, "CONSTRAINT": 1, "VIEW": 1,
 	"NEXT": 2, "ACTION_CONSTRAINT": 2,
 	"SYMMETRY": 0, "POSTCONDITION": 0, // TLC 2026.11.15 evaluates a postcondition with no state
+	"_PERIODIC": 0, // ModelChecker.doPeriodicWork and Simulator evaluate it with Tool.eval(expr): no state
 	// TLC tracks a _POSSIBLE predicate as a state constraint or, from action level up as written, an action
 	// constraint (SpecProcessor.processConfigPossible), so an override must not move it out of the state class.
 	"_POSSIBLE": 1,

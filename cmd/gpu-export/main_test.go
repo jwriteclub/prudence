@@ -12,12 +12,14 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/jwriteclub/prudence/internal/community"
+	"github.com/jwriteclub/prudence/internal/tlapm"
 )
 
 type exportedSource struct {
@@ -109,6 +111,81 @@ func TestCommunityModulesAfterLibraryDirectories(t *testing.T) {
 		}
 	}
 	t.Fatal("Statistics not exported")
+}
+
+// writeModules writes each name.tla (or .cfg) to dir and returns dir.
+func writeModules(t *testing.T, dir string, files map[string]string) string {
+	t.Helper()
+	require.NoError(t, os.MkdirAll(dir, 0o755))
+	for name, text := range files {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte(text), 0o644))
+	}
+	return dir
+}
+
+// A spec with TLAPS proofs loads without -lib: every bundled tlapm module resolves by default, and apart from the
+// origins the export is the one -lib gives with the same files.
+func TestTLAPMModulesResolvedByDefault(t *testing.T) {
+	dir := writeModules(t, t.TempDir(), map[string]string{
+		"Spec.tla": `---- MODULE Spec ----
+EXTENDS Naturals, FiniteSetTheorems, SequenceTheorems, TLAPS
+VARIABLE x
+Init == x = 0
+Next == x' = (x + 1) % 3
+Inv == x \in 0..2 /\ {x} \in FiniteSubsetsOf(0..2)
+THEOREM Init => Inv
+  BY SMT, FS_Subset DEF Init, Inv
+====
+`,
+		"Spec.cfg": "INIT Init\nNEXT Next\nINVARIANT Inv\n",
+	})
+	spec, cfg := filepath.Join(dir, "Spec.tla"), filepath.Join(dir, "Spec.cfg")
+	lib := map[string]string{}
+	for _, name := range tlapm.Names() {
+		lib[name+".tla"] = string(tlapm.Lookup(name))
+	}
+	libDir := writeModules(t, filepath.Join(dir, "lib"), lib)
+
+	var bundled, supplied bytes.Buffer
+	require.NoError(t, run(context.Background(), []string{spec, cfg}, &bundled))
+	require.NoError(t, run(context.Background(), []string{"-lib", libDir, spec, cfg}, &supplied))
+	assert.Equal(t, len(tlapm.Names()), strings.Count(bundled.String(), `"origin":"tlapm"`))
+	assert.NotContains(t, supplied.String(), `"origin":"tlapm"`)
+	assert.Equal(t, supplied.String(), strings.ReplaceAll(bundled.String(), `"origin":"tlapm"`, `"origin":"workspace"`))
+}
+
+// A user's module wins over the bundled tlapm module of the same name, beside the spec and in a -lib directory, and
+// the bundled modules resolve their own dependencies to it. A standard module wins over tlapm's copy of it.
+func TestTLAPMModulesShadowing(t *testing.T) {
+	dir := t.TempDir()
+	const root = "---- MODULE Spec ----\nEXTENDS FiniteSetTheorems, TLAPS\nVARIABLE x\nInit == x = Mine\nNext == UNCHANGED x\n====\n"
+	const own = "---- MODULE NaturalsInduction ----\nEXTENDS Integers\nMine == 7\n====\n"
+	const cfgText = "INIT Init\nNEXT Next\n"
+	// tlapm's library has its own FiniteSets.
+	lib := writeModules(t, filepath.Join(dir, "lib"), map[string]string{
+		"NaturalsInduction.tla": own,
+		"FiniteSets.tla":        "---- MODULE FiniteSets ----\nOther == 0\n====\n",
+	})
+	beside := writeModules(t, filepath.Join(dir, "beside"), map[string]string{"Spec.tla": root, "Spec.cfg": cfgText, "NaturalsInduction.tla": own})
+	apart := writeModules(t, filepath.Join(dir, "apart"), map[string]string{"Spec.tla": root, "Spec.cfg": cfgText})
+
+	for _, args := range [][]string{
+		{filepath.Join(beside, "Spec.tla"), filepath.Join(beside, "Spec.cfg")},
+		{"-lib", lib, filepath.Join(apart, "Spec.tla"), filepath.Join(apart, "Spec.cfg")},
+	} {
+		sources, err := exportSources(t, args...)
+		require.NoError(t, err)
+		got := map[string]exportedSource{}
+		for _, s := range sources {
+			got[s.Module] = s
+		}
+		assert.Equal(t, exportedSource{"NaturalsInduction", "NaturalsInduction.tla", "workspace", fmt.Sprintf("%x", sha256.Sum256([]byte(own)))}, got["NaturalsInduction"])
+		assert.Equal(t, exportedSource{"TLAPS", "TLAPS.tla", "tlapm", fmt.Sprintf("%x", sha256.Sum256(tlapm.Lookup("TLAPS")))}, got["TLAPS"])
+		assert.Equal(t, "tlapm", got["WellFoundedInduction"].Origin)
+		assert.Equal(t, "community", got["Functions"].Origin)
+		assert.Equal(t, "standard", got["FiniteSets"].Origin)
+		assert.Equal(t, "standard", got["Integers"].Origin)
+	}
 }
 
 func TestMissingModuleRefusedByName(t *testing.T) {

@@ -128,6 +128,27 @@ func resolveOverrides(graph *semantic.ResolvedGraph, directives []Directive, app
 				return nil, nil, nil, fmt.Errorf("%s:%d:%d: ALIAS %s is not a root definition", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name)
 			}
 			ignored = append(ignored, d)
+		case d.Kind == "_PERIODIC":
+			// TLC evaluates the named definition with no state at wall-clock
+			// progress intervals and stops the run when it is FALSE, so it is
+			// kept for the consumer to decide. SpecProcessor.processPeriodic
+			// looks the name up after the cfg overrides are applied (a
+			// constant replaced by `<-` names its replacement) and requires
+			// an operator of arity 0 (TLC_CONFIG_ID_REQUIRES_NO_ARG); a name
+			// with a cfg value is a Value there, which it cannot cast.
+			var n *semantic.ResolvedNode
+			if root != nil {
+				n = nodes[root.Symbols[d.Name]]
+			}
+			switch {
+			case assigned[d.Name]:
+				return nil, nil, nil, fmt.Errorf("%s:%d:%d: _PERIODIC %s has a cfg value, not a definition", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name)
+			case n == nil || (n.Kind != "definition" && (n.Kind != "constant" || !replaced[d.Name])):
+				return nil, nil, nil, fmt.Errorf("%s:%d:%d: _PERIODIC %s is not a root definition", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name)
+			case nodeArity(n) != 0:
+				return nil, nil, nil, fmt.Errorf("%s:%d:%d: _PERIODIC %s requires no argument", d.Span.Source, d.Span.Start[0], d.Span.Start[1], d.Name)
+			}
+			kept = append(kept, d)
 		case d.Kind == "CONSTANT" && d.Override != "":
 			if root == nil {
 				return nil, nil, nil, overrideError(d, "graph has no root module")

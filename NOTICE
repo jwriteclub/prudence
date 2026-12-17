@@ -31,6 +31,14 @@ TLA+ CommunityModules
   1805e9d5e1cef05d74806309fb87788e69b48f26; their byte hashes are in
   internal/community/README.md.
 
+TLA+ proof system (tlapm)
+  Copyright (c) 2008 INRIA and Microsoft Corporation
+  Copyright (c) 2023 Linux Foundation
+  BSD-2-Clause license, licenses/tlapm.txt. internal/tlapm embeds five
+  unmodified library/*.tla modules of revision
+  568722253719604cea2cbfaff537c58208084a87; their names and byte hashes are
+  in internal/tlapm/README.md.
+
 JavaCC 4.0
   Copyright 2003 Sun Microsystems, Inc., under licenses/JavaCC.txt; its
   source notice is in licenses/JavaCC-notice.txt. The parser's diagnostic

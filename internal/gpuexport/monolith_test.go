@@ -84,7 +84,7 @@ func TestResolvedFileWinsOverTheRootFile(t *testing.T) {
 func TestModuleMissingFromTheRootFileRefused(t *testing.T) {
 	root := modulegraph.Input{FileName: "Root", Path: "Root.tla", Text: []byte("---- MODULE Root ----\nEXTENDS Nowhere\n====\n---- MODULE Other ----\n====\n")}
 	_, err := ExportWith(context.Background(), root, noWorkspace, "Root.cfg", nil, Options{CommunityModules: true})
-	assert.ErrorContains(t, err, `module "Nowhere" is not in the workspace, the standard modules, the bundled CommunityModules release or the root module's file`)
+	assert.ErrorContains(t, err, `module "Nowhere" is not in the workspace, the standard modules, the bundled CommunityModules release, the bundled tlapm modules or the root module's file`)
 	assert.ErrorIs(t, err, fs.ErrNotExist)
 	_, err = Export(context.Background(), root, noWorkspace, "Root.cfg", nil)
 	assert.ErrorContains(t, err, `module "Nowhere": file does not exist`)
@@ -100,11 +100,12 @@ func TestLaterModuleText(t *testing.T) {
 	assert.Equal(t, digest([]byte("---- MODULE Base ----\nEXTENDS Naturals\nLimit == 3\n====\n")), got["Base"].SHA256)
 }
 
-// A standard module and a bundled CommunityModules module both win over a same-named module in the root's file: they
-// are on TLC's class path, which the resolver searches before SANY falls back to the root's file.
+// A standard module and the bundled CommunityModules and tlapm modules win over a same-named module in the root's file:
+// TLC finds them on its class path or library path, which the resolver searches before SANY falls back to the root's
+// file.
 func TestLibraryModulesWinOverTheRootFile(t *testing.T) {
-	src := "---- MODULE Root ----\nEXTENDS Naturals, Functions\nX == Range(<<1>>)\n====\n" +
-		"---- MODULE Naturals ----\nZ == 0\n====\n---- MODULE Functions ----\nW == 0\n====\n"
+	src := "---- MODULE Root ----\nEXTENDS Naturals, Functions, TLAPS\nX == Range(<<1>>)\n====\n" +
+		"---- MODULE Naturals ----\nZ == 0\n====\n---- MODULE Functions ----\nW == 0\n====\n---- MODULE TLAPS ----\nV == 0\n====\n"
 	root := modulegraph.Input{FileName: "Root", Path: "Root.tla", Text: []byte(src)}
 	doc, err := ExportWith(context.Background(), root, noWorkspace, "Root.cfg", nil, Options{CommunityModules: true})
 	require.NoError(t, err)
@@ -112,6 +113,8 @@ func TestLibraryModulesWinOverTheRootFile(t *testing.T) {
 	assert.Equal(t, "standard", got["Naturals"].Origin)
 	assert.Equal(t, "community", got["Functions"].Origin)
 	assert.Equal(t, "Functions.tla", got["Functions"].Path)
+	assert.Equal(t, "tlapm", got["TLAPS"].Origin)
+	assert.Equal(t, "TLAPS.tla", got["TLAPS"].Path)
 }
 
 // The root's file is indexed once, so lookups of later modules after a long

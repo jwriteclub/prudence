@@ -31,8 +31,8 @@ var precedenceRefused = map[string]string{
 	"FoldsTheorems_proofs":         "Precedence conflict between ops SUBSET in block line 274, col 36 to line 274, col 41 of module FoldsTheorems_proofs and \\union.",
 }
 
-// Every module of the bundled release exports through the default resolution, except theorem modules that need a
-// tlapm library module (not a CommunityModules module, so refused by name) or that SANY cannot parse.
+// Every module of the bundled release exports through the default resolution, except the theorem modules that SANY
+// cannot parse and those that extend one of them. The tlapm modules that the theorem modules need are bundled too.
 func TestEveryBundledCommunityModuleExports(t *testing.T) {
 	opts := Options{CommunityModules: true}
 	for _, name := range community.Names() {
@@ -52,8 +52,8 @@ func TestEveryBundledCommunityModuleExports(t *testing.T) {
 			assert.Contains(t, errs[0], conflict, name)
 			continue
 		}
-		if strings.Contains(name, "Theorems") && err != nil {
-			assert.ErrorContains(t, err, "is not in the workspace, the standard modules, the bundled CommunityModules release or the root module's file", name)
+		if strings.HasSuffix(name, "Theorems_proofs") && err != nil {
+			assert.Regexp(t, `^(FiniteSetsExt|Folds)Theorems\.tla: module parse incomplete`, err.Error(), name)
 			continue
 		}
 		require.NoError(t, err, name)

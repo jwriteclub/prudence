@@ -19,6 +19,7 @@ import (
 	"github.com/jwriteclub/prudence/internal/recursion"
 	"github.com/jwriteclub/prudence/internal/semantic"
 	"github.com/jwriteclub/prudence/internal/standard"
+	"github.com/jwriteclub/prudence/internal/tlapm"
 )
 
 const MaxSourceBytes = 32 << 20
@@ -71,8 +72,9 @@ type Options struct {
 	KeepOverridesUnapplied bool
 	// CommunityModules resolves a module that is neither a caller-provided
 	// (workspace) module nor a standard module from the bundled
-	// CommunityModules release, with source origin "community". A module
-	// found nowhere is refused by name.
+	// CommunityModules release, with source origin "community", or else from
+	// the bundled tlapm library modules (TLAPS, ...), with origin "tlapm". A
+	// module found nowhere is refused by name.
 	CommunityModules bool
 }
 
@@ -101,10 +103,10 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		return nil, err
 	}
 	root.Origin = modulegraph.OriginWorkspace
-	// Modules taken from the bundled CommunityModules release. They are
-	// workspace sources to the module graph; only the export's source list
+	// The origin ("community" or "tlapm") of each bundled module taken. They
+	// are workspace sources to the module graph; only the export's source list
 	// names their origin.
-	fromCommunity := map[string]bool{}
+	bundledOrigin := map[string]string{}
 	// Overrides applied per module, and the digest of each overridden module's text as found.
 	overridden := map[string][]string{}
 	foundDigest := map[string]string{}
@@ -142,8 +144,12 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		}
 		if opts.CommunityModules {
 			if buf := community.Lookup(name); buf != nil {
-				fromCommunity[name] = true
+				bundledOrigin[name] = "community"
 				return withOverrides(name, modulegraph.Input{Path: name + ".tla", Text: buf, Origin: modulegraph.OriginWorkspace}), nil
+			}
+			if buf := tlapm.Lookup(name); buf != nil {
+				bundledOrigin[name] = "tlapm"
+				return modulegraph.Input{Path: name + ".tla", Text: buf, Origin: modulegraph.OriginWorkspace}, nil
 			}
 		}
 		// SANY's last resort: a later module of the root's file (FileUtil.createNamedInputStream falls back to
@@ -166,7 +172,7 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		if !opts.CommunityModules {
 			return modulegraph.Input{}, fmt.Errorf("module %q: %w", name, fs.ErrNotExist)
 		}
-		return modulegraph.Input{}, fmt.Errorf("module %q is not in the workspace, the standard modules, the bundled CommunityModules release or the root module's file: %w", name, fs.ErrNotExist)
+		return modulegraph.Input{}, fmt.Errorf("module %q is not in the workspace, the standard modules, the bundled CommunityModules release, the bundled tlapm modules or the root module's file: %w", name, fs.ErrNotExist)
 	}
 	limits := modulegraph.AcquisitionLimits{MaxDepth: recursion.DefaultMaxDepth, MaxVisits: 1_000_000, MaxUnits: 10_000, MaxEdges: 100_000, MaxNodes: 1_000_000, MaxSourceBytes: MaxSourceBytes, MaxTotalBytes: 128 << 20}
 	a, err := modulegraph.AcquireFlatExternal(ctx, root, source, limits)
@@ -198,8 +204,8 @@ func ExportWith(ctx context.Context, root modulegraph.Input, resolve modulegraph
 		origin := "workspace"
 		if d.Input.Origin == modulegraph.OriginStandard {
 			origin = "standard"
-		} else if fromCommunity[d.Name] {
-			origin = "community"
+		} else if bundled, ok := bundledOrigin[d.Name]; ok {
+			origin = bundled
 		}
 		id := InputIdentity{Module: d.Name, Path: d.Input.Path, Origin: origin, SHA256: digest(d.Input.Text)}
 		if applied, ok := overridden[d.Name]; ok {

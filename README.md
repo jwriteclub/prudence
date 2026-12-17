@@ -95,6 +95,9 @@ lists them, and [licenses/](licenses) holds the texts:
 - The parser's error formatting and generated behaviour follow JavaCC 4.0.
 - The bundled CommunityModules release (`internal/community`) is the TLA+
   CommunityModules project's modules (MIT).
+- The bundled proof-library modules (`internal/tlapm`: `TLAPS`,
+  `FiniteSetTheorems` and the modules they need) come from tlapm
+  (BSD-2-Clause).
 - Java's uppercase and digit tables come from Unicode 13.0 data.
 
 [PROVENANCE](PROVENANCE) records the jigo commit the generated parser came

@@ -72,7 +72,7 @@ func TestPostconditionExported(t *testing.T) {
 func TestOverrideResolvedInGraph(t *testing.T) {
 	plain, err := exportOverride(t, "CONSTANTS C = {1, 2} K = 1 F <- MCF\nINIT Init NEXT Next")
 	require.NoError(t, err)
-	d, err := exportOverride(t, "CONSTANTS C <- MCC K = 1 F <- MCF\nBound <- MCBound\nInv <- MCInv\nINIT Init NEXT Next INVARIANT Inv\nALIAS Shown")
+	d, err := exportOverride(t, "CONSTANTS C <- MCC K = 1 F <- MCF\nBound <- MCBound\nInv <- MCInv\nINIT Init NEXT Next INVARIANT Inv\nALIAS Shown\n_PERIODIC MCBound")
 	require.NoError(t, err)
 
 	nodes := map[uint64]semantic.ResolvedNode{}
@@ -149,7 +149,8 @@ const overrideGolden = `{
   {"kind":"CONSTANT","name":"K","value":{"kind":"integer","text":"1"},"span":{"source":"MC.cfg","start":[1,20],"end":[1,24]}},
   {"kind":"INIT","name":"Init","span":{"source":"MC.cfg","start":[4,6],"end":[4,9]}},
   {"kind":"NEXT","name":"Next","span":{"source":"MC.cfg","start":[4,16],"end":[4,19]}},
-  {"kind":"INVARIANT","name":"Inv","span":{"source":"MC.cfg","start":[4,31],"end":[4,33]}}
+  {"kind":"INVARIANT","name":"Inv","span":{"source":"MC.cfg","start":[4,31],"end":[4,33]}},
+  {"kind":"_PERIODIC","name":"MCBound","span":{"source":"MC.cfg","start":[6,11],"end":[6,17]}}
  ],
  "cfg_overrides": [
   {"name":"C","override":"MCC","target":0,"definition":0,"span":{"source":"MC.cfg","start":[1,11],"end":[1,18]}},
@@ -174,12 +175,40 @@ func TestOverrideRefusals(t *testing.T) {
 		"CONSTANTS C <- MCF K = 1 F <- MCF":                      "arity 0 replaced by arity 1",
 		"CONSTANTS C <- MCC K = 1 F <- MCC":                      "arity 1 replaced by arity 0",
 		"CONSTANTS C <- MCC K = 1 F <- MCF\nALIAS Missing":       "ALIAS Missing is not a root definition",
+		"CONSTANTS C <- MCC K = 1 F <- MCF\n_PERIODIC Missing":   "_PERIODIC Missing is not a root definition",
+		"CONSTANTS C = {1} K = 1 F <- MCF\n_PERIODIC C":          "_PERIODIC C has a cfg value",
+		"CONSTANTS C <- MCC K = 1 F <- MCF\n_PERIODIC F":         "_PERIODIC F requires no argument",
+		"CONSTANTS C <- MCC K = 1 F <- MCF\n_PERIODIC MCF":       "_PERIODIC MCF requires no argument",
 		"CONSTANTS C <- [Root] MCC K = 1 F <- MCF":               "left side is not a definition of module Root",
 		"CONSTANTS C <- MCC K = 1 F <- MCF Bound <- [M] MCBound": "module M is not in the specification",
 	} {
 		d, err := exportOverride(t, cfg)
 		assert.Nil(t, d, cfg)
 		assert.ErrorContains(t, err, why, cfg)
+	}
+}
+
+// _PERIODIC names what TLC's SpecProcessor.processPeriodic finds after the
+// overrides: a root definition of arity 0, or a constant replaced by one.
+func TestPeriodicExported(t *testing.T) {
+	for _, name := range []string{"Shown", "C", "Bound"} {
+		d, err := exportOverride(t, "CONSTANTS C <- MCC K = 1 F <- MCF\nINIT Init NEXT Next\n_PERIODIC "+name)
+		require.NoError(t, err, name)
+		last := d.Config[len(d.Config)-1]
+		assert.Equal(t, "_PERIODIC", last.Kind, name)
+		assert.Equal(t, name, last.Name, name)
+	}
+}
+
+// TLC evaluates _PERIODIC with no state, so an override that raises its
+// definition to state level is refused, as for POSTCONDITION.
+func TestPeriodicLevelBound(t *testing.T) {
+	src := "---- MODULE P ----\nVARIABLE x\nQ == TRUE\nMCQ == x = 1\nP == Q\nInit == x = 1\nNext == x' = x\n====\n"
+	input := modulegraph.Input{Path: "P.tla", FileName: "P", Text: []byte(src)}
+	for _, kind := range []string{"_PERIODIC", "POSTCONDITION"} {
+		d, err := Export(context.Background(), input, nil, "MC.cfg", []byte("CONSTANT Q <- MCQ\nINIT Init NEXT Next\n"+kind+" P"))
+		assert.Nil(t, d, kind)
+		assert.ErrorContains(t, err, "raises the level of "+kind+" P from constant to state", kind)
 	}
 }
 

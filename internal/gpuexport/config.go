@@ -72,11 +72,10 @@ func configSection(s string) (kind string, list bool) {
 		// TLC checks that each named state predicate holds in some reachable
 		// state (SpecProcessor.processConfigPossible); exported by name.
 		return "_POSSIBLE", true
-	case "INIT", "NEXT", "VIEW", "SYMMETRY", "SPECIFICATION", "CHECK_DEADLOCK", "ALIAS":
+	case "INIT", "NEXT", "VIEW", "SYMMETRY", "SPECIFICATION", "CHECK_DEADLOCK", "ALIAS", "_PERIODIC":
 		return s, false
-	// TLC keywords must terminate a list even when unsupported. Otherwise a
-	// following ALIAS, for example, would be misread as an invariant name.
-	case "_PERIODIC", "_RL_REWARD":
+	case "_RL_REWARD":
+		// An unsupported TLC keyword still terminates a list.
 		return "unsupported", false
 	default:
 		return "", false

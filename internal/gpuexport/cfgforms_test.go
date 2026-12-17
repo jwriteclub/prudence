@@ -31,8 +31,24 @@ func TestConfigEmptyLists(t *testing.T) {
 		}
 		assert.Equal(t, want, got, cfg)
 	}
-	_, err := parseConfig(context.Background(), "e.cfg", []byte("INVARIANTS _PERIODIC P"))
-	assert.ErrorContains(t, err, "unsupported configuration directive")
+}
+
+func TestConfigPeriodic(t *testing.T) {
+	for _, cfg := range []string{"_PERIODIC P", "INVARIANTS _PERIODIC P"} {
+		ds, err := parseConfig(context.Background(), "e.cfg", []byte(cfg))
+		require.NoError(t, err, cfg)
+		require.Len(t, ds, 1, cfg)
+		assert.Equal(t, "_PERIODIC", ds[0].Kind)
+		assert.Equal(t, "P", ds[0].Name)
+	}
+	for cfg, why := range map[string]string{
+		"_PERIODIC":                "expected identifier",
+		"_PERIODIC P\n_PERIODIC Q": "duplicate _PERIODIC",
+		"_PERIODIC P Q":            `unsupported configuration directive near "Q"`,
+	} {
+		_, err := parseConfig(context.Background(), "e.cfg", []byte(cfg))
+		assert.ErrorContains(t, err, why, cfg)
+	}
 }
 
 // The cfg forms TLC reads beyond `Name = v` and `Name <- Def`: operator

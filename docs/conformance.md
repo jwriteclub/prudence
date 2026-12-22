@@ -50,10 +50,14 @@ link each published run's report and per-case results. Its `cmd/compare` runs
 the comparison against a prudence checkout; this run used
 `-deep-cuts -jobs 4 -timeout 120s -info -no-3d`.
 
-At v0.2.0 Prudence matched all 9,514 scored cases at `5073dc5`.
+At v0.2.0 Prudence matched all 9,514 scored cases at `5073dc5`, where
+SANY accepted 4,102 and rejected 5,412. (Earlier versions of this page
+said 4,103 and 5,411, which was a miscount, and reported 20 incomplete
+results and 9 rejections on the SANY crashes. This run gives 16 and 13.)
 Only three standard modules changed under `tla2sany/` between that
 commit and `7c00e6c`. Removing `TLCExt!Trace` turned 16 acceptances into
-semantic errors and moved the first error in one other case.
+semantic errors, giving 4,086 and 5,428. It also moved the first error in
+one rejected case and added a second error in another.
 
 Prudence v0.1.0 (source `b801ed2`) agreed with SANY at
 `dc6a944`, a development state between v1.7.4 and v1.8.0, on all 9,425

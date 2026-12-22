@@ -33,7 +33,7 @@ import (
 var (
 	tlcDefs      = []string{"Print", "PrintT", "Assert", "JavaTime", "TLCGet", "TLCSet", ":>", "@@", "Permutations", "SortSeq", "RandomElement", "Any", "ToString", "TLCEval"}
 	integersDefs = []string{"Int", "-."}
-	tlcExtDefs   = []string{"AssertEq", "AssertError", "TLCGetOrDefault", "TLCGetAndSet", "Trace", "CounterExample", "ToTrace", "TLCModelValue", "TLCDefer", "TLCNoOp", "PickSuccessor", "TLCCache", "TLCFP", "TLCEvalDefinition"}
+	tlcExtDefs   = []string{"AssertEq", "AssertError", "TLCGetOrDefault", "TLCGetAndSet", "CounterExample", "ToTrace", "TLCModelValue", "TLCDefer", "TLCNoOp", "PickSuccessor", "TLCCache", "TLCFP", "TLCEvalDefinition"}
 )
 
 // mergeExtendKeys transcribes the key effect of Context.mergeExtendContext
@@ -130,6 +130,8 @@ func withEdges(extra map[string]string) map[string]string {
 }
 
 func instanceeCases() []instanceeCase {
+	// In 7c00e6c, removing Trace == TRUE drops its definition and application
+	// from TLCExt's schedule and one more definition from _Possible's copies.
 	return []instanceeCase{
 		{
 			// Stale edge, new target: Integers is first reached through TLCExt's
@@ -138,8 +140,8 @@ func instanceeCases() []instanceeCase {
 			root:        "EXTENDS TLCExt",
 			acquisition: []string{"Root", "TLCExt", "TLC", "Integers", "Naturals", "Sequences", "FiniteSets"},
 			edges:       withEdges(map[string]string{"Root": "E:TLCExt "}),
-			schedule:    scheduleWith(tlcExtPrefix, tlcExtUnit, unitSchedule{name: "Root", module: 974}),
-			final:       975,
+			schedule:    scheduleWith(tlcExtPrefix, tlcExtUnit, unitSchedule{name: "Root", module: 972}),
+			final:       973,
 			stale:       map[string][]string{"Integers": {"Naturals"}},
 		},
 		{
@@ -148,8 +150,8 @@ func instanceeCases() []instanceeCase {
 			root:        "EXTENDS Naturals, TLC, TLCExt",
 			acquisition: []string{"Root", "Naturals", "TLC", "TLCExt", "Sequences", "FiniteSets", "Integers"},
 			edges:       withEdges(map[string]string{"Root": "E:Naturals E:TLC E:TLCExt "}),
-			schedule:    scheduleWith(tlcExtPrefix, tlcExtUnit, unitSchedule{name: "Root", module: 974}),
-			final:       975,
+			schedule:    scheduleWith(tlcExtPrefix, tlcExtUnit, unitSchedule{name: "Root", module: 972}),
+			final:       973,
 			stale:       map[string][]string{"Integers": {"Naturals"}},
 		},
 		{
@@ -168,9 +170,9 @@ func instanceeCases() []instanceeCase {
 				{name: "FiniteSets", module: 550, blocks: []instanceBlock{{"Naturals", 551, 564}, {"Sequences", 565, 574}}},
 				{name: "TLC", module: 628, blocks: []instanceBlock{{"Naturals", 629, 642}, {"Sequences", 643, 652}, {"FiniteSets", 653, 656}}},
 				tlcExtUnit,
-				{name: "Root", module: 974},
+				{name: "Root", module: 972},
 			},
-			final: 975,
+			final: 973,
 			stale: map[string][]string{},
 		},
 		{
@@ -181,9 +183,9 @@ func instanceeCases() []instanceeCase {
 			acquisition: []string{"Root", "_Possible", "TLC", "TLCExt", "Naturals", "Sequences", "FiniteSets", "Integers"},
 			edges:       withEdges(map[string]string{"Root": "E:_Possible ", "_Possible": "I:TLC I:TLCExt I:Naturals I:Sequences "}),
 			schedule: scheduleWith(tlcExtPrefix, tlcExtUnit,
-				unitSchedule{name: "_Possible", module: 974, blocks: []instanceBlock{{"TLC", 975, 990}, {"TLCExt", 991, 1006}, {"Naturals", 1007, 1020}, {"Sequences", 1021, 1030}}},
-				unitSchedule{name: "Root", module: 1165}),
-			final: 1166,
+				unitSchedule{name: "_Possible", module: 972, blocks: []instanceBlock{{"TLC", 973, 988}, {"TLCExt", 989, 1003}, {"Naturals", 1004, 1017}, {"Sequences", 1018, 1027}}},
+				unitSchedule{name: "Root", module: 1162}),
+			final: 1163,
 			stale: map[string][]string{"Integers": {"Naturals"}},
 		},
 	}

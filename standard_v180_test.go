@@ -8,8 +8,16 @@ import (
 	"testing"
 )
 
-// Expected texts are stock SANY v1.8.0 output (tla2tools.jar class digest
-// 330d17a0..., tlaplus 5073dc5), run on the same modules.
+// Stock SANY v1.8.0 (tlaplus 7c00e6c) no longer exports Trace from TLCExt.
+func TestStandardTLCExtTrace(t *testing.T) {
+	r := checkText(t, "", "M.tla", "---- MODULE M ----\nEXTENDS TLCExt\nHistory == Trace\n====\n", noModules)
+	if r.Completion != CompletionComplete || len(r.Diagnostics) != 1 ||
+		r.Diagnostics[0].Code != "semantic/4200" || r.Diagnostics[0].Message != "Unknown operator: `Trace'." {
+		t.Fatalf("TLCExt Trace: %+v", r)
+	}
+}
+
+// The TLC and _CBORTrace fixtures are unchanged from 5073dc5.
 func TestStandardModulesV180(t *testing.T) {
 	// TLC.tla gained five comment lines in v1.8.0, which moves TLCGet to line 80.
 	r := checkText(t, "", "B.tla", "---- MODULE B ----\nEXTENDS TLC\nTLCGet(i) == 1\n====\n", noModules)

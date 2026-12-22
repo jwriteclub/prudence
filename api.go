@@ -18,7 +18,7 @@ import (
 	sanyparser "github.com/jwriteclub/prudence/internal/generated/sanyparser"
 )
 
-const Version = "0.2.2"
+const Version = "0.2.3"
 
 // DefaultMaxAcquisitionVisits is the per-pass visit limit for module loading
 // that Check uses when Options.MaxAcquisitionVisits is zero.

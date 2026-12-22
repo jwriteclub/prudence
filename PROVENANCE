@@ -81,6 +81,14 @@ Added in Prudence, not copied from jigo, so it has no source hash: internal/gene
 The four private read-only lookup datasets syntaxNodeImageStrings, javaDigitStarts, canonicalOperatorData and operatorSynonyms keep their array/slice representation. Callers never mutate them or store per-call state in them.
 
 
+Embedded standard modules: internal/standard/modules contains the 21 unmodified .tla files from
+tlatools/org.lamport.tlatools/src/tla2sany/StandardModules at tlaplus 7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e (v1.8.0).
+See internal/standard/README.md for all SHA-256 digests and licenses/TLAplus.txt for the MIT license.
+Only these three modules changed from 5073dc5.
+8134103eee44d71c19053e555674fc94a4c9ceccf52acce7dc57e8043c311d28  internal/standard/modules/TLCExt.tla
+79b4ebe10a8543bb2bf351ad7a0993049c1d452d10ec683446a649f7e35bf89e  internal/standard/modules/_JsonTrace.tla
+6903cb3ae47e35d040437b2b3d399e4e7b70e670a45a3b0c573e9ffd646557a1  internal/standard/modules/_TLCTrace.tla
+
 Fixture source: pinned TLA+ dc6a944429fe3e26104d38f9ff792d2d5d83f307, class/tla2sany/StandardModules; MIT, see licenses/TLAplus.txt.
 071da69e5eea383d361ef308ba12ecc931bf968fcea98175c3bca419bbd8cbf2  testdata/Integers.tla
 73f2a68412039aa86f37ad08f0d0fef50fa8327d0ad8806f515548c75e9d9d84  testdata/Naturals.tla
